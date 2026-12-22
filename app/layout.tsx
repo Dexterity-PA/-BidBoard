@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import Analytics from "@/components/merit/Analytics";
+import { SITE_DESCRIPTION as description, SITE_TITLE as title, SITE_URL } from "@/lib/merit/site";
 import "./globals.css";
 import "./merit.css";
 
@@ -20,15 +21,13 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const title = "Meritously: find your next merit scholarship";
-const description =
-  "Find merit scholarships, college awards and competitions. See who can apply, save the awards you like and keep track of your deadlines.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://meritously.com"),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   applicationName: "Meritously",
+  publisher: "Meritously",
+  robots: { "max-image-preview": "large" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
@@ -40,7 +39,8 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: "https://meritously.com",
+    url: SITE_URL,
+    locale: "en_US",
     siteName: "Meritously",
     type: "website",
   },

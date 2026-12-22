@@ -12,9 +12,16 @@ import BlogPage from "@/app/blog/page";
 import GuidePage, { generateMetadata } from "@/app/blog/[slug]/page";
 import { GET } from "@/app/blog/feed.xml/route";
 import { GUIDES, guidePublishedAt, guideModifiedAt, guideMetadata, guidePath, inlineParts, xmlEscape } from "@/lib/merit/blog";
-import { GUIDE_READING_PATHS } from "@/lib/merit/blog-discovery";
+import { featuredDeadlineGuide, GUIDE_READING_PATHS } from "@/lib/merit/blog-discovery";
 import { getScholarshipTopic } from "@/lib/merit/topics";
 import { SITE_URL } from "@/lib/merit/seo";
+
+it("rotates the featured deadline article after the last listed date", () => {
+  expect(featuredDeadlineGuide("2027-01-31")).toBe("january-2027-scholarship-deadlines");
+  expect(featuredDeadlineGuide("2027-02-01")).toBe("february-2027-scholarship-deadlines");
+  expect(featuredDeadlineGuide("2027-02-20")).toBe("february-2027-scholarship-deadlines");
+  expect(featuredDeadlineGuide("2027-02-21")).toBe("merit-scholarship-deadlines");
+});
 
 it("makes each guide discoverable from the rendered index", () => {
   const document = new DOMParser().parseFromString(renderToStaticMarkup(<BlogPage />), "text/html");

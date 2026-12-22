@@ -54,6 +54,7 @@ export const STATES: [string, string][] = [
 
 /** Requirements a profile can't answer, shown as "check" notes rather than filtered. */
 const CHECK_TAGS: Record<string, string> = {
+  transfer: "Transfer admission and prior college credits",
   membership: "Membership in the sponsoring organization",
   "family-membership": "A family member in the sponsoring organization",
   disability: "A documented disability",

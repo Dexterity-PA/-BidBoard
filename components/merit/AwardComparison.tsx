@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { formatISODate, requirements, TYPE_LABEL, type MeritListing } from "@/lib/merit/catalog";
+import { formatISODate, requirements, TYPE_LABEL, type MeritListing } from "@/lib/merit/listing";
 import { COMPARISON_STORAGE_KEY, MAX_COMPARISON_AWARDS, officialComparisonSource, parseComparisonIds, toggleComparisonId } from "@/lib/merit/comparison";
 import styles from "./AwardComparison.module.css";
 

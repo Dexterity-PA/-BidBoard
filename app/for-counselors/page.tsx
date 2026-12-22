@@ -31,14 +31,14 @@ export default function CounselorResourcesPage() {
       </header>
       <section id="seasonal-planner" className={plannerStyles.section} aria-labelledby="seasonal-planner-title">
         <div className={plannerStyles.intro}>
-          <p className="m-eyebrow">Fall 2026 planning sheet</p>
-          <h2 id="seasonal-planner-title" className="m-h2">Five application routes to discuss before winter break</h2>
-          <p className="m-body">Start with fit, then work backward from the deadline. This small shortlist covers need-sensitive awards, leadership competitions and college merit applications for 2027 entry. It is a teaching selection, not a ranking or a complete list. Use the official links for full eligibility and application instructions.</p>
-          <p className="m-body">Sources checked <time dateTime={PLANNER_CHECKED_AT}>October 29, 2026</time>. Date labels use UTC and do not establish whether an application is still accepting submissions on its closing day. Recheck the exact time with the provider.</p>
+          <p className="m-eyebrow">Winter planning sheet</p>
+          <h2 id="seasonal-planner-title" className="m-h2">January and February 2027 scholarship deadlines</h2>
+          <p className="m-body">Choose from {PLANNING_AWARDS.length} examples for a student planning session. Use the <Link href="/blog/january-2027-scholarship-deadlines" className="m-guide-link">January guide</Link> to compare application stages or the <Link href="/blog/february-2027-scholarship-deadlines" className="m-guide-link">February guide</Link> to plan recommendation requests.</p>
+          <p className="m-body">Sources checked <time dateTime={PLANNER_CHECKED_AT}>{new Date(PLANNER_CHECKED_AT).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>. Date labels use UTC. Check the exact deadline, local time and full eligibility rules with the provider.</p>
         </div>
         <div className={plannerStyles.actions}>
           <a href="/for-counselors/seasonal-planner.csv" download className="m-guide-link">Download the filled-in planner (CSV)</a>
-          <a href="/resources/fall-2026-planning-activity.txt" download className="m-guide-link">Download the 20-minute activity</a>
+          <a href="/resources/scholarship-planning-activity.txt" download className="m-guide-link">Download the 20-minute activity</a>
           <CopyText text={`${SITE_URL}${PLANNER_PATH}`} label="Copy planning sheet link" fallback="Copy the page address and add #seasonal-planner." />
         </div>
         <p className="m-body">The CSV includes blank columns for your target date, next step and completion status. Keep completed student copies private. Downloaded copies do not update automatically.</p>
@@ -47,7 +47,7 @@ export default function CounselorResourcesPage() {
             <caption>Official deadlines and a practical first action</caption>
             <thead><tr><th scope="col">Opportunity</th><th scope="col">Published deadline</th><th scope="col">Who should check it</th><th scope="col">Start here</th></tr></thead>
             <tbody>{PLANNING_AWARDS.map((award) => <tr key={award.name}>
-              <th scope="row"><a href={award.officialUrl} className="m-guide-link">{award.name}</a><span className={plannerStyles.note}>{award.cycle}</span></th>
+              <th scope="row"><Link href={`/scholarships/${award.listingSlug}`} className="m-guide-link">{award.name}</Link><span className={plannerStyles.note}>{award.cycle} · {award.amount}</span><a href={award.officialUrl} className="m-guide-link" aria-label={`Official rules for ${award.name}`}>Official rules</a></th>
               <td>{award.deadline}<span className={plannerStyles.note}>{planningDeadlineStatus(award.deadlineDate, today)}</span></td>
               <td>{award.audience}</td><td>{award.firstAction}</td>
             </tr>)}</tbody>

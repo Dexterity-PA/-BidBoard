@@ -1,9 +1,23 @@
+/** Move expired editions out of recommendations while keeping every article searchable. */
+function deadlineGuidePicks(today = new Date().toISOString().slice(0, 10)) {
+  const picks: string[] = [];
+  if (today <= "2027-01-31") picks.push("january-2027-scholarship-deadlines");
+  if (today <= "2027-02-20") picks.push("february-2027-scholarship-deadlines");
+  return [...picks, "merit-scholarship-deadlines", "scholarship-deadline-tracker"].slice(0, 2);
+}
+
+export function featuredDeadlineGuide(today?: string) {
+  return deadlineGuidePicks(today)[0];
+}
+
 /** Editorial reading paths, ordered by the question a student is trying to answer. */
 export const GUIDE_READING_PATHS = [
   {
     title: "Plan your scholarship shortlist",
     description: "Compare current deadlines, published award rules and remaining costs.",
-    slugs: ["november-2026-scholarship-deadlines", "december-2026-scholarship-deadlines", "automatic-merit-scholarships", "out-of-state-merit-scholarships"],
+    get slugs() {
+      return [...deadlineGuidePicks(), "automatic-merit-scholarships", "out-of-state-merit-scholarships"];
+    },
   },
   {
     title: "Finish an application",

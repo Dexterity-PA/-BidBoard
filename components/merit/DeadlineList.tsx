@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { daysUntil, formatISODate, localToday } from "@/lib/merit/catalog";
+import { daysUntil, formatISODate, localToday } from "@/lib/merit/listing";
 
 export type DeadlineItem = { key: string; iso: string; label: string; name: string; provider: string; href: string };
 
