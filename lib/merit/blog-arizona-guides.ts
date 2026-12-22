@@ -220,7 +220,7 @@ export const ARIZONA_GUIDES: Guide[] = [
     title: "Arizona English and creative writing scholarships: build a focused 2027-28 application shortlist",
     seoTitle: "University of Arizona English and writing scholarships, 2027-28",
     description: "Choose Arizona English department scholarships by year, major and writing evidence, with the January-March 2027 application window and practical portfolio planning.",
-    category: "Applications", topics: ["college-merit-scholarships"],
+    category: "Applications", topics: ["arts-scholarships", "college-merit-scholarships"],
     related: ["how-to-write-a-scholarship-essay", "can-you-reuse-scholarship-essays", "scholarship-application-checklist"],
     publishedAt: "2026-10-29T10:12:00Z", updatedAt: "2026-10-29T10:12:00Z",
     intro: ["Current University of Arizona students in English-related programs should filter departmental scholarships by class year, major or minor, and the work each award wants to see. A smaller, well-matched set is more useful than applying indiscriminately to every fund with 'writing' in its description.", "The department lists January 1-March 16, 2027 as its 2027-28 submission window through Scholarship Universe. Awardees must be enrolled in that academic year. Official information was checked October 29, 2026; dollar amounts and renewal promises are not supplied for the examples below."],

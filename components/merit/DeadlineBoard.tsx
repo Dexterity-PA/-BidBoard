@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { daysUntil, formatISODate, localToday } from "@/lib/merit/catalog";
+import { useLocalDate } from "./useLocalDate";
+import { daysUntil, formatISODate } from "@/lib/merit/listing";
 
 export type BoardRow = {
   slug: string;
@@ -14,8 +14,7 @@ export type BoardRow = {
 
 export default function DeadlineBoard({ rows, show = 8, initialToday }: { rows: BoardRow[]; show?: number; initialToday: string }) {
   // Show useful countdowns immediately, then follow the student's local calendar.
-  const [today, setToday] = useState(initialToday);
-  useEffect(() => setToday(localToday()), []);
+  const today = useLocalDate(initialToday);
   const visible = (today ? rows.filter((r) => r.date >= today) : rows).slice(0, show);
 
   if (!visible.length) return <p className="lp-empty">No upcoming deadlines to show right now. <Link href="/scholarships" className="lp-inline-link">Browse more awards.</Link></p>;

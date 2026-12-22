@@ -113,7 +113,7 @@ const guides: Guide[] = [
     title: "How to write a scholarship career-goals essay when your plan is still taking shape",
     description: "Connect your current experience, educational plans and career interests in a scholarship essay without pretending every future decision is settled.",
     category: "Applications",
-    topics: ["college-merit-scholarships", "outside-scholarships"],
+    topics: ["essay-scholarships", "college-merit-scholarships", "outside-scholarships"],
     related: ["scholarship-essay-about-yourself", "engineering-scholarships", "nursing-scholarships"],
     intro: [
       "A career-goals essay can explain a direction without claiming you have planned the next thirty years. Describe the work that interests you, what has led you there and the next educational step you want to take.",

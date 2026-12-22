@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Search, ArrowRight, ChevronRight, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette } from "lucide-react";
+import Campus from "@/components/merit/Campus";
+import { featuredDeadlineGuide } from "@/lib/merit/blog-discovery";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
 import DeadlineBoard, { type BoardRow } from "@/components/merit/DeadlineBoard";
 import NewsletterForm from "@/components/merit/NewsletterForm";
@@ -8,7 +11,7 @@ import { serializeJsonLd, siteStructuredData } from "@/lib/merit/seo";
 import { GUIDES, guidePath } from "@/lib/merit/blog";
 import { LISTINGS, awardTier, coverageHint, maxDollars, type MeritListing } from "@/lib/merit/catalog";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: "/", types: { "application/rss+xml": "/blog/feed.xml" } } };
 
 function valueLabel(l: MeritListing): string | null {
   const hint = coverageHint(l);
@@ -63,11 +66,13 @@ const KINDS = [
 /** Real examples, with a live alternative when a featured award's date has passed. */
 function cataloguePreview(now: Date) {
   const today = now.toISOString().slice(0, 10);
-  return ["P001", "C001", "P025"].flatMap((id) => {
+  return ["P447", "C600", "O743"].flatMap((id) => {
     const preferred = LISTINGS.find((listing) => listing.id === id);
-    const available = (listing: MeritListing) => listing.status === "live" &&
+    const available = (listing: MeritListing) => (listing.status === "live" || listing.status === "mixed-need") &&
       !listing.tags.includes("needs-split") && (!listing.deadlineDate || listing.deadlineDate >= today);
-    const listing = preferred && available(preferred) ? preferred : LISTINGS.find((candidate) => candidate.type === preferred?.type && available(candidate));
+    const listing = preferred && available(preferred) ? preferred : LISTINGS
+      .filter((candidate) => candidate.type === preferred?.type && available(candidate))
+      .sort((a,b) => (a.deadlineDate ?? "9999").localeCompare(b.deadlineDate ?? "9999"))[0];
     return listing ? [listing] : [];
   });
 }
@@ -87,65 +92,57 @@ export default function HomePage() {
         <section className="lp-hero">
           <div className="m-wrap lp-hero-grid">
             <div className="lp-hero-copy">
-              <h1 className="lp-title">Find your next merit scholarship.</h1>
+              <h1 className="lp-title">Find your next <em>merit scholarship.</em></h1>
               <p className="lp-sub">
-                Explore {total}{" "}college merit programs, scholarships and competitions.
-                Tell us a little about yourself to narrow the list.
+                Search {total.toLocaleString("en-US")} college awards, outside scholarships and competitions. Compare deadlines, eligibility and what each award covers.
               </p>
+              <form action="/scholarships" method="get" className="lp-search" role="search">
+                <label htmlFor="lp-q" className="lp-sr">Search scholarships</label>
+                <Search size={21} aria-hidden="true" />
+                <input id="lp-q" name="q" type="search" maxLength={100} className="lp-search-input" placeholder="Award, college or topic" autoComplete="off" />
+                <button type="submit" className="m-btn m-btn-primary lp-search-btn">Search</button>
+              </form>
               <div className="lp-actions">
-                <Link href="/scholarships?match=1" className="m-btn m-btn-primary">
-                  Find my matches
-                </Link>
-                <Link href="/scholarships" className="m-btn m-btn-ghost">
-                  Browse all awards
-                </Link>
+                <Link href="/scholarships?match=1" className="lp-match">Find my matches <ArrowRight aria-hidden="true" size={17} /></Link>
+                <Link href="/scholarships" className="lp-inline-link">Browse all awards</Link>
               </div>
-              <p className="lp-caption">No account needed to browse or find matches.</p>
+              <p className="lp-caption">Free to search and match. No account needed.</p>
             </div>
             <section className="lp-preview" aria-labelledby="lp-preview-title">
-              <div className="lp-preview-head">
-                <h2 id="lp-preview-title">A few awards to explore</h2>
+              <Campus />
+              <div className="lp-feature">
+                <h2 id="lp-preview-title">Featured awards</h2>
+                <ul className="lp-preview-list">
+                  {preview.map((listing) => (
+                    <li key={listing.id}>
+                      <Link href={`/scholarships/${listing.slug}`} className="lp-preview-award">
+                        <span>
+                          <span className="lp-preview-name">{listing.name}</span>
+                          <span className="lp-preview-provider">{listing.provider}</span>
+                        </span>
+                        <span className="lp-preview-value">{valueLabel(listing) ?? "View details"}</span>
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="lp-preview-list">
-                {preview.map((listing) => (
-                  <li key={listing.id}>
-                    <Link href={`/scholarships/${listing.slug}`} className="lp-preview-award">
-                      <span className="lp-preview-type">{listing.type === "college-program" ? "College merit" : listing.type === "competition" ? "Competition" : "Scholarship"}</span>
-                      <span className="lp-preview-name">{listing.name}</span>
-                      <span className="lp-preview-provider">{listing.provider}</span>
-                      <span className="lp-preview-value">{coverageHint(listing) || (maxDollars(listing) > 0 ? `Up to $${maxDollars(listing).toLocaleString("en-US")}` : "See award details")}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </section>
           </div>
         </section>
 
-        <section className="lp-section lp-search-section" aria-labelledby="lp-search-title">
-          <div className="m-wrap lp-search-grid">
-            <div>
-              <h2 id="lp-search-title" className="lp-label">Already have something in mind?</h2>
-              <p className="lp-search-caption">Search by award, college or sponsor.</p>
-            </div>
-            <form action="/scholarships" method="get" className="lp-search" role="search">
-              <label htmlFor="lp-q" className="lp-sr">
-                Search scholarships
-              </label>
-              <input
-                id="lp-q"
-                name="q"
-                type="search"
-                className="lp-search-input"
-                placeholder="Award, college or sponsor"
-                autoComplete="off"
-              />
-              <button type="submit" className="m-btn m-btn-primary lp-search-btn">
-                Search
-              </button>
-            </form>
-          </div>
-        </section>
+        <nav className="m-wrap lp-quick" aria-label="Popular collections">
+          {([
+            ["Full tuition", "full-tuition-scholarships", GraduationCap],
+            ["Automatic merit", "automatic-merit-scholarships", BadgeCheck],
+            ["Transfer", "transfer-scholarships", ArrowLeftRight],
+            ["International", "international-student-scholarships", Globe2],
+            ["STEM", "stem-scholarships", Atom],
+            ["Arts", "arts-scholarships", Palette],
+          ] as const).map(([label, slug, Icon]) => (
+            <Link key={slug} href={topicPath(slug)} prefetch={false}><Icon aria-hidden="true" size={18} />{label}</Link>
+          ))}
+        </nav>
 
         <section className="lp-section" aria-labelledby="lp-next">
           <div className="m-wrap">
@@ -190,7 +187,7 @@ export default function HomePage() {
         <section className="lp-section" aria-labelledby="lp-topics-title">
           <div className="m-wrap">
             <div className="lp-head">
-              <h2 id="lp-topics-title" className="lp-section-title">Explore scholarships by type</h2>
+              <h2 id="lp-topics-title" className="lp-section-title">Explore all collections</h2>
               <Link href="/scholarships/directory" className="lp-head-link">Full directory</Link>
             </div>
             <ScholarshipTopics />
@@ -201,7 +198,7 @@ export default function HomePage() {
           <div className="m-wrap">
             <div className="lp-head"><h2 id="lp-guides-title" className="lp-section-title">Make your next application easier</h2><Link href="/blog" className="lp-head-link">All scholarship guides</Link></div>
             <p className="m-body">Sharing with students or families? <Link href="/for-counselors" className="lp-inline-link">Use our free counselor resource kit</Link>.</p>
-            <ul className="m-guide-cards">{["november-2026-scholarship-deadlines", "automatic-merit-scholarships", "compare-scholarship-offers"].map((slug) => {
+            <ul className="m-guide-cards">{[featuredDeadlineGuide(), "automatic-merit-scholarships", "compare-scholarship-offers"].map((slug) => {
               const guide = GUIDES.find((entry) => entry.slug === slug)!;
               return <li key={slug} className="m-guide-card"><p className="m-eyebrow">{guide.category}</p><h3 className="m-guide-card-title"><Link href={guidePath(slug)}>{guide.title}</Link></h3><p className="m-body">{guide.description}</p></li>;
             })}</ul>

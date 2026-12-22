@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
-import CatalogBrowser, { type BrowserInitial } from "@/components/merit/CatalogBrowser";
-import { LISTINGS, type MeritType } from "@/lib/merit/catalog";
+import CatalogBrowser from "@/components/merit/CatalogBrowser";
+import { LISTINGS, awardTier, coverageHint } from "@/lib/merit/catalog";
 import { pageMetadata } from "@/lib/merit/seo";
+import { SCHOLARSHIP_TOPICS } from "@/lib/merit/topics";
+import { parseSearch } from "@/lib/merit/search";
 
 export const metadata = pageMetadata(
   "/scholarships",
@@ -10,20 +12,22 @@ export const metadata = pageMetadata(
   "Search college merit programs, national scholarships and competitions. Filter by deadline, how you apply and who is eligible.",
 );
 
-const TYPES: MeritType[] = ["college-program", "scholarship", "competition"];
+const topics = SCHOLARSHIP_TOPICS.map(({ slug, title }) => ({ slug, title }));
+
+// Only the comparison view needs an official URL. Keep the source list, notes
+// and verification ledger on the server, including the rules for award size.
+const browseListings = LISTINGS.map((listing) => ({
+  ...listing, notes: "", sources: listing.sources.slice(0, 1),
+  topics: SCHOLARSHIP_TOPICS.filter((topic) => topic.includes(listing)).map((topic) => topic.slug),
+  tier: awardTier(listing), hint: coverageHint(listing),
+}));
 
 export default async function BrowsePage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string; month?: string; match?: string; q?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const sp = await searchParams;
-  const initial: BrowserInitial = {
-    type: TYPES.includes(sp.type as MeritType) ? (sp.type as MeritType) : "all",
-    month: sp.month && /^\d{4}-\d{2}$/.test(sp.month) ? sp.month : undefined,
-    match: sp.match === "1",
-    q: typeof sp.q === "string" ? sp.q.slice(0, 100) : undefined,
-  };
+  const initial = parseSearch(await searchParams, topics);
 
   return (
     <div className="m-page">
@@ -31,15 +35,13 @@ export default async function BrowsePage({
       <main className="m-main">
         <div className="m-wrap">
           <div className="m-browse-head">
-            <span className="m-eyebrow">Browse</span>
             <h1 className="m-h2">Merit scholarships</h1>
             <p className="m-lede">
-              College full rides, national awards and competitions. Every listing links to its
-              official source.
+              Search {LISTINGS.length.toLocaleString("en-US")} awards by college, topic or deadline. Compare up to three side by side.
             </p>
             <Link href="/scholarships/directory" className="m-arrow-link">See the full directory</Link>
           </div>
-          <CatalogBrowser listings={LISTINGS} initial={initial} />
+          <CatalogBrowser key={JSON.stringify(initial)} topics={topics} listings={browseListings} initial={initial} todayUTC={new Date().toISOString().slice(0, 10)} />
         </div>
       </main>
       <SiteFooter />

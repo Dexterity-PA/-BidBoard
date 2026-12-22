@@ -102,7 +102,7 @@ export const GUIDES: Guide[] = [
     title: "How to write a scholarship essay that sounds like you",
     description: "Choose a specific example, answer the actual prompt and revise for clarity without replacing your own voice or inventing a dramatic story.",
     category: "Applications",
-    topics: ["outside-scholarships", "scholarship-competitions"],
+    topics: ["essay-scholarships", "outside-scholarships", "scholarship-competitions"],
     related: ["why-do-you-deserve-this-scholarship", "scholarship-career-goals-essay", "scholarship-essay-about-yourself", "can-you-reuse-scholarship-essays", "scholarship-recommendation-letter"],
     intro: ["A scholarship essay needs a clear answer to the prompt and enough detail for a reader to understand your experience. You can start with a true, ordinary moment. The opening sentence does not have to change anyone's life.", "The strongest starting point is often a specific decision or responsibility. It might come from work, a class, a club or helping at home. The experience doesn't have to sound unusual before you explain it."],
     sections: [

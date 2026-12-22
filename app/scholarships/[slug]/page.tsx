@@ -9,7 +9,7 @@ import { deadlineLabel, deadlineOrder, expiredBeforeDate, listedDeadlineState } 
 import { isMeritSaved } from "@/app/actions/merit";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
 import { listingDescription, listingStructuredData, pageMetadata, serializeJsonLd } from "@/lib/merit/seo";
-import { getScholarshipTopic, TOPIC_BY_TYPE, topicPath } from "@/lib/merit/topics";
+import { getScholarshipTopic, SCHOLARSHIP_TOPICS, TOPIC_BY_TYPE, topicPath } from "@/lib/merit/topics";
 import {
   LISTINGS,
   STATUS_LABEL,
@@ -53,8 +53,8 @@ function related(l: MeritListing): MeritListing[] {
   const score = (o: MeritListing) =>
     (o.provider === l.provider ? 3 : 0) + keyTags.filter((t) => o.tags.includes(t)).length * 2 + (coverageHint(o) && coverageHint(l) ? 1 : 0);
   return pool
-    .map((o) => ({ o, s: score(o) }))
-    .sort((a, b) => deadlineOrder(a.o, today) - deadlineOrder(b.o, today) || b.s - a.s || (a.o.deadlineDate ?? "9999").localeCompare(b.o.deadlineDate ?? "9999"))
+    .map((o) => ({ o, s: score(o), order: deadlineOrder(o, today) }))
+    .sort((a, b) => a.order - b.order || b.s - a.s || (a.o.deadlineDate ?? "9999").localeCompare(b.o.deadlineDate ?? "9999"))
     .slice(0, 3)
     .map((x) => x.o);
 }
@@ -83,6 +83,7 @@ export default async function ListingPage({
   const steps = retired ? [] : timelineSteps(l);
   const needs = retired ? [] : requirements(l);
   const more = related(l);
+  const collections = retired ? [] : SCHOLARSHIP_TOPICS.filter((entry) => entry.slug !== topic.slug && entry.includes(l));
   const verification = getVerification(l);
   const freshness = verificationState(verification?.checkedAt);
   const reportHref = `mailto:hello@meritously.com?subject=${encodeURIComponent(
@@ -253,6 +254,11 @@ export default async function ListingPage({
                 )}
               </dl>
 
+              {collections.length > 0 && (
+                <nav aria-label="Related collections" className="m-collection-actions">
+                  {collections.map((entry) => <Link key={entry.slug} prefetch={false} className="lp-inline-link" href={topicPath(entry.slug)}>{entry.title}</Link>)}
+                </nav>
+              )}
               {more.length > 0 && (
                 <section className="m-related" aria-labelledby="related-title">
                   <h2 id="related-title" className="m-h3">

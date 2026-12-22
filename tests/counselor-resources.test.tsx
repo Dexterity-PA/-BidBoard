@@ -48,6 +48,12 @@ it("preserves original publication dates when new guides are added", () => {
   expect(guideModifiedAt({ ...original, updatedAt: "2026-10-28T12:00:00Z" })).toBe("2026-10-28T12:00:00Z");
   expect(BLOG_UPDATED_AT).toBe(GUIDES.map(guideModifiedAt).sort().at(-1));
   const feed = new DOMParser().parseFromString(guideFeed(), "text/xml");
-  const dates = [...feed.querySelectorAll("item pubDate")].map((node) => node.textContent);
-  expect(dates).toEqual(GUIDES.map((guide) => new Date(guidePublishedAt(guide)).toUTCString()));
+  const items = [...feed.querySelectorAll("item")];
+  const dates = items.map((item) => Date.parse(item.querySelector("pubDate")!.textContent!));
+  expect(dates).toEqual([...dates].sort((a,b) => b-a));
+  const byUrl = new Map(items.map((item, i) => [item.querySelector("guid")!.textContent, dates[i]]));
+  expect(byUrl.size).toBe(GUIDES.length);
+  for (const guide of GUIDES) {
+    expect(byUrl.get("https://meritously.com/blog/" + guide.slug)).toBe(Date.parse(guidePublishedAt(guide)));
+  }
 });

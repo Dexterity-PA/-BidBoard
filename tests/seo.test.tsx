@@ -90,9 +90,12 @@ it("provides truthful breadcrumbs and safely embeds arbitrary catalog text", () 
 });
 
 it("renders every topic with indexable links, matching schema, and unique metadata", async () => {
+  const guideTitles = new Set(GUIDES.map((guide) => (guide.seoTitle ?? guide.title) + " | Meritously"));
   const titles = new Set();
+  const membership = new Map<string, Set<string>>();
   const allAwardPaths = new Set(LISTINGS.map((listing) => `/scholarships/${listing.slug}`));
   for (const topic of SCHOLARSHIP_TOPICS) {
+    membership.set(topic.slug, new Set(topicListings(topic).map((entry) => entry.id)));
     const params = Promise.resolve({ topic: topic.slug });
     const html = renderToStaticMarkup(await ScholarshipTopicPage({ params }));
     const links = new Set([...html.matchAll(/href="(\/scholarships\/[^/"?#]+)"/g)].map((match) => match[1]));
@@ -108,6 +111,7 @@ it("renders every topic with indexable links, matching schema, and unique metada
     const metadata = await topicMetadata({ params });
     expect(metadata.alternates?.canonical).toBe(topicPath(topic.slug));
     expect(metadata.robots).toBeUndefined();
+    expect(guideTitles.has(String(metadata.title))).toBe(false);
     titles.add(metadata.title);
     expect(html).toContain("official sources");
     const guideLinks = [...html.matchAll(/href="(\/blog\/[^"?#]+)"/g)].map((match) => match[1]);
@@ -119,8 +123,7 @@ it("renders every topic with indexable links, matching schema, and unique metada
   }
   expect(titles.size).toBe(SCHOLARSHIP_TOPICS.length);
   for (const listing of LISTINGS) {
-    const topic = SCHOLARSHIP_TOPICS.find((candidate) => candidate.slug === TOPIC_BY_TYPE[listing.type])!;
-    expect(topicListings(topic).some((candidate) => candidate.id === listing.id)).toBe(true);
+    expect(membership.get(TOPIC_BY_TYPE[listing.type])?.has(listing.id)).toBe(true);
   }
   await expect(ScholarshipTopicPage({ params: Promise.resolve({ topic: "unlisted-topic" }) })).rejects.toThrow("Not found");
   await expect(topicMetadata({ params: Promise.resolve({ topic: "unlisted-topic" }) })).rejects.toThrow("Not found");

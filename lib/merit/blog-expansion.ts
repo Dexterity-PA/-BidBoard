@@ -60,7 +60,7 @@ const guides: Guide[] = [
     updatedAt: "2026-10-27T22:59:00Z",
     title: "Transfer student scholarships: compare the award and the credits",
     description: "Research transfer-specific awards, application timing and accepted credits so you can compare the cost of finishing your degree.",
-    category: "Finding scholarships", topics: ["college-merit-scholarships", "outside-scholarships"],
+    category: "Finding scholarships", topics: ["transfer-scholarships", "college-merit-scholarships", "outside-scholarships"],
     related: ["out-of-state-merit-scholarships", "community-college-scholarships", "compare-scholarship-offers", "scholarship-renewal-requirements"],
     intro: ["Research transfer scholarships alongside the degree plan at your next college. An award can lower the annual price, but extra semesters can raise the cost of finishing if fewer credits count toward the degree than you expected.", "Research the award and the degree plan together. A lower annual price may not mean a lower total cost if finishing takes longer."],
     sections: [

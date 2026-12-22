@@ -87,7 +87,7 @@ export const SCHOLARSHIP_TOPICS: ScholarshipTopic[] = [
   },
   {
     slug: "international-student-scholarships",
-    title: "Scholarships for international students",
+    title: "International student scholarships and contests",
     description: "Explore catalog programs marked as open to international students. Compare college merit awards and other opportunities, with eligibility and official links.",
     introduction: "This collection includes programs marked as accepting international students in the catalog. Country, residency, school location and admission requirements can still narrow eligibility. Use each listing as a starting point and confirm your circumstances with the provider.",
     guidance: [
@@ -109,6 +109,78 @@ export const SCHOLARSHIP_TOPICS: ScholarshipTopic[] = [
     ],
     includes: (listing) => listing.tags.includes("stem"),
   },
+  {
+    slug: "transfer-scholarships",
+    title: "Scholarships for transfer students",
+    description: "Find transfer scholarships at U.S. colleges. Compare required college credits, transfer GPA, Phi Theta Kappa membership and application deadlines.",
+    introduction: "Moving from a community college or another university? Start with the credits you will have when you enroll. A college may base your award on transferable coursework, a completed associate degree or membership in Phi Theta Kappa.",
+    guidance: [
+      "Request a credit evaluation. A course that counts toward your current degree may not count toward a scholarship minimum at the new campus.",
+      "Ask which grades count and whether spring grades can raise your award. The GPA for renewing an award may differ from the entry threshold.",
+      "Check whether a Phi Theta Kappa award can be combined with general transfer merit. If membership is required, request proof from your chapter before you leave.",
+    ],
+    includes: (listing) => listing.tags.includes("transfer"),
+  },
+  {
+    slug: "arts-scholarships",
+    title: "Arts scholarships and competitions",
+    description: "Find visual arts, music, design and film scholarships. Compare portfolio requirements, audition dates and awards open to students outside an arts major.",
+    introduction: "An audition can earn a tuition award, a stipend or a semester of lessons. For visual work, a contest prize and a college portfolio scholarship can have very different terms. Look for the kind of support you need first.",
+    guidance: [
+      "Check whether you must declare a major or join an ensemble to keep the award.",
+      "Make a separate checklist for the portfolio portal, including formats, file sizes and whether a live audition is required.",
+      "Before submitting a film or artwork, read the exhibition and licensing terms. Confirm permission for any music, images or collaborators in your work.",
+    ],
+    includes: (listing) => ["arts", "film", "major:art", "major:music", "major:arts"].some((tag) => listing.tags.includes(tag)),
+  },
+  {
+    slug: "community-service-scholarships",
+    title: "Community service scholarships",
+    description: "Explore scholarships that recognize volunteer work and community service. Find out who can nominate you and what evidence of service to prepare.",
+    introduction: "Start with a project you know well. Some awards look for long-term service, some for leadership in a local project, and some ask a school or organization to nominate you.",
+    guidance: [
+      "Write down dates, hours and the name of a supervisor who can confirm your role. Keep individual hours separate from a team total.",
+      "Describe what changed for the people involved. A concrete result, such as students returning for a second tutoring session, can explain more than a job title.",
+      "Check for a local nomination deadline or a service commitment during college before deciding to apply.",
+    ],
+    includes: (listing) => listing.tags.includes("service"),
+  },
+  {
+    slug: "test-optional-merit-scholarships",
+    title: "Test-optional merit scholarships",
+    description: "Explore awards with test-optional routes. Check how colleges evaluate GPA, whether scores can raise an award and what to send with your application.",
+    introduction: "These listings include a route where a student can be considered without a test score. Rules can change by award tier, entry year or applicant group. A college may ask for scores for its largest scholarships.",
+    guidance: [
+      "Find the score policy for the exact scholarship and entering class on the provider page.",
+      "Ask which GPA the college uses. A recalculated core GPA may differ from both numbers on a high school transcript.",
+      "If you plan to submit a later score, check the last accepted test date and whether the college revisits awards after admission.",
+    ],
+    includes: (listing) => listing.tags.includes("test-optional"),
+  },
+  {
+    slug: "essay-scholarships",
+    title: "Essay scholarships and contests",
+    description: "Find scholarships and contests that ask for an essay or short response. Compare prompts, eligibility, entry rules and deadlines before you start writing.",
+    introduction: "An essay can be the entire competition or one part of a larger application. Choose a prompt you can answer with specific details and check what else you need before drafting.",
+    guidance: [
+      "Read the current prompt on the official entry form. Save the exact word or character limit and any citation requirements.",
+      "Check whether the sponsor requires anonymous judging, restricts outside editing or has rules about AI tools and previously published work.",
+      "Look for a school nomination or recommendation requirement before spending time on a final draft.",
+    ],
+    includes: (listing) => ["essay", "essays", "short-essay"].some((tag) => listing.tags.includes(tag)),
+  },
+  {
+    slug: "national-merit-scholarships",
+    title: "National Merit college scholarships",
+    description: "Compare college scholarships tied to PSAT or National Merit recognition. Check the required recognition level, first-choice designation and award coverage.",
+    introduction: "A PSAT result, Semifinalist standing and Finalist standing are different milestones. Use this list to find colleges that recognize one of these milestones and see which one each program requires.",
+    guidance: [
+      "Check the recognition level required for the entering class. A Semifinalist award may have different terms from a Finalist package.",
+      "Look for two separate dates, one for applying to the college and another for naming it as your first choice if required.",
+      "Compare resident and nonresident benefits. A tuition waiver can leave fees, housing and meals to cover.",
+    ],
+    includes: (listing) => listing.type === "college-program" && listing.tags.includes("psat-route"),
+  },
 ];
 
 export const TOPIC_BY_TYPE: Record<MeritType, string> = {
@@ -128,6 +200,9 @@ export function getScholarshipTopic(slug: string) {
 export function topicListings(topic: ScholarshipTopic): MeritListing[] {
   const today = expiredBeforeDate();
   return LISTINGS.filter(topic.includes)
-    .sort((a, b) => deadlineOrder(a, today) - deadlineOrder(b, today) ||
-      a.name.localeCompare(b.name, "en") || a.provider.localeCompare(b.provider, "en"));
+    .map((listing) => ({ listing, order: deadlineOrder(listing, today) }))
+    .sort(({ listing: a, order: aOrder }, { listing: b, order: bOrder }) => aOrder - bOrder ||
+      (a.deadlineDate ?? "9999").localeCompare(b.deadlineDate ?? "9999") ||
+      a.name.localeCompare(b.name, "en") || a.provider.localeCompare(b.provider, "en"))
+    .map(({ listing }) => listing);
 }

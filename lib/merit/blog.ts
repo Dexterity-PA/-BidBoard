@@ -1,3 +1,4 @@
+import { WINTER_GUIDES } from "./blog-winter-deadlines";
 import { COLLEGE_GROWTH_EIGHTH_GUIDES } from "./blog-college-growth-eighth";
 import { COLLEGE_GROWTH_SEVENTH_GUIDES } from "./blog-college-growth-seventh";
 import { DEMAND_PROGRAM_NEXT_GUIDES } from "./blog-demand-programs-next";
@@ -40,7 +41,7 @@ export const GUIDE_DATE = "2026-10-27";
 export const GUIDE_CATEGORIES = ["Finding scholarships", "Applications", "Understanding awards"] as const;
 export const BLOG_TITLE = "Scholarship guides: merit aid and applications | Meritously";
 export const BLOG_DESCRIPTION = "Find merit scholarships, check GPA and deadline rules, write stronger applications and compare offers. Practical guides with official sources and free templates.";
-export const GUIDES: Guide[] = [...ORIGINAL_GUIDES, ...EXPANSION_GUIDES, ...STUDENT_GUIDES, ...FUNDING_GUIDES, ...MERIT_SEARCH_GUIDES, ...APPLICATION_GUIDES, ...COLLEGE_GROWTH_GUIDES, ...ARIZONA_GUIDES, ...DECISION_GROWTH_GUIDES, ...OUTSIDE_GROWTH_GUIDES, ...PROCESS_GROWTH_GUIDES, ...COLLEGE_GROWTH_NEXT_GUIDES, ...COLLEGE_GROWTH_THIRD_GUIDES, ...OUTSIDE_NEXT_GUIDES, ...STATE_GROWTH_NEXT_GUIDES, ...DECISION_GROWTH_NEXT_GUIDES, ...DECISION_GROWTH_FINAL_GUIDES, ...DESIGN_DECISION_GUIDES, ...COLLEGE_GROWTH_FOURTH_GUIDES, ...SEASONAL_GROWTH_GUIDES, ...CONTEST_GROWTH_GUIDES, ...ARIZONA_UPDATE_GUIDES, ...COLLEGE_GROWTH_FIFTH_GUIDES, ...COLLEGE_GROWTH_SIXTH_GUIDES, ...PROFILE_GROWTH_GUIDES, ...SMART_GROWTH_GUIDES, ...DEMAND_PROGRAM_GUIDES, ...NEW_YORK_GROWTH_GUIDES, ...GOLDWATER_GROWTH_GUIDES, ...DEMAND_PROGRAM_NEXT_GUIDES, ...COLLEGE_GROWTH_SEVENTH_GUIDES, ...COLLEGE_GROWTH_EIGHTH_GUIDES, ...OUTSIDE_PROFILE_PROGRAM_GUIDES];
+export const GUIDES: Guide[] = [...WINTER_GUIDES, ...ORIGINAL_GUIDES, ...EXPANSION_GUIDES, ...STUDENT_GUIDES, ...FUNDING_GUIDES, ...MERIT_SEARCH_GUIDES, ...APPLICATION_GUIDES, ...COLLEGE_GROWTH_GUIDES, ...ARIZONA_GUIDES, ...DECISION_GROWTH_GUIDES, ...OUTSIDE_GROWTH_GUIDES, ...PROCESS_GROWTH_GUIDES, ...COLLEGE_GROWTH_NEXT_GUIDES, ...COLLEGE_GROWTH_THIRD_GUIDES, ...OUTSIDE_NEXT_GUIDES, ...STATE_GROWTH_NEXT_GUIDES, ...DECISION_GROWTH_NEXT_GUIDES, ...DECISION_GROWTH_FINAL_GUIDES, ...DESIGN_DECISION_GUIDES, ...COLLEGE_GROWTH_FOURTH_GUIDES, ...SEASONAL_GROWTH_GUIDES, ...CONTEST_GROWTH_GUIDES, ...ARIZONA_UPDATE_GUIDES, ...COLLEGE_GROWTH_FIFTH_GUIDES, ...COLLEGE_GROWTH_SIXTH_GUIDES, ...PROFILE_GROWTH_GUIDES, ...SMART_GROWTH_GUIDES, ...DEMAND_PROGRAM_GUIDES, ...NEW_YORK_GROWTH_GUIDES, ...GOLDWATER_GROWTH_GUIDES, ...DEMAND_PROGRAM_NEXT_GUIDES, ...COLLEGE_GROWTH_SEVENTH_GUIDES, ...COLLEGE_GROWTH_EIGHTH_GUIDES, ...OUTSIDE_PROFILE_PROGRAM_GUIDES];
 export const guidePublishedAt = (guide: Guide) => guide.publishedAt ?? GUIDE_PUBLISHED_AT;
 export const guideModifiedAt = (guide: Guide) => guide.updatedAt ?? guidePublishedAt(guide);
 export const BLOG_UPDATED_AT = GUIDES.map(guideModifiedAt).sort().at(-1)!;
@@ -145,6 +146,6 @@ export function guideFeed() {
 <title>${BLOG_TITLE}</title><link>${SITE_URL}/blog</link><description>${xmlEscape(BLOG_DESCRIPTION)}</description>
 <language>en-us</language><lastBuildDate>${date}</lastBuildDate>
 <atom:link href="${SITE_URL}/blog/feed.xml" rel="self" type="application/rss+xml"/>
-${GUIDES.map((guide) => `<item><title>${xmlEscape(guide.title)}</title><link>${SITE_URL}${guidePath(guide.slug)}</link><guid isPermaLink="true">${SITE_URL}${guidePath(guide.slug)}</guid><description>${xmlEscape(guide.description)}</description><pubDate>${new Date(guidePublishedAt(guide)).toUTCString()}</pubDate><category>${xmlEscape(guide.category)}</category></item>`).join("\n")}
+${[...GUIDES].sort((a, b) => guidePublishedAt(b).localeCompare(guidePublishedAt(a))).map((guide) => `<item><title>${xmlEscape(guide.title)}</title><link>${SITE_URL}${guidePath(guide.slug)}</link><guid isPermaLink="true">${SITE_URL}${guidePath(guide.slug)}</guid><description>${xmlEscape(guide.description)}</description><pubDate>${new Date(guidePublishedAt(guide)).toUTCString()}</pubDate><category>${xmlEscape(guide.category)}</category></item>`).join("\n")}
 </channel></rss>`;
 }

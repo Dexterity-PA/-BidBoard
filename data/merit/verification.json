@@ -9190,13 +9190,31 @@
     ]
   },
   "P170": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
       "https://jackierobinson.org/apply/",
-      "https://jackierobinson.org/scholarship/",
-      "https://jackierobinson.org/apply/application-faqs/"
+      "https://jackierobinson.org/apply/application-faqs/",
+      "https://jackierobinson.org/scholarship/"
     ],
-    "notes": "The award provides up to $35,000 over four years plus a mentoring program. Scholars must document community service during college.",
+    "notes": "The application page and FAQ agree on the January 14 cutoff and a January 29 extension for the CSS Profile only. JRF requires one test date and an online recommendation.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "corrected",
+      "application": "corrected",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "P171": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarshipamerica.org/scholarship/amazonfutureengineer/",
+      "https://www.amazonfutureengineer.com/scholarships",
+      "https://scholarshipamerica.org/blog/an-important-update/"
+    ],
+    "notes": "Amazon and Scholarship America confirm the 2027 dates, two tracks, GPA, work authorization and need rules. The administrator gives the closing time, required documents and funding cap. Its service notice warns that some new users may have trouble registering.",
     "outcome": "verified",
     "checks": {
       "identity": "supported",
@@ -9206,26 +9224,6 @@
       "eligibility": "supported"
     },
     "unresolved": []
-  },
-  "P171": {
-    "checkedAt": "2026-09-29",
-    "sourceUrls": [
-      "https://www.amazonfutureengineer.com/scholarships",
-      "https://scholarshipamerica.org/scholarship/amazonfutureengineer/",
-      "https://scholarshipamerica.org/students/scholarships-for-stem-students/"
-    ],
-    "notes": "Scholarship America expects the next Amazon Future Engineer application to open in December 2026. It has not posted the closing date or final rules.",
-    "outcome": "partial",
-    "checks": {
-      "identity": "supported",
-      "value": "unconfirmed",
-      "deadline": "unconfirmed",
-      "application": "unconfirmed",
-      "eligibility": "unconfirmed"
-    },
-    "unresolved": [
-      "The 2027 Amazon Future Engineer application deadline and finalized next-cycle materials/eligibility have not been published."
-    ]
   },
   "P172": {
     "checkedAt": "2026-09-29",
@@ -9404,23 +9402,21 @@
     "unresolved": []
   },
   "P308": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
-      "https://www.sciencenhs.org/2026-scholarship",
-      "https://www.sciencenhs.org/2026-SCHOLARSHIP-AWARDEES"
+      "https://sciencenhs.org/2027-scholarship",
+      "https://my.reviewr.com/s2/site/2027-SNHS-Scholarship"
     ],
-    "notes": "SNHS expects to open its next student scholarship application in early December 2026. The displayed $1,000 awards and GPA rule came from 2026; the 2027 terms are pending.",
-    "outcome": "partial",
+    "notes": "SNHS and its 2027 portal confirm the two award amounts, unweighted GPA, deadline and grant selection step. The published rubric includes financial need.",
+    "outcome": "verified",
     "checks": {
       "identity": "supported",
-      "value": "unconfirmed",
-      "deadline": "unconfirmed",
+      "value": "supported",
+      "deadline": "supported",
       "application": "supported",
-      "eligibility": "unconfirmed"
+      "eligibility": "supported"
     },
-    "unresolved": [
-      "Next award amounts, eligibility thresholds and 2027 closing date remain unpublished."
-    ]
+    "unresolved": []
   },
   "P309": {
     "checkedAt": "2026-09-29",
@@ -10219,43 +10215,40 @@
     ]
   },
   "P422": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
+      "https://scholarshipamerica.org/scholarship/alliantenergyinnovation/",
       "https://www.alliantenergy.com/foundation/scholarships",
-      "https://scholarshipamerica.org/scholarship/alliantenergyinnovation/"
+      "https://scholarshipamerica.org/blog/an-important-update/"
     ],
-    "notes": "Alliant Energy lists a recurring December 2 to February 3 window, but has not labeled it for 2027. Its current instructions link to Scholarship America and require a 350-word essay.",
-    "outcome": "partial",
+    "notes": "Alliant directs applicants to Scholarship America. The 2027 administrator page confirms the deadline, amount, service address, school location and 300-word essay. The administrator reports temporary registration issues for some new applicants.",
+    "outcome": "verified",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "unconfirmed",
+      "deadline": "supported",
       "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": [
-      "The exact 2027 Innovation Scholarship opening and closing dates are not explicitly published."
-    ]
+    "unresolved": []
   },
   "P423": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
+      "https://scholarshipamerica.org/scholarship/edisonscholars/",
       "https://www.edison.com/community/edison-scholars",
-      "https://newsroom.edison.com/releases/edison-scholars-program-accepting-applications",
-      "https://scholarshipamerica.org/scholarship/edisonscholars/"
+      "https://scholarshipamerica.org/blog/an-important-update/"
     ],
-    "notes": "Edison confirms 30 scholarships of $50,000 for the 2027 program and says applications open in fall 2026. Check the opening notice for deadline and full terms.",
-    "outcome": "partial",
+    "notes": "The Edison and Scholarship America pages give the 2027 eligibility rules, annual value, renewal requirements, cutoff, recommendation timing and finalist materials. The administrator reports temporary registration issues for some new applicants.",
+    "outcome": "verified",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "unconfirmed",
-      "application": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": [
-      "The 2027 application and recommendation cutoffs, initial portal tasks, and $50,000 disbursement/renewal details are not yet posted."
-    ]
+    "unresolved": []
   },
   "P424": {
     "checkedAt": "2026-09-29",
@@ -10545,23 +10538,20 @@
     ]
   },
   "P447": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
-      "https://www.reaganfoundation.org/education/ge-reagan-foundation-scholarship",
-      "https://www.reaganfoundation.org/education/scholarship-programs"
+      "https://www.reaganfoundation.org/education/ge-reagan-foundation-scholarship"
     ],
-    "notes": "The GE-Reagan Foundation Scholarship is closed for 2026 and offers 2027 notifications. Confirm the next deadline and eligibility when the application opens.",
-    "outcome": "partial",
+    "notes": "The foundation now publishes the 2027 schedule, eligibility and application stages. The transcript and recommendation are requested at the semifinalist stage.",
+    "outcome": "verified",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "unconfirmed",
-      "application": "unconfirmed",
-      "eligibility": "unconfirmed"
+      "deadline": "corrected",
+      "application": "corrected",
+      "eligibility": "corrected"
     },
-    "unresolved": [
-      "The 2027 deadline, portal stages and final 2027 GPA/enrollment criteria are unpublished."
-    ]
+    "unresolved": []
   },
   "P448": {
     "checkedAt": "2026-09-29",
@@ -11084,23 +11074,24 @@
     ]
   },
   "P531": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
-      "https://actuarialfoundation.org/scholarships/stem-stars/",
       "https://actuarialfoundation.org/scholarships/",
+      "https://actuarialfoundation.org/scholarships/stem-stars/",
       "https://theactuarialfoundation.submittable.com/submit"
     ],
-    "notes": "The Actuarial Foundation’s current page confirms the $20,000 four-year award and says the 2026 application is closed and reopens in fall; it displays 2026-27 scholars. The next deadline, full entry restrictions and 2027 renewal details are unpublished.",
+    "notes": "The foundation now lists the January opening and February deadline for 2027. It confirms the four-year award and senior audience, but the 2027 application checklist and full eligibility terms are pending.",
     "outcome": "partial",
     "checks": {
       "identity": "supported",
-      "value": "unconfirmed",
-      "deadline": "unconfirmed",
+      "value": "supported",
+      "deadline": "supported",
       "application": "unconfirmed",
       "eligibility": "unconfirmed"
     },
     "unresolved": [
-      "The 2027 dates, complete entry restrictions, application materials and academic renewal conditions are not published."
+      "Check the Submittable form for the full list of requirements when it opens.",
+      "The public page does not give academic renewal rules."
     ]
   },
   "P532": {
@@ -11801,23 +11792,21 @@
     ]
   },
   "P594": {
-    "checkedAt": "2026-10-01",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
-      "https://www.acb.org/scholarships",
-      "https://members.acb.org/"
+      "https://www.acb.org/scholarships"
     ],
-    "notes": "ACB confirms 2027-28 deadlines and common requirements. Award-specific continuation terms and the continuing-student admission-proof exception remain incomplete or outdated.",
+    "notes": "The 2027-28 ACB page now gives a February 5 deadline and specifies both kinds of letters and the two-year relationship required of each writer. It clarifies the exception for continuing students.",
     "outcome": "partial",
     "checks": {
       "identity": "supported",
       "value": "unconfirmed",
-      "deadline": "supported",
-      "application": "unconfirmed",
+      "deadline": "corrected",
+      "application": "corrected",
       "eligibility": "supported"
     },
     "unresolved": [
-      "Complete award-specific renewal/repeat terms are not public.",
-      "The continuing-student admission-proof exception still refers to 2025/26, and the account-only form does not clarify the 2027-28 exception."
+      "Individual scholarships have different terms. ACB does not specify all renewal and repeat-award conditions on its public page."
     ]
   },
   "P595": {
@@ -11955,23 +11944,21 @@
     ]
   },
   "P610": {
-    "checkedAt": "2026-10-01",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
       "https://www.nshss.org/scholarships/s/first-generation-scholarship/",
       "https://www.nshss.org/scholarships/scholarship-faq/"
     ],
-    "notes": "Current page title identifies 2027 First Generation Scholarship. Generic FAQ still lists $1,000; current specific 2027 page does not state cycle-specific amount. November 26, 2026 opening remains; no specific closing date published. Current 500-800-word essay, academic resume, transcript, headshot, educator recommendation and optional leadership media verified; member dashboard/SurveyMonkey route supported. Specific page confirms first-generation NSHSS members, high-school seniors and college freshmen/sophomores/juniors.",
-    "outcome": "partial",
+    "notes": "The cycle-specific listing now gives March 30, 2027 and 15 awards of $2,000. That supersedes the general FAQ's example amount.",
+    "outcome": "verified",
     "checks": {
       "identity": "supported",
-      "value": "unconfirmed",
-      "deadline": "unconfirmed",
+      "value": "corrected",
+      "deadline": "corrected",
       "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": [
-      "Current specific page still does not publish a closing date or expressly confirm the 2027 award amount."
-    ]
+    "unresolved": []
   },
   "P611": {
     "checkedAt": "2026-09-29",
@@ -15373,24 +15360,21 @@
     ]
   },
   "P642": {
-    "checkedAt": "2026-10-01",
+    "checkedAt": "2026-12-22",
     "sourceUrls": [
+      "https://www.acs.org/funding/scholarships-fellowships/catalyst-scholarship.html",
       "https://www.acs.org/education/acs-undergraduate-scholarship.html"
     ],
-    "notes": "Only posted award amount is supported; no claim of $10,000 per year or $40,000 total.",
-    "outcome": "partial",
+    "notes": "ACS now confirms February 2, 2027, a renewable $10,000 award, one recommendation and required financial need. The Catalyst page specifies 2027–28 enrollment, correcting an older year in the comparison chart.",
+    "outcome": "verified",
     "checks": {
       "identity": "supported",
-      "value": "unconfirmed",
-      "deadline": "unconfirmed",
+      "value": "supported",
+      "deadline": "supported",
       "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": [
-      "Next cycle unpublished.",
-      "Renewal details and need criteria missing.",
-      "The renewable $10,000 amount has no confirmed annual frequency or maximum total."
-    ]
+    "unresolved": []
   },
   "P643": {
     "checkedAt": "2026-10-01",
@@ -15666,5 +15650,3881 @@
       "eligibility": "supported"
     },
     "unresolved": []
+  },
+  "C600": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarships.oregonstate.edu/scholarships-new-osu-students",
+      "https://scholarships.oregonstate.edu/application-resources-students/university-scholars-program-frequently-asked-questions-faq"
+    ],
+    "notes": "OSU’s fall 2027 Finley section confirms the GPA threshold for the minimum award and the February application deadline. The university FAQ confirms the Presidential combination.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C601": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarships.oregonstate.edu/scholarships-new-osu-students",
+      "https://scholarships.oregonstate.edu/application-resources-students/university-scholars-program-frequently-asked-questions-faq"
+    ],
+    "notes": "OSU confirms the deadline, maximum, duration and automatic consideration but publishes two amounts for the lowest qualifying GPA band.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The Corvallis award table and the fall 2027 scholarship description disagree on the minimum amount for a 3.25 to 3.39 GPA."
+    ]
+  },
+  "C602": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarships.oregonstate.edu/scholarships-new-osu-students",
+      "https://scholarships.oregonstate.edu/application-resources-students/university-scholars-program-frequently-asked-questions-faq"
+    ],
+    "notes": "OSU lists the eligible states and territories, fall 2027 GPA range, dollar estimate and tuition limits. Its FAQ confirms the Provost fallback and summer exclusion.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C603": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarships.oregonstate.edu/scholarships-new-osu-students",
+      "https://scholarships.oregonstate.edu/application-resources-students/university-scholars-program-frequently-asked-questions-faq"
+    ],
+    "notes": "OSU confirms the two GPA routes and the FAQ confirms the Finley combination. The Presidential application date differs from the other 2027 first-year awards.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "OSU’s Presidential section gives February 2 without a cycle year. Ask the scholarship office for the fall 2027 cutoff."
+    ]
+  },
+  "C604": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.boisestate.edu/admissions/cost-aid/resident-scholarships/",
+      "https://www.boisestate.edu/financialaid/types-of-aid/scholarships/new-to-college/"
+    ],
+    "notes": "Boise State’s 2027–28 admissions table confirms the two merit levels and fall priority date. Financial Aid lists the credit, GPA and home education rules.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C605": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.boisestate.edu/admissions/cost-aid/resident-scholarships/",
+      "https://www.boisestate.edu/financialaid/types-of-aid/scholarships/new-to-college/"
+    ],
+    "notes": "The 2027–28 admission table and first-year financial aid rules confirm that Pell eligibility and academic performance are both required. Financial Aid specifies the February FAFSA deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C606": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://hilo.hawaii.edu/chancellors-scholars/application-and-eligibility.php"
+    ],
+    "notes": "UH Hilo lists four years of tuition, the March 2027 receipt deadline and the annual coursework, service and academic requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C607": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.whitworth.edu/cms/administration/financial-aid/whitworth-scholarships-for-first-year-students/",
+      "https://www.whitworth.edu/admissions-aid/first-year-students/key-dates-deadlines/"
+    ],
+    "notes": "Whitworth publishes a 2027–28 first-year award grid and confirms March 1 for both regular applications and scholarship upgrade transcripts.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C608": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.whitworth.edu/cms/academics/art-and-design/scholarships/",
+      "https://www.whitworth.edu/media/whitworth/documents/academics/art--design/incoming-talent-award-application-instructions.pdf"
+    ],
+    "notes": "The department specifies the 2027 priority date, tuition range and major requirement. Its application instructions distinguish studio portfolios from art history writing samples.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C609": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.whitworth.edu/cms/academics/forensics/scholarships/",
+      "https://www.whitworth.edu/cms/administration/financial-aid/scholarships/index.htm"
+    ],
+    "notes": "Whitworth confirms the 2027–28 maximum for speech and debate. The team lists the course, coaching and tournament obligations.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The department does not attach a year to the February 1 deadline. Confirm it with the coach for 2027 entry."
+    ]
+  },
+  "C610": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.plu.edu/professional-studies/arts-scholarships/",
+      "https://www.plu.edu/admission/first-year/scholarships/"
+    ],
+    "notes": "Professional Studies confirms the 2027 admission recommendation, scholarship deadline and audition dates. Admissions specifies the annual range and separate academic award eligibility.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C611": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.plu.edu/admission/first-year/scholarships/",
+      "https://www.plu.edu/diversity-justice-sustainability/rieke-scholars/"
+    ],
+    "notes": "The first-year admission office states the March 2027 deadline and award range. The Rieke program describes the full-time and annual reapplication requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C612": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.suu.edu/finaid/scholarships.html",
+      "https://www.suu.edu/finaid/scholarshipguidelines.html",
+      "https://www.suu.edu/blog/2026/12/about-merit-scholarship.html",
+      "https://www.suu.edu/finaid/pdf/2627/scholarship-utah-resident-first-year.pdf"
+    ],
+    "notes": "The fall 2027 first-year grid lists per-semester amounts and alternative test and GPA routes. SUU explains the transcript deadline and annual renewal checks separately.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C613": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.suu.edu/finaid/scholarships.html",
+      "https://www.suu.edu/finaid/scholarshipguidelines.html",
+      "https://www.suu.edu/blog/2026/12/about-merit-scholarship.html",
+      "https://www.suu.edu/finaid/pdf/2627/non-resident-west-scholarship.pdf"
+    ],
+    "notes": "SUU confirms the base discount and bonus. Its web and printable tables conflict on the ACT score needed for the bonus.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "The WUE bonus table on the website starts at ACT 18, while the linked printable chart starts at 28. Ask SUU which standard applies for fall 2027."
+    ]
+  },
+  "C614": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.suu.edu/finaid/scholarships.html",
+      "https://www.suu.edu/finaid/scholarshipguidelines.html",
+      "https://www.suu.edu/blog/2026/12/about-merit-scholarship.html",
+      "https://www.suu.edu/finaid/pdf/2627/non-resident-east-scholarship.pdf"
+    ],
+    "notes": "The fall 2027 nonresident schedule, printable score grid and general academic scholarship guidelines identify the two awards, alternative eligibility routes and renewal rules.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "Centurium’s SAT range ends at 1360 online but at 1380 on SUU’s linked printable chart."
+    ]
+  },
+  "C615": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.redlands.edu/admissions-and-aid/first-year/types-of-financial-aid/scholarships/",
+      "https://www.redlands.edu/admissions-and-aid/first-year/how-to-apply"
+    ],
+    "notes": "The first-year scholarship page confirms the annual maximum and admission-based selection. Redlands lists its fall 2027 regular application timeline and required materials.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C616": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.redlands.edu/admissions-and-aid/first-year/types-of-financial-aid/scholarships/",
+      "https://www.redlands.edu/admissions-and-aid/first-year/how-to-apply"
+    ],
+    "notes": "Redlands explicitly ties the award to regular decision. Its first-year instructions confirm the January 15 admission date and the scholarship page specifies the post-admission sample and renewal conditions.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C617": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.redlands.edu/admissions-and-aid/first-year/types-of-financial-aid/scholarships/",
+      "https://www.redlands.edu/admissions-and-aid/first-year/how-to-apply"
+    ],
+    "notes": "The art instructions specify regular decision as the admission cutoff, the sample limit and the renewal review. The fall admission schedule confirms January 15.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C618": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.redlands.edu/admissions-and-aid/first-year/types-of-financial-aid/scholarships/",
+      "https://www.redlands.edu/admissions-and-aid/first-year/how-to-apply"
+    ],
+    "notes": "Redlands lists the annual award, audition requirement and renewal conditions. Its 2027 first-year timeline confirms the recorded audition deadline and ensemble route.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C619": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.redlands.edu/admissions-and-aid/first-year/redlands-tuition-promise",
+      "https://www.redlands.edu/admissions-and-aid/first-year/how-to-apply"
+    ],
+    "notes": "The 2027–28 promise page identifies the weighted GPA, Cal Grant A condition, March 2 filing date and limits on future coverage.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C620": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://financialaid.wsu.edu/washington-state-scholarships/",
+      "https://financialaid.wsu.edu/scholarship-terms-conditions/",
+      "https://admission.wsu.edu/apply/admissions-dates-deadlines/"
+    ],
+    "notes": "WSU’s 2027–28 Pullman terms specify the four resident bands and the two-year limit. Its admission calendar confirms the fall priority date for automatic academic awards.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C621": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://financialaid.wsu.edu/non-resident-scholarships/",
+      "https://financialaid.wsu.edu/scholarship-terms-conditions/",
+      "https://admission.wsu.edu/apply/admissions-dates-deadlines/"
+    ],
+    "notes": "The 2027–28 Pullman terms confirm the GPA band, enrollment load, tuition classification and four-year limit. WSU’s calendar lists the fall admission priority date.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C622": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://financialaid.wsu.edu/non-resident-scholarships/",
+      "https://financialaid.wsu.edu/scholarship-terms-conditions/",
+      "https://admission.wsu.edu/apply/admissions-dates-deadlines/"
+    ],
+    "notes": "WSU’s nonresident page and Pullman terms agree on the annual awards, GPA bands and full-time rule. The admission calendar names WUE in its March priority guidance.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C623": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://financialaid.wsu.edu/scholarship-terms-conditions/",
+      "https://financialaid.wsu.edu/washington-state-scholarships/",
+      "https://financialaid.wsu.edu/non-resident-scholarships/",
+      "https://admission.wsu.edu/apply/admissions-dates-deadlines/"
+    ],
+    "notes": "The 2027–28 Pullman terms and WSU admission calendar confirm the selection deadline. The overview and detailed terms differ on amount and duration.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The resident summary lists $1,000 to $2,000 and the nonresident page says per year. Pullman’s detailed terms give a lower resident range and a single year. Confirm the waiver in writing."
+    ]
+  },
+  "C624": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://financialaid.wsu.edu/non-resident-scholarships/",
+      "https://financialaid.wsu.edu/scholarship-terms-conditions/",
+      "https://admission.wsu.edu/apply/admissions-dates-deadlines/"
+    ],
+    "notes": "The 2027–28 terms establish the minimum National Merit level, tuition cap, renewal and exclusions. The summary and terms describe different campus options.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "unconfirmed",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "The student aid overview names Pullman for first-year admission, while the award terms also name Spokane.",
+      "A separate scholarship or proof deadline is not stated.",
+      "WSU does not identify a specific step to verify Semifinalist status on these pages."
+    ]
+  },
+  "C625": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarships.oregonstate.edu/scholarships-new-osu-students",
+      "https://scholarships.oregonstate.edu/application-resources-students/university-scholars-program-frequently-asked-questions-faq"
+    ],
+    "notes": "The 2027–28 new student page confirms the annual maximum and evidence requirement. The FAQ confirms that other University Scholars Program aid may be combined.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "OSU publishes the window without a year in the National Scholars section. Confirm the exact cutoff in ScholarDollars."
+    ]
+  },
+  "C626": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarships.oregonstate.edu/scholarships-new-osu-students",
+      "https://scholarships.oregonstate.edu/application-resources-students/university-scholars-program-frequently-asked-questions-faq"
+    ],
+    "notes": "OSU confirms the first-year value, renewal year and financial need preference. Its FAQ expressly allows combined funding.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The scholarship description does not identify the year of the February deadline. Verify it in ScholarDollars."
+    ]
+  },
+  "C640": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.cmich.edu/student-life/leadership-development/sarah-r-opperman-leadership-institute/scholarships-for-leaders",
+      "https://www.cmich.edu/student-life/leadership-development/sarah-r-opperman-leadership-institute/scholarships-for-leaders/leadership-advancement-scholarship-faqs"
+    ],
+    "notes": "CMU confirms the fall 2027 deadline, award schedule, academic threshold and FAFSA requirement. Its FAQ confirms nonresident eligibility and stacking.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C641": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.cmich.edu/undergraduate/cost-aid-scholarships/scholarships",
+      "https://www.cmich.edu/offices-departments/counseling-center/oros-well-th-scholars/oros-well-th-scholarship-eligibility-and-expectations"
+    ],
+    "notes": "The freshmen scholarship table supplies the deadline and application route. Oros eligibility rules specify FAFSA, admission, annual value and renewal obligations.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C642": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.cmich.edu/undergraduate/cost-aid-scholarships/scholarships",
+      "https://www.cmich.edu/offices-departments/span-center/mac-scholars-program",
+      "https://www.cmich.edu/offices-departments/span-center/mac-scholars-program/about-mac-scholarships",
+      "https://www.cmich.edu/offices-departments/span-center/mac-scholars-program/how-to-apply-for-mac-scholarship-program"
+    ],
+    "notes": "CMU lists one January deadline across the three MAC awards. The program pages confirm the Detroit condition for Cofer, application materials, housing and duration.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C643": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.wright.edu/enrollment-services/financial-aid/first-year-scholarships",
+      "https://www.wright.edu/enrollment-services/financial-aid/scholarship-policies"
+    ],
+    "notes": "Wright State publishes fall 2027 general and priority dates, typical GPA and both campus tables. The policy page lists renewal requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C644": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.wright.edu/enrollment-services/financial-aid/first-year-scholarships",
+      "https://www.wright.edu/enrollment-services/financial-aid/scholarship-policies"
+    ],
+    "notes": "The honors section specifies the cutoff, GPA, application and range. The renewal policy lists the Honors Competitive Scholarship among awards with a 3.0 GPA and 30-credit standard.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C645": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.oakland.edu/financialaid/available-financial-assistance/undergrad/"
+    ],
+    "notes": "The fall 2027 table confirms priority timing, four-year values, the GPA-only route, score thresholds and the cap on combined awards.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C646": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.indianastate.edu/costs-aid/scholarships/freshman-scholarships",
+      "https://www.indianastate.edu/media/9158/download?inline"
+    ],
+    "notes": "The university distinguishes February admission and scholarship deadlines. The 2027–28 rules require FAFSA for retention and cap coverage at the in-state tuition rate.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C647": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.indianastate.edu/costs-aid/scholarships/freshman-scholarships",
+      "https://www.indianastate.edu/media/9167/download?inline",
+      "https://www.indianastate.edu/media/9169/download?inline"
+    ],
+    "notes": "Indiana State lists common fall admission timing and international exclusions for both scholarships. The 2027–28 rules confirm each GPA and award amount and the renewal terms.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C648": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.indianastate.edu/costs-aid/scholarships/freshman-scholarships",
+      "https://www.indianastate.edu/media/9172/download?inline"
+    ],
+    "notes": "The 2027–28 program and rules confirm the amount, automatic consideration, discount exclusions and renewal conditions. Neither gives a term-specific closing date.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The final admission date for scholarship consideration is not specified."
+    ]
+  },
+  "C649": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.hope.edu/academics/art-and-art-history/special-programs-opportunities/distinguished-artist-award.html"
+    ],
+    "notes": "The Art and Art History Department confirms its February portfolio cutoff, submission format, award amount and degree requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C650": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.hope.edu/academics/english/special-programs-opportunities/daa-cw.html"
+    ],
+    "notes": "The English Department provides fall 2027 application instructions, the submission date and renewal conditions. It describes $3,000 as typical.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C651": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://hope.edu/academics/dance/scholarship-auditions/"
+    ],
+    "notes": "Hope confirms the separate February scholarship cutoff, award schedule, application materials and continuing participation expectations.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C652": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://hope.edu/academics/theatre/special-programs-opportunities/distinguished-artists-award.html"
+    ],
+    "notes": "Hope's theatre department gives the March 1 application cutoff for its March 5 audition day, earlier alternate scheduling rules and a campus visit requirement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C653": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.unk.edu/first-time-freshmen-scholarships.php",
+      "https://www.unk.edu/admissions/admitted-student-checklists/freshmen.php"
+    ],
+    "notes": "The fall 2027 merit table and admitted student calendar confirm the matching application process, March deadline, award components and GPA calculation.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C654": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.unk.edu/first-time-freshmen-scholarships.php",
+      "https://www.unk.edu/admissions/admitted-student-checklists/freshmen.php"
+    ],
+    "notes": "UNK distinguishes one two-year scholarship from the additional awards and lists the scores as a preference. Its admitted student calendar confirms the 2027 date.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C655": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.unk.edu/first-time-freshmen-scholarships.php",
+      "https://www.unk.edu/admissions/admitted-student-checklists/freshmen.php"
+    ],
+    "notes": "The Cope listing confirms annual funding, eligibility, business and community tracks, and incompatible awards. UNK dates its admitted student scholarship application to March 1, 2027.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C656": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.unk.edu/first-time-freshmen-scholarships.php",
+      "https://www.unk.edu/admissions/admitted-student-checklists/freshmen.php",
+      "https://unknews.unk.edu/2025/02/06/unk-launches-10000-scholarship-for-future-nurses/"
+    ],
+    "notes": "The current UNK listing confirms eligible counties, admission criteria, annual funding and application requirements. UNK’s launch announcement confirms the two-year award total. The checklist dates the application to 2027.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C657": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.unk.edu/first-time-freshmen-scholarships.php",
+      "https://www.unk.edu/admissions/admitted-student-checklists/freshmen.php"
+    ],
+    "notes": "The donor listing explicitly describes a variable award, a declared major and a sixth-semester GPA requirement. The application calendar confirms the 2027 deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C658": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://admissions.uiowa.edu/cost-aid/first-year-resident-scholarships"
+    ],
+    "notes": "Iowa’s resident page confirms fall 2027 review with or without test scores, the annual award range, deadline and renewal conditions.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C659": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.umkc.edu/financial-aid/financial-aid/scholarships/first-time-college-student.php",
+      "https://www.umkc.edu/financial-aid/scholarships-grants/torchbearers-fellow-award.php"
+    ],
+    "notes": "UMKC's fall 2027 overview confirms the automatic consideration date. Award terms confirm both academic minimums, eligible citizenship, housing conditions and renewal.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C660": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.umkc.edu/financial-aid/financial-aid/scholarships/first-time-college-student.php",
+      "https://www.umkc.edu/financial-aid/scholarships-grants/roo-nation-scholarship.php"
+    ],
+    "notes": "Both pages confirm the waiver and the April 1 award-specific date. UMKC's first-year page allows stacking while the individual award terms state only the highest automatic award applies.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Confirm whether the waiver can be added to an existing automatic merit scholarship."
+    ]
+  },
+  "C680": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.una.edu/admissions/new-freshmen/scholarships.html",
+      "https://www.una.edu/financial-aid/docs/Terms-and-Conditions.pdf"
+    ],
+    "notes": "UNA’s 2027 chart distinguishes no-score and low-score applicants, lists the two GPA bands and confirms the transcript cutoff and housing limits.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C681": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.una.edu/admissions/new-freshmen/scholarships.html",
+      "https://www.una.edu/financial-aid/docs/Terms-and-Conditions.pdf"
+    ],
+    "notes": "The 2027 leadership section confirms both academic thresholds, variable funding, résumé length and automatic housing review.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C682": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.una.edu/admissions/new-freshmen/scholarships.html",
+      "https://www.una.edu/honors/how-to-apply.html"
+    ],
+    "notes": "The freshman page confirms tuition, housing and priority timing. Honors admissions distinguishes competitive academic benchmarks from requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C683": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.una.edu/admissions/new-freshmen/scholarships.html",
+      "https://www.una.edu/financial-aid/docs/Terms-and-Conditions.pdf"
+    ],
+    "notes": "The 2027 freshman page gives separate attendance evidence instructions, the application deadline, the annual split and the renewal period.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C684": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://uca.edu/scholarships/entering-freshman/",
+      "https://uca.edu/scholarships/files/2026/06/2027-2028-Academic-Scholarship-Policy-Updated-06.01.2026.pdf"
+    ],
+    "notes": "UCA’s 2027–28 chart separates the early Achievement cutoff from the other three deadlines. Its policy confirms the GPA bands, credit rules and citizenship requirement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C685": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://uca.edu/scholarships/entering-freshman/",
+      "https://uca.edu/honors/apply/",
+      "https://uca.edu/honors/scholarship-faq/"
+    ],
+    "notes": "The 2027–28 chart gives package estimates. The honors application confirms the exact deadline, essays and references. The FAQ explains replacement and renewal rules.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C686": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarships.fiu.edu/browse-scholarships/merit-scholarships/index.html",
+      "https://scholarships.fiu.edu/browse-scholarships/merit-scholarships/policies-renewal/"
+    ],
+    "notes": "FIU lists distinct nonresident benefits and a first-choice deadline. Its renewal policy names FIU National Merit and confirms annual GPA and credit requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C687": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.uta.edu/administration/fao/scholarships/merit",
+      "https://www.uta.edu/administration/fao/scholarships-old",
+      "https://www.uta.edu/administration/fao/scholarships/terms-conditions"
+    ],
+    "notes": "UTA’s fall 2027 schedule confirms amounts and the March deadline. The current merit page and scholarship terms detail applicant exclusions, acceptance and renewal.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C688": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.troy.edu/scholarships-costs-aid/scholarships/index.html",
+      "https://troy.awardspring.com/Home/ScholarshipDetails/489720",
+      "https://troy.awardspring.com/Home/ScholarshipDetails/489719",
+      "https://troy.awardspring.com/Home/ScholarshipDetails/489718",
+      "https://helpdesk.troy.edu/TDClient/1924/Portal/KB/PrintArticle?ID=44691&SIDs=11124"
+    ],
+    "notes": "Troy describes three academic tiers with a common GPA requirement and credit cap. Each of the three AwardSpring entries confirms the February 2027 closing date.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Troy confirms the three benefit packages but gives no tier-specific renewal conditions or duration. Check the scholarship agreement for those terms."
+    ]
+  },
+  "C689": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.troy.edu/scholarships-costs-aid/scholarships/index.html",
+      "https://troy.awardspring.com/Home/ScholarshipDetails/490138",
+      "https://helpdesk.troy.edu/TDClient/1924/Portal/KB/PrintArticle?ID=44691&SIDs=11124"
+    ],
+    "notes": "Troy specifies the eligible school roles, counselor recommendation and one-per-school limit. The university’s portal lists the same award under Achievement in Leadership and gives its 2027 deadline.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Troy confirms full tuition for up to four years. Ask for the specific renewal GPA and credit requirements before accepting."
+    ]
+  },
+  "C690": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.troy.edu/scholarships-costs-aid/scholarships/index.html",
+      "https://troy.awardspring.com/Home/ScholarshipDetails/489724",
+      "https://helpdesk.troy.edu/TDClient/1924/Portal/KB/PrintArticle?ID=44691&SIDs=11124"
+    ],
+    "notes": "Troy confirms the annual range, score and GPA thresholds and leadership résumé. AwardSpring supplies the 2027 date.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The published annual range is confirmed. Troy directs recipients to contact the awarding office for renewal requirements and duration."
+    ]
+  },
+  "C691": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.troy.edu/scholarships-costs-aid/scholarships/index.html",
+      "https://troy.awardspring.com/Home/ScholarshipDetails/489716"
+    ],
+    "notes": "Troy lists eligible states, the published range, renewal GPA and stacking limits. AwardSpring confirms the 2027 deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C692": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.tarleton.edu/scholarships/guaranteed-awards/freshman-guaranteed-scholarship/",
+      "https://www.tarleton.edu/finaid/",
+      "https://www.tarleton.edu/admissions/dhsp/"
+    ],
+    "notes": "The freshman grid details rank, scores, application and renewal. The financial aid calendar confirms the exact priority date. The partner chart shows the higher guarantee.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C693": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.winthrop.edu/finaid/academic-scholarships.aspx",
+      "https://www.winthrop.edu/news-events/winthrop-university-guarantees-admission-scholarship-support-for-top-sc-high-school-students.aspx"
+    ],
+    "notes": "The 2027–28 aid page gives both residency grids, the file deadline and renewal rules. The university announcement confirms the guarantee begins in fall 2027.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C694": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.winthrop.edu/finaid/academic-scholarships.aspx"
+    ],
+    "notes": "Winthrop identifies this as a separate in-state supplement and confirms the participation requirement, annual amount, four-year value and freshman application rules.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C695": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.usm.edu/luckyday-scholars/application-guidelines.php",
+      "https://www.usm.edu/luckyday-scholars/faqs.php",
+      "https://www.usm.edu/scholarships-financial-wellness/freshman_scholarships/competitiveprograms.php",
+      "https://www.usm.edu/scholarships-financial-wellness/freshman_scholarships/leadershipprogram.php"
+    ],
+    "notes": "The program’s fall 2027 instructions list required materials, financial need consideration and the cutoff. Its FAQ confirms the amount, housing, service and renewal requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C696": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.usm.edu/scholarships-financial-wellness/freshman_scholarships/leadershipprogram.php",
+      "https://www.usm.edu/undergraduate-admissions/usm_counselor_hub.php",
+      "https://www.usm.edu/scholarships-financial-wellness/freshman_scholarships/competitiveprograms.php"
+    ],
+    "notes": "The Class of 2027 admissions calendar and competitive programs instructions confirm the January deadline and Slate portal. The program lists the base award, nonresident supplement and credit requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C697": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.longwood.edu/financialaid/types-of-aid/scholarships/",
+      "https://www.longwood.edu/admissions/high-school-students/application-procedures--deadlines/"
+    ],
+    "notes": "Longwood separates earlier guaranteed awards from potential regular awards in its fall 2027 table. Its application calendar confirms the regular admission date and the nursing exception.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C698": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.jsu.edu/finaid/scholarships/new-student-merit-based-scholarships.html",
+      "https://www.jsu.edu/admissions/freshmen/"
+    ],
+    "notes": "Jax State confirms the award tables, automatic review, GPA and optional score rules. Its admission timeline distinguishes competitive applications from upgrades.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The university gives score upgrade dates but no separate calendar cutoff for initial merit review. Confirm the admission timetable for your entry term."
+    ]
+  },
+  "C699": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.eku.edu/scholarship-opportunities/",
+      "https://www.eku.edu/tuition-and-aid/merit-scholarships/"
+    ],
+    "notes": "Two EKU pages agree on the five named awards and amounts. The scholarship page labels the 2027–28 grid and supplies renewal thresholds.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "EKU gives recurring admission and acceptance dates without years. Confirm the dates for your entering class."
+    ]
+  },
+  "C700": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.usm.edu/honors/scholarships.php",
+      "https://www.usm.edu/honors/apply.php",
+      "https://www.usm.edu/undergraduate-admissions/usm_counselor_hub.php",
+      "https://www.usm.edu/honors/honors-college-student-handbook.php"
+    ],
+    "notes": "The Class of 2027 calendar and handbook support the deadline and standing rules. The scholarship page explains the three packages. The public application page still displays prior-cycle prompts.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The displayed essay prompts are for fall 2026. Check GO for current prompts and video instructions before preparing responses."
+    ]
+  },
+  "C701": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.ulm.edu/scholarships/freshmen.html",
+      "https://www.ulm.edu/scholarships/outofstate.html"
+    ],
+    "notes": "ULM gives explicit fall 2027 entry, test and priority dates. Its cost table still bears a 2026–27 heading.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "Confirm the academic and housing amounts in the 2027–28 award letter. The university has not relabeled the published grid.",
+      "Verify the GPA and score bands when ULM publishes a 2027–28 grid."
+    ]
+  },
+  "C702": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.ulm.edu/scholarships/outofstate.html",
+      "https://www.ulm.edu/scholarships/freshmen.html"
+    ],
+    "notes": "The university separately lists domestic freshman GPA and section minima, waiver value and enrollment rules. The freshman page gives the admission priority date.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "unconfirmed",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "No separate waiver deadline appears on the Warhawk page.",
+      "The office does not specify whether admission alone completes the application. Confirm any additional steps.",
+      "The annual waiver amount is posted, but its renewal conditions and maximum duration are unclear."
+    ]
+  },
+  "C720": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://enrollment.washcoll.edu/register/cin27",
+      "https://www.washcoll.edu/admissions/admitted/honors-fellowships.php"
+    ],
+    "notes": "The 2027 form confirms the essay length and distinguishes the single experiential stipend from the renewable scholarship. Admissions lists the deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C721": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://enrollment.washcoll.edu/register/larrabee27",
+      "https://www.washcoll.edu/admissions/admitted/honors-fellowships.php"
+    ],
+    "notes": "The college lists the four-year limit and renewal GPA. The 2027 form specifies different portfolio and participation rules for each discipline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C722": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://enrollment.washcoll.edu/register/harwood27",
+      "https://www.washcoll.edu/admissions/admitted/honors-fellowships.php"
+    ],
+    "notes": "The application specifies an original essay and confirms there is no continuing major requirement. Admissions lists one renewable award.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C723": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://enrollment.washcoll.edu/register/sk27",
+      "https://www.washcoll.edu/admissions/admitted/honors-fellowships.php"
+    ],
+    "notes": "The Sophie Kerr application confirms multiple genres are accepted and no English major is required. Admissions provides the date and yearly award.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C724": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://enrollment.washcoll.edu/register/tm27",
+      "https://www.washcoll.edu/admissions/admitted/honors-fellowships.php"
+    ],
+    "notes": "Admissions lists the annual value and date. The 2027 application gives three submission options and requires a theatre major for continued funding.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C725": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://enrollment.washcoll.edu/register/qc27",
+      "https://www.washcoll.edu/learn-by-doing/starr/quill_and_compass_scholarships.php",
+      "https://www.washcoll.edu/admissions/admitted/honors-fellowships.php"
+    ],
+    "notes": "The Starr Center details the standard scholarship and funded cohort size. The application gives two options for the writing sample. This entry excludes the separate Gilder Lehrman award.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C726": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.uvm.edu/studentfinancialservices/scholarships-prospective-out-state-resident-and-international-students",
+      "https://www.uvm.edu/admissions/undergraduate/application-deadlines"
+    ],
+    "notes": "UVM ties selection to admission. Both remaining application plans have the same submission and completion dates. The two tuition rates carry different award caps.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C727": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.ursinus.edu/offices/financial-aid-and-scholarships/scholarship-opportunities/specialty-scholarships/abele-scholars/how-to-apply/",
+      "https://www.ursinus.edu/offices/financial-aid-and-scholarships/scholarship-opportunities/specialty-scholarships/abele-scholars/benefits-of-being-an-abele-scholar/",
+      "https://www.ursinus.edu/live/news/9877-ursinus-secures-more-than-10-million-in-projected-suppo"
+    ],
+    "notes": "The dated college announcement confirms the two deadlines and selection requirements. The benefits page separates the annual scholarship from reimbursements and conditional loan payments.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C728": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://allegheny.edu/cost-and-aid/scholarship-opportunities/impact-scholarship/"
+    ],
+    "notes": "Allegheny confirms the final application date, in-person interview and renewal rules. FAFSA eligibility is required. A typical GPA is not an application cutoff.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C729": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.mcdaniel.edu/admissions-cost/cost-financial-aid/types-financial-aid/mcdaniel-scholarships",
+      "https://www.mcdaniel.edu/admissions-cost/undergraduate-admissions"
+    ],
+    "notes": "McDaniel publishes separate rates for residents and commuters. The regular admission deadline applies to the automatic review, with space-dependent late admission.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C730": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.uvm.edu/studentfinancialservices/scholarships-prospective-vermont-resident-students",
+      "https://www.uvm.edu/admissions/undergraduate/application-deadlines"
+    ],
+    "notes": "Both resident academic scholarships share the same admission review and renewal rules. The 2027 admissions calendar distinguishes application and completion dates.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C731": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.rit.edu/admissions/aid/merit-based-scholarships",
+      "https://www.rit.edu/admissions/sites/rit.edu.admissions/files/docs/Guide-Financial-Aid-Scholarships-27-28.pdf",
+      "https://www.rit.edu/admissions/first-year-application"
+    ],
+    "notes": "The 2027–28 aid guide confirms annual amounts and the admissions timeline. The merit page limits the standard rates to students outside the separate NTID guidelines.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C732": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://rit.edu/first-scholarship",
+      "https://www.rit.edu/admissions/aid/merit-based-scholarships",
+      "https://www.rit.edu/admissions/sites/rit.edu.admissions/files/docs/Guide-Financial-Aid-Scholarships-27-28.pdf",
+      "https://www.rit.edu/admissions/first-year-application"
+    ],
+    "notes": "RIT’s 2027–28 guide and merit page agree on the annual amount and admission cutoff. The application instructs students to submit the scholarship form before the admission deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C733": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.rit.edu/admissions/aid/merit-based-scholarships",
+      "https://www.rit.edu/admissions/sites/rit.edu.admissions/files/docs/Guide-Financial-Aid-Scholarships-27-28.pdf",
+      "https://www.rit.edu/admissions/first-year-application"
+    ],
+    "notes": "The 2027–28 guide and RIT’s merit page specify two completed classes, the award cap and the admission deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C734": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.rit.edu/admissions/aid/merit-based-scholarships",
+      "https://www.rit.edu/admissions/sites/rit.edu.admissions/files/docs/Guide-Financial-Aid-Scholarships-27-28.pdf",
+      "https://www.rit.edu/admissions/first-year-application"
+    ],
+    "notes": "The 2027–28 guide confirms the first-year terms and January deadline. RIT’s current merit page extends eligibility to transfer students.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C735": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.rit.edu/admissions/aid/merit-based-scholarships",
+      "https://www.rit.edu/admissions/sites/rit.edu.admissions/files/docs/Guide-Financial-Aid-Scholarships-27-28.pdf",
+      "https://www.rit.edu/admissions/first-year-application"
+    ],
+    "notes": "The 2027–28 guide confirms the amount and application date. The merit page confirms the award decision comes after the deposit deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C736": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.ursinus.edu/offices/financial-aid-and-scholarships/scholarship-opportunities/specialty-scholarships/creative-performing-arts-scholarship/"
+    ],
+    "notes": "The college confirms full tuition and the two January steps. Its public scholarship form instructions do not name the application year.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The admission and scholarship dates have no published cycle year."
+    ]
+  },
+  "C737": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.ursinus.edu/offices/financial-aid-and-scholarships/scholarship-opportunities/specialty-scholarships/creative-writing-award/"
+    ],
+    "notes": "The award page confirms full tuition, the portfolio limit and the interview. The deadline has no year and the two genre lists differ.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The page gives January dates without a cycle year.",
+      "Confirm whether a creative nonfiction-only sample qualifies."
+    ]
+  },
+  "C738": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.montclair.edu/admissions-aid/financial-aid/scholarships-awards",
+      "https://www.montclair.edu/admissions-aid/how-apply-montclair-state-university/how-apply-montclairs-undergraduate-programs"
+    ],
+    "notes": "The university lists a March scholarship deadline and separate nursing cutoff. The Presidential Scholarship terms do not specify a dollar amount.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The official scholarship terms do not give a dollar range for first-year awards."
+    ]
+  },
+  "C739": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.susqu.edu/admission/financial-aid/scholarships-grants/",
+      "https://www.susqu.edu/admission/apply/deadlines-requirements/"
+    ],
+    "notes": "The current scholarship page lists the annual amount and full-time renewal conditions. The admission schedule omits the year of the Regular Decision cutoff.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The admission calendar lists February 1 without a year."
+    ]
+  },
+  "C760": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.wright.edu/enrollment-services/financial-aid/international-undergraduate-student-scholarships"
+    ],
+    "notes": "The International Ambassador section specifies two fall 2027 recipients, a March 12 application deadline, an essay after admission and annual credit and GPA requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C761": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.wright.edu/enrollment-services/financial-aid/international-undergraduate-student-scholarships"
+    ],
+    "notes": "The 2027–28 UCIE section confirms the GPA tiers, consideration upon admission while funds last, visa restrictions and renewal standards.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C762": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.wright.edu/enrollment-services/financial-aid/international-undergraduate-student-scholarships"
+    ],
+    "notes": "Wright State lists the nine countries and the separate high school location condition, along with the award at admission, funding limit and renewal terms for 2027–28.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C763": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://sfs.mst.edu/financialaid/typesofaid/scholarships/freshmen/automaticscholarships/merit-based/international/",
+      "https://futurestudents.mst.edu/admissions/international/freshmen/",
+      "https://sfs.mst.edu/financialaid/managingyouraid/maintainingeligibility/scholarshiprenewalcriteria/"
+    ],
+    "notes": "The university confirms the fall 2027 award and restrictions. International admissions calls December 1 a recommendation for fall and states applications remain open afterward.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C764": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.uah.edu/admissions/undergraduate/financial-aid/scholarships/international",
+      "https://www.uah.edu/admissions/undergraduate/financial-aid/scholarships/academic-scholarships"
+    ],
+    "notes": "UAH publishes separate 2027–28 international GPA tiers and renewal requirements. The December 15 date on the same page applies to competitive scholarships.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Confirm the admission cutoff for automatic academic scholarship consideration with UAH for your entry term."
+    ]
+  },
+  "C765": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.uidaho.edu/financial-aid/scholarships/international-scholarship"
+    ],
+    "notes": "Idaho distinguishes rolling intake from its two priority dates and confirms the tuition share, application options, internship requirement and renewal standards.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C766": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://utulsa.edu/admissions/apply/international-students/international-scholarships/"
+    ],
+    "notes": "Tulsa specifies the March 2027 submission route and deadline, leadership prompt, two half-tuition awards and 3.0 renewal threshold.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C767": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.iastate.edu/admission-and-aid/admissions/international-admissions/international-merit-scholarships"
+    ],
+    "notes": "Iowa State separates the first-year and transfer grids and publishes recurring priority, final and admission acceptance dates by term. The first-year grid has no calendar year.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C768": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://admissions.tc.umn.edu/global-excellence-scholarships",
+      "https://admissions.tc.umn.edu/admissions/international-freshman-admissions-timeline",
+      "https://admissions.tc.umn.edu/apply/freshman-application-deadlines",
+      "https://admissions.tc.umn.edu/certification-finances-form"
+    ],
+    "notes": "The scholarship FAQ and international timeline confirm the standing admission dates, waiver range, visa rules and credit requirements. The finance form identifies the March 2027 notification window, but the admission dates do not print a year.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C769": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://isss.uoregon.edu/icsp",
+      "https://www.uoregon.edu/admissions/undergraduate/find-your-path/international/documents-and-scholarships/international-scholarships/",
+      "https://isss.uoregon.edu/icsp/application"
+    ],
+    "notes": "The ICSP overview lists the February 2027 deadline and annual service commitment. The application guide still shows 2026 dates, so confirm the current workflow and qualifications.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "Recheck the GPA, resources and status rules when the application guide is updated for fall 2027.",
+      "Confirm the 2027 dashboard sequence and required documents before submitting."
+    ]
+  },
+  "C770": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.stonybrook.edu/commcms/welcome/scholarship/"
+    ],
+    "notes": "Stony Brook confirms both dates, the half-tuition award and the video requirement. Renewal terms are issued individually in the official offer.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C771": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://miamioh.edu/onestop/financial-aid/funding-opportunities/scholarships/international-scholarships.html"
+    ],
+    "notes": "Miami states the tuition minimum, recurring application and deposit dates and Oxford renewal rules. The scholarship section does not identify a year or show all portal materials.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Check the admitted-student portal for the current form and any required attachments."
+    ]
+  },
+  "C772": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://international.valenciacollege.edu/scholarships.php"
+    ],
+    "notes": "Valencia lists first-time applicant criteria and specific summer and fall 2027 deadlines. The first-term award has no renewal.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C773": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.southalabama.edu/departments/globalusa/internationalscholarships.html"
+    ],
+    "notes": "Global USA confirms the standing fall priority dates for full admission, the JagSPOT application, visa restrictions and the annual renewal condition.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C774": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.mnsu.edu/paying-for-college/scholarships/international-student-scholarships/global-maverick-access-scholarship/"
+    ],
+    "notes": "The university lists the eligible countries and five admission criteria, plus standing application dates, the portal path and conditions for keeping the award.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C775": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.gcsu.edu/international/tuition-fees",
+      "https://www.gcsu.edu/international/application-checklist-deadlines",
+      "https://www.gcsu.edu/sites/default/files/documents/2026-12/Intl%20Undergraduate%20Application%20Packet-2026%20Fillable.pdf"
+    ],
+    "notes": "The December 2026 packet confirms the eligibility, waiver and renewal rules. Part IV discusses an extra recommendation beyond the two listed on the form.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Ask the Global Education Center whether an additional recommendation is required beyond the two names shown on the ISS form."
+    ]
+  },
+  "C776": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.geneseo.edu/financial_aid/scholarships/"
+    ],
+    "notes": "Geneseo confirms the annual tuition limit, four-year duration, automatic review and recurring priority dates. The international section omits ongoing academic requirements.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Check the renewal conditions on your award letter. Geneseo publishes the amount and duration without a required GPA or credit load in the international section."
+    ]
+  },
+  "C777": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://international.unm.edu/undergraduate/scholarship-and-cost-of-attendance.html",
+      "https://international.unm.edu/admission/undergraduate/scholarships/amigo.html"
+    ],
+    "notes": "The 2027–28 international admissions table and the separate Amigo page agree on the tuition benefit and first-year academic thresholds but differ on priority dates and renewal rules.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Ask International Admissions which fall and spring priority dates govern your entry term.",
+      "Confirm whether the newer 2.5 GPA renewal rule or the separate 3.0 rule applies to your offer."
+    ]
+  },
+  "C800": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.iastate.edu/admission-and-aid/admissions/transfer-students/transfer-scholarships"
+    ],
+    "notes": "Iowa State gives the same OneApp deadline for both entry terms and requires an admission offer before that date. The member award has its own GPA and renewal requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C801": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.iastate.edu/admission-and-aid/admissions/transfer-students/transfer-scholarships"
+    ],
+    "notes": "Iowa State confirms separate GPA and credit requirements, a shared fall preference date and common renewal rules. The two awards cannot be combined.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C802": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.iastate.edu/admission-and-aid/admissions/transfer-students/transfer-scholarships"
+    ],
+    "notes": "The university confirms both 2027 deadlines, the 45-credit threshold, the financial need requirement and the one-time amount.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C803": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.indianastate.edu/costs-aid/scholarships/transfer-scholarships",
+      "https://www.indianastate.edu/media/9176/download?inline"
+    ],
+    "notes": "Indiana State lists four competitive awards. The 2027–28 rules confirm the transfer GPA and four-semester limit. The tuition benefit is capped at the in-state rate.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C804": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.indianastate.edu/costs-aid/scholarships/transfer-scholarships",
+      "https://www.indianastate.edu/media/9182/download?inline"
+    ],
+    "notes": "The university separates its admission and scholarship deadlines. The 2027–28 award rules confirm the tuition limit, GPA for renewal and first-year meeting requirement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C805": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.indianastate.edu/costs-aid/scholarships/transfer-scholarships",
+      "https://www.indianastate.edu/media/9183/download?inline"
+    ],
+    "notes": "The 2027–28 university page and award rules confirm admission-based review, the annual amount and the conditions for two additional years.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C806": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.mtsu.edu/financial-aid/incoming-transfer/"
+    ],
+    "notes": "MTSU specifies the fall transcript cutoff and March 2027 admission file deadline. The 60 hours must be earned before enrollment. Renewal is reviewed each fall and spring.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C807": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.mtsu.edu/financial-aid/incoming-transfer/"
+    ],
+    "notes": "MTSU confirms the annual application window, the required adviser letter, the 30-hour minimum and the second-year renewal rules.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C808": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.mtsu.edu/financial-aid/incoming-transfer/",
+      "https://honors.mtsu.edu/transfer/",
+      "https://honors.mtsu.edu/transfer-stepstoapply/"
+    ],
+    "notes": "The Honors College gives semester amounts and the financial aid office limits the higher award to select nonresident recipients. Fellowship-specific renewal conditions need confirmation.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Check the current fellowship agreement for the minimum GPA to keep the award and any further renewal conditions."
+    ]
+  },
+  "C809": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://louisville.edu/cost-aid/undergraduate-scholarships-aid/transfer-adult-scholarships-aid"
+    ],
+    "notes": "Louisville confirms the four GPA bands, fall and spring enrollment conditions, priority date and limited availability after that date.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C810": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.alvernia.edu/admissions-aid/transfer-students/undergraduate-transfer-scholarships"
+    ],
+    "notes": "Alvernia lists a full-tuition opportunity for Reading city residents graduating from RACC. It gives a June 2027 application deadline but leaves the term limit unspecified.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Confirm the award duration and renewal conditions in the current Reading Collegiate Scholars agreement."
+    ]
+  },
+  "C811": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://admissions.missouri.edu/costs-aid/scholarships/transfer-scholarships/",
+      "https://financialaid.missouri.edu/scholarships/transfer-students/"
+    ],
+    "notes": "Admissions lists the fall 2027 Missouri resident tiers and alternate test route. Student Financial Aid confirms the automatic process and six-semester ceiling.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C812": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://admissions.missouri.edu/costs-aid/scholarships/transfer-scholarships/",
+      "https://financialaid.missouri.edu/scholarships/transfer-students/"
+    ],
+    "notes": "Mizzou’s fall 2027 table confirms the tuition limit and two nonresident amounts. Student Financial Aid specifies the residency and renewal rules.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C813": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://admissions.missouri.edu/costs-aid/scholarships/transfer-scholarships/",
+      "https://financialaid.missouri.edu/scholarships/transfer-students/"
+    ],
+    "notes": "Mizzou confirms the annual PTK amount and requires proof sent by the college. Its general rule for students with fewer than 24 hours does not name a PTK-specific score.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "Confirm any minimum test scores for PTK applicants transferring fewer than 24 hours before relying on this award."
+    ]
+  },
+  "C814": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/transfer/index.html",
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/resources/transfer-eligibility-requirements/index.html",
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/resources/filter-fall-2027.html",
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/resources/renewal-requirements/index.html",
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/resources/renewal-requirements/renewal/index.html"
+    ],
+    "notes": "K-State publishes three transfer discounts and estimated savings at 30 hours. Its renewal policies require a cumulative 3.00 GPA and annual credit completion.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C815": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/transfer/index.html",
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/resources/transfer-eligibility-requirements/index.html",
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/resources/filter-fall-2027.html",
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/resources/renewal-requirements/index.html",
+      "https://www.k-state.edu/sfa/scholarships-aid/awards/resources/renewal-requirements/renewal/index.html"
+    ],
+    "notes": "K-State’s 2027 transfer table specifies the Missouri residency requirement and college GPA. The projected amount assumes 30 credits.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C816": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.radford.edu/admissions/transfer/scholarships-financial-aid.html",
+      "https://www.radford.edu/financial-aid/aid-types.html"
+    ],
+    "notes": "The 2027–28 transfer table sets amounts and thresholds by tuition status. The separate aid page supplies the renewal GPAs and June enrollment confirmation policy.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "C817": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.radford.edu/admissions/transfer/scholarships-financial-aid.html",
+      "https://www.radford.edu/financial-aid/aid-types.html"
+    ],
+    "notes": "The transfer and aid pages agree on the membership proof and annual amount. The PTK renewal paragraph refers to a different scholarship.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The renewal paragraph names Transfer Excellence when stating a 2.80 GPA. Confirm the GPA for Phi Theta Kappa with Radford."
+    ]
+  },
+  "O700": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://futureofstemscholars.org/FOSSI/apply",
+      "https://futureofstemscholars.org/about/press/releases/09-18-2026/future-stem-scholars-initiative-opens-applications-2027-stem",
+      "https://www.tfaforms.com/5192946",
+      "https://futureofstemscholars.org/fossi/FAQ"
+    ],
+    "notes": "The 2027 release and timeline both give January 8, 2027. The active form requires senior status, a transcript and guardian consent. FOSSI confirms the four-year amount, financial need and renewal rules.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O701": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.ametsoc.org/ams/information-for/students/ams-scholarships-and-fellowships/ams-senior-named-scholarships/",
+      "https://apply.ametsoc.org/prog/ams_senior_named_scholarship_/"
+    ],
+    "notes": "AMS lists the final-year award range, degree and GPA criteria. Its 2027 portal specifies the closing time and three professional recommendations.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O702": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://foundation.asnt.org/funding/ndt-scholarships/engineering-undergraduate-scholarship"
+    ],
+    "notes": "The ASNT Foundation gives the January 2027 cutoff, award amount, graduation rule and required faculty support for this engineering award.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O703": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://foundation.asnt.org/funding/ndt-scholarships/james-j-treat-scholarship"
+    ],
+    "notes": "The Treat page confirms the undergraduate coursework rule, January 2027 close, July payment, application materials and report requirement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O704": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://foundation.asnt.org/funding/ndt-scholarships/robert-b-oliver-scholarship"
+    ],
+    "notes": "The Oliver criteria confirm the January 2027 deadline, funding and application steps for the associate degree or certificate route.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O705": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://foundation.asnt.org/funding/ndt-scholarships/charles-hellier-iii-scholarship"
+    ],
+    "notes": "The Hellier page confirms eligibility before enrollment, the January 2027 deadline, $10,000 award, instructor letter and final report.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O706": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1232",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/national-society/scholarships/general-info",
+      "https://www.dar.org/national-society/scholarships/nursing-medical-scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs"
+    ],
+    "notes": "The 2027 DAR portal and nursing page both specify three awards of $2,500. The checklist confirms the need and program evidence, upload rules and cutoff.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "DAR’s FAQ specifies one page for the statement and the portal lists a 1,000-word limit. Meet both limits and check the form before submitting."
+    ]
+  },
+  "O707": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1242",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/national-society/scholarships/general-info",
+      "https://www.dar.org/national-society/scholarships/nursing-medical-scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs"
+    ],
+    "notes": "The Cogswell entry gives the 2027 deadline, two award amounts, eligible relationships and membership number rule. DAR’s portal lists required documents.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "DAR’s FAQ specifies one page for the statement and the portal lists a 1,000-word limit. Meet both limits and check the form before submitting."
+    ]
+  },
+  "O708": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1201",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/national-society/scholarships/general-info",
+      "https://www.dar.org/national-society/scholarships/nursing-medical-scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs"
+    ],
+    "notes": "The DAR application confirms the 2027 date, two $2,000 awards and a regional preference. The nursing page and portal describe proof of acceptance and need.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "DAR’s FAQ specifies one page for the statement and the portal lists a 1,000-word limit. Meet both limits and check the form before submitting."
+    ]
+  },
+  "O709": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1236",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/national-society/scholarships/general-info",
+      "https://www.dar.org/national-society/scholarships/nursing-medical-scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs"
+    ],
+    "notes": "The 2027 DAR opportunity confirms funding for four students and explicitly includes art and music therapy. DAR documents the financial need and enrollment requirements.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "DAR’s FAQ specifies one page for the statement and the portal lists a 1,000-word limit. Meet both limits and check the form before submitting."
+    ]
+  },
+  "O710": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1230",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/national-society/scholarships/general-info",
+      "https://www.dar.org/national-society/scholarships/scholarships-1",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs"
+    ],
+    "notes": "The 2027 mathematics award listing and DAR terms distinguish the renewal GPA from initial eligibility and confirm the value, June transcript requirement and January deadline.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "DAR’s FAQ specifies one page for the statement and the portal lists a 1,000-word limit. Meet both limits and check the form before submitting."
+    ]
+  },
+  "O711": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1207",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/national-society/scholarships/general-info",
+      "https://www.dar.org/national-society/scholarships/scholarships-1",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs"
+    ],
+    "notes": "The 2027 science entry confirms both the initial and renewal GPA, eligible degrees, exclusions, funding and transcript deadline. The portal describes submission requirements.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "DAR’s FAQ specifies one page for the statement and the portal lists a 1,000-word limit. Meet both limits and check the form before submitting."
+    ]
+  },
+  "O712": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.afcea.org/stem-majors-scholarships"
+    ],
+    "notes": "AFCEA confirms the single form, three award amounts, 2027 window and academic, citizenship and document requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O713": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://scholarship.aws.org/applications/",
+      "https://www.aws.org/Career-Resources/Students/Scholarships/National-Scholarships/",
+      "https://scholarship.aws.org/applications/faq.asp"
+    ],
+    "notes": "The application portal names the 2027–28 cycle and March 1 cutoff. The national page confirms amounts, expenses and documents. The FAQ explains engineering and international eligibility.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O714": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.iamcybersafe.org/s/academic-scholarships"
+    ],
+    "notes": "The Center confirms degree-specific amounts, academic criteria and the 2027 window. Its public page does not yet list full application materials.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Confirm required documents and submission instructions once the 2027 application opens."
+    ]
+  },
+  "O715": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.acs.org/funding/scholarships-fellowships/priscilla-carney-jones-scholarship.html"
+    ],
+    "notes": "ACS confirms the minimum one-time award, need calculation, academic and research qualifications, required statements and May 2027 deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O716": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.acs.org/funding/scholarships-fellowships/covalent-scholarship.html",
+      "https://www.acs.org/education/acs-undergraduate-scholarship.html"
+    ],
+    "notes": "ACS lists the chemistry coursework, award, eligibility and required materials. Two official pages disagree on the March 2027 cutoff.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The award page gives March 1 while the comparison chart gives March 2. Confirm in the application portal."
+    ]
+  },
+  "O717": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://goldwaterscholarship.gov/students/overview/",
+      "https://goldwaterscholarship.gov/students/nomination/"
+    ],
+    "notes": "The foundation confirms award duration, research focus, academic criteria and required nomination materials. The campus representative sets the initial cutoff.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Confirm your campus application deadline before using the later national nomination date."
+    ]
+  },
+  "O740": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://bmifoundation.org/by-application/johnlennonaward"
+    ],
+    "notes": "BMI gives the age test, closing date, recording requirements, co-writer policy and total funding for three songs.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Check the 2027 award announcement for the amount per winning song. BMI lists only the total."
+    ]
+  },
+  "O741": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://bmifoundation.org/by-application/dollypartonsongwritersaward"
+    ],
+    "notes": "BMI describes the eligible genres, age date, audio and lyric submission, grant uses and January closing date.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Check the 2027 award announcement for each song’s share of the grant. BMI lists an overall amount for up to two entries."
+    ]
+  },
+  "O742": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://bmifoundation.org/by-application/christrousdaledreamawards"
+    ],
+    "notes": "The sponsor lists the nationwide essay route separately from partner-school awards and confirms the grades, expense categories and cutoff.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The application page gives no dollar amount for the nationwide travel award. Confirm the cap with BMI before committing to travel."
+    ]
+  },
+  "O743": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.arteffectlmc.org/competition/overview",
+      "https://www.arteffectlmc.org/competition/rules"
+    ],
+    "notes": "The competition overview publishes prizes and the Pacific cutoff. The 2027 rules specify eligibility, images, writing, AI limits and delivery of winning originals.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O744": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.lincolnpresidential.org/events/upcoming-events/latest-generation-film-contest/",
+      "https://filmfreeway.com/LatestGenerationFilmContest"
+    ],
+    "notes": "The foundation confirms the theme and date. Its FilmFreeway rules specify cash awards, age divisions, permissions, team procedure, research materials and time zone.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O745": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://geraldrfordfoundation.org/student-writing-challenge/"
+    ],
+    "notes": "The 2027 challenge page lists the prompt, title page, formatting, original work policy, eligible grades and all award levels.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O746": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.socialstudies.org/awards/1787-prize"
+    ],
+    "notes": "NCSS specifies school limits, co-authorship, the split prize, citation rules, the two-part prompt and the Hawaii time deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O747": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.narrativemagazine.com/narrative-for-schools/twelfth-annual-high-school-contest"
+    ],
+    "notes": "The magazine confirms individual cash prizes and publication, the grade range, poem length, free direct entry and early close at 1,000 submissions.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O748": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.nocti.org/resources/video-contest/",
+      "https://www.nocti.org/wp-content/uploads/General-Website-Files/Video-Contest-Guide-2027.pdf"
+    ],
+    "notes": "NOCTI lists awards by video. The official guide confirms U.S. secondary school eligibility, production rules, deadline, teacher submission and prize handling.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O749": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://writersofthefuture.com/enter-the-illustrator-contest/",
+      "https://writersofthefuture.com/contest-rules-illustrator/"
+    ],
+    "notes": "Contest rules and entry page confirm the quarterly cycle, prizes, anonymous submissions and extra grand-prize assignment.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "The amateur rule gives publication limits and also describes an unpaid artist. Ask the administrator how prior paid work affects eligibility."
+    ]
+  },
+  "O750": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://zgfarchitects.applytojob.com/apply/D1Lc9VSI0S/2027-Norm-Zimmer-Scholarship"
+    ],
+    "notes": "The ZGF application confirms the tuition amount, accredited disciplines, graduation window, portfolio instructions, recommendation and Pacific deadline.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O751": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.gensler.com/opportunity-scholarship"
+    ],
+    "notes": "Gensler publishes both award tracks with separate requirements, a shared application cutoff and summer 2027 disbursement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O752": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/awards-available/landscape-forms-scholarship",
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/awards-available",
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/application-guidelines"
+    ],
+    "notes": "LAF identifies the degree and year restrictions, award, recommenders and work samples. Its annual list and guidelines establish the 2027 deadline and fee.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O753": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/awards-available/asla-council-of-fellows-scholarships",
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/awards-available",
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/application-guidelines"
+    ],
+    "notes": "LAF gives both prize levels, the conference commitment, citizenship and degree restrictions, selection priorities and required documents. The annual list and guidelines confirm the cutoff.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O754": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/awards-available/steven-king-scholarship",
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/awards-available",
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/application-guidelines"
+    ],
+    "notes": "The foundation specifies the award, design focus, eligible programs, essay, professor references and project documentation. Its current list and general guidelines give the date and fee.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O755": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/awards-available/permaloc-innovation-scholarship",
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/awards-available",
+      "https://www.lafoundation.org/what-we-do/scholarships/student-scholarships/application-guidelines"
+    ],
+    "notes": "The posted GPA applies to current college study. LAF confirms the accreditation, citizenship, career focus, value, references and portfolio requirements, with the 2027 cutoff in the annual list.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O756": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://highschoolessaycomp.org/",
+      "https://yris.yira.org/yris-essay-prize/"
+    ],
+    "notes": "The journal identifies this contest as a separate winter collaboration. The event page confirms registration, eligibility, submission rules, cash prizes and conditional Lumiere credit.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O757": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.jostens.com/photography/contest/rules"
+    ],
+    "notes": "The 2027 rules establish payment currency, age, residence, categories, release requirements, upload minimum and closing time.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O758": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://fcclainc.org/engage/contests/safe-rides-save-lives",
+      "https://fcclainc.org/sites/default/files/2026-2027%20PSA%20Contest%20Rules.pdf",
+      "https://www.nrsf.org/contests/safe-rides-save-lives"
+    ],
+    "notes": "The rules confirm a March 1 cutoff and chapter payment for teams. NRSF displays both a closed notice and the 2027 deadline.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "unconfirmed",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Check FCCLA’s current submission form before producing a video. The sponsor page carries a closed banner alongside the 2027 contest details."
+    ]
+  },
+  "O780": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1307",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/outreach/education/scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs",
+      "https://www.dar.org/system/files/members/darnet/forms/SCH-1001.pdf"
+    ],
+    "notes": "The Miceli page confirms the business fields, unweighted GPA, service documentation and two $5,000 awards for January 2027.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The FAQ limits the personal statement to one page. The portal and checklist give a 1,000-word cap without specifying a page limit. Confirm with DAR before exceeding one page.",
+      "Homeschooled seniors should confirm transcript coverage. The FAQ starts at grade eight and the checklist at grade nine."
+    ]
+  },
+  "O781": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1247",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/outreach/education/scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs",
+      "https://www.dar.org/system/files/members/darnet/forms/SCH-1001.pdf"
+    ],
+    "notes": "DAR lists the four qualifying majors and limits the award to college juniors and seniors. Two students receive a one-time award.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The FAQ limits the personal statement to one page. The portal and checklist give a 1,000-word cap without specifying a page limit. Confirm with DAR before exceeding one page."
+    ]
+  },
+  "O782": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1240",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/outreach/education/scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs",
+      "https://www.dar.org/system/files/members/darnet/forms/SCH-1001.pdf"
+    ],
+    "notes": "DAR confirms the elementary education track, 25-year age floor, college GPA requirement and option to reapply.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The FAQ limits the personal statement to one page. The portal and checklist give a 1,000-word cap without specifying a page limit. Confirm with DAR before exceeding one page."
+    ]
+  },
+  "O783": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1204",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/outreach/education/scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs",
+      "https://www.dar.org/system/files/members/darnet/forms/SCH-1001.pdf"
+    ],
+    "notes": "DAR confirms the secondary education track, 25-year age floor, college GPA requirement and option to reapply.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The FAQ limits the personal statement to one page. The portal and checklist give a 1,000-word cap without specifying a page limit. Confirm with DAR before exceeding one page."
+    ]
+  },
+  "O784": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1209",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/outreach/education/scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs",
+      "https://www.dar.org/system/files/members/darnet/forms/SCH-1001.pdf"
+    ],
+    "notes": "The Marvin award page confirms the endowment formula, full-time undergraduate restriction, tribal card and need and GPA criteria.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The FAQ limits the personal statement to one page. The portal and checklist give a 1,000-word cap without specifying a page limit. Confirm with DAR before exceeding one page."
+    ]
+  },
+  "O785": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1237",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/outreach/education/scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs",
+      "https://www.dar.org/system/files/members/darnet/forms/SCH-1001.pdf"
+    ],
+    "notes": "The award page confirms vocational and graduate routes in addition to preferred undergraduate applicants. It specifies a one-time payment and a GPA floor.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The FAQ limits the personal statement to one page. The portal and checklist give a 1,000-word cap without specifying a page limit. Confirm with DAR before exceeding one page."
+    ]
+  },
+  "O786": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1246",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/outreach/education/scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs",
+      "https://www.dar.org/system/files/members/darnet/forms/SCH-1001.pdf"
+    ],
+    "notes": "The published January 2027 award identifies library science as the Year 2 priority and states how the alternate fields are considered.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The FAQ limits the personal statement to one page. The portal and checklist give a 1,000-word cap without specifying a page limit. Confirm with DAR before exceeding one page."
+    ]
+  },
+  "O787": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://dar.academicworks.com/opportunities/1205",
+      "https://dar.academicworks.com/",
+      "https://www.dar.org/outreach/education/scholarships",
+      "https://www.dar.org/national-society/scholarships/scholarship-faqs",
+      "https://www.dar.org/system/files/members/darnet/forms/SCH-1001.pdf"
+    ],
+    "notes": "The Utz English award page confirms the degree field and amount. The 3.25 GPA applies to renewal.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The FAQ limits the personal statement to one page. The portal and checklist give a 1,000-word cap without specifying a page limit. Confirm with DAR before exceeding one page."
+    ]
+  },
+  "O788": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://soygrowers.com/about/awards/soy-scholarship/",
+      "https://americansoybean.wufoo.com/forms/20272028-asa-soy-scholarship-application/",
+      "https://soygrowers.com/news-releases/high-school-seniors-kick-start-your-ag-career-with-the-asa-basf-soy-scholarship/"
+    ],
+    "notes": "The current ASA form confirms the CST cutoff, child or grandchild requirement and uploads. ASA's announcement confirms payment and continuation terms.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O789": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.nshss.org/scholarships/s/nshss-college-freshman-scholarship-2027/",
+      "https://www.nshss.org/scholarships/scholarship-faq/"
+    ],
+    "notes": "The cycle-specific listing gives two awards for April 6, 2027, confirms the eligible cohort and specifies application materials.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O790": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.nshss.org/scholarships/s/claes-nobel-future-female-leader-scholarship-2027/",
+      "https://www.nshss.org/scholarships/scholarship-faq/"
+    ],
+    "notes": "The cycle-specific listing gives fifteen awards for April 6, 2027, confirms the eligible cohort and specifies application materials.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O791": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.nshss.org/scholarships/s/nshss-foundation-pathfinder-scholarship-4-year/",
+      "https://www.nshss.org/scholarships/s/nshss-foundation-pathfinder-scholarship/"
+    ],
+    "notes": "Both degree tracks share criteria and a closing date but have distinct application links. The Foundation lists the awards as one-time and scores documented need without requiring it.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O792": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.nshss.org/scholarships/s/nshss-foundation-makers-and-builders-award/"
+    ],
+    "notes": "The Foundation confirms the amount, eligible training paths, international eligibility and required materials. The acceptance letter comes after selection.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O793": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.thiswaytocpa.com/education/aicpa-legacy-scholarships/future-cpas-scholarship/",
+      "https://www.thiswaytocpa.com/education/aicpa-legacy-scholarships/",
+      "https://www.thiswaytocpa.com/education/articles/scholarships/your-guide-aicpa-foundation-scholarships/"
+    ],
+    "notes": "The program lists 80 awards. The Foundation's detailed requirements include a part-time route for eligible accounting employees.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Confirm the final upload checklist and prompts after the Legacy eligibility quiz. The public application guide provides general guidance only."
+    ]
+  },
+  "O794": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.thiswaytocpa.com/education/aicpa-legacy-scholarships/georgewillie-scholarship/",
+      "https://www.thiswaytocpa.com/education/aicpa-legacy-scholarships/",
+      "https://www.thiswaytocpa.com/education/articles/scholarships/your-guide-aicpa-foundation-scholarships/"
+    ],
+    "notes": "The George Willie page confirms the first-generation definition, public accounting focus and exceptions for employed students and fall graduates.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Confirm the final upload checklist and prompts after the Legacy eligibility quiz. The public application guide provides general guidance only."
+    ]
+  },
+  "O795": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.thiswaytocpa.com/education/aicpa-legacy-scholarships/aicpa-foundation-two-year-transfer-scholarship/",
+      "https://www.thiswaytocpa.com/education/aicpa-legacy-scholarships/",
+      "https://www.thiswaytocpa.com/education/articles/scholarships/your-guide-aicpa-foundation-scholarships/"
+    ],
+    "notes": "The transfer page specifies the 2027 transfer year, four-year payee and 2027–28 enrollment requirements.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Confirm the final upload checklist and prompts after the Legacy eligibility quiz. The public application guide provides general guidance only."
+    ]
+  },
+  "O796": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.udall.gov/ourprograms/scholarship/apply",
+      "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates",
+      "https://www.udall.gov/OurPrograms/Scholarship/FAQs",
+      "https://www.udall.gov/OurPrograms/Scholarship/AboutScholarship",
+      "https://www.udall.gov/documents/pdf/2027%20SIF%20Eligibility%20Criteria_FINAL.pdf"
+    ],
+    "notes": "The first national cutoff is faculty registration. Campus deadlines can be earlier. The 2027 criteria and FAQ distinguish environmental applicants from the two Tribal enrollment routes and include U.S. nationals.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O797": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.ncga.com/stay-informed/scholarships/profile/technical-schoolcommunity-college-scholarship-program",
+      "https://www.ncga.com/stay-informed/scholarships",
+      "https://ncga.formstack.com/forms/ncgascholarship2027"
+    ],
+    "notes": "NCGA confirms eligibility through a parent or personal membership and lists the résumé, letter and three essay questions for technical and community college applicants.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O798": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.ncga.com/stay-informed/scholarships/profile/ncga-william-c-berg-academic-excellence",
+      "https://www.ncga.com/stay-informed/scholarships",
+      "https://ncga.formstack.com/forms/ncgascholarship2027"
+    ],
+    "notes": "The Berg listing confirms that all majors are eligible and requires a current transcript alongside the résumé, letter and essays.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O799": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.agfuture.org/scholarships"
+    ],
+    "notes": "AFA lists a shared deadline and application, the range of awards and a recommended GPA. The public summary does not show all award-specific requirements.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "unconfirmed",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "Review award-specific location rules, renewal terms and required materials in the AFA account."
+    ]
+  },
+  "O820": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://npfc.councilforeconed.org/",
+      "https://npfc.councilforeconed.org/rules-and-eligibility/",
+      "https://www.councilforeconed.org/competitions/"
+    ],
+    "notes": "CEE confirms the signup and exam window for the 2027 finals, team and proctor rules, and per-student prizes by national placing.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O821": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://nic.councilforeconed.org/",
+      "https://nic.councilforeconed.org/rules-and-eligibility/",
+      "https://www.councilforeconed.org/competitions/"
+    ],
+    "notes": "CEE lists the additional first-place investment award separately from the school donation. The 2027 rules explain team formation, the exam and the simulation bonus.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O822": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.contest.comap.com/undergraduate/contests/mcm/",
+      "https://www.contest.comap.com/undergraduate/contests/mcm/instructions.php"
+    ],
+    "notes": "COMAP’s 2027 rules give the student cap, number of winning teams, registration fee, advisor requirements and separate work and upload cutoffs.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O823": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.stevens.edu/academics/schools/school-of-business/contests-for-high-school-students/business-and-artificial-intelligence-ai-video-pitch"
+    ],
+    "notes": "The Stevens contest page confirms grade restrictions, individual entry, the fee, registration and upload dates, pitch length and prize amounts.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O824": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.hs3mt.org/",
+      "https://www.hs3mt.org/competition"
+    ],
+    "notes": "HS3MT confirms worldwide high school entry, solo presentation rules, the January submission time, prize and international payment conditions.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O825": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://developer.apple.com/swift-student-challenge/",
+      "https://developer.apple.com/swift-student-challenge/eligibility/",
+      "https://developer.apple.com/swift-student-challenge/policy/"
+    ],
+    "notes": "Apple confirms the 2027 dates, age and enrollment rules, technical requirements, membership award and conditions for a Cupertino visit.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O826": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://imaginecup.microsoft.com/en-us",
+      "https://imaginecup.microsoft.com/en-us/support/faq",
+      "https://aka.ms/ImagineCup2027TCs"
+    ],
+    "notes": "Microsoft’s 2027 rules and FAQ establish the student category’s cash and credit awards, founder and startup eligibility, submission deadline and Azure requirements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O827": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.entrepreneursclub.org/competition",
+      "https://www.entrepreneursclub.org/",
+      "https://www.entrepreneursclub.org/resources"
+    ],
+    "notes": "The organizer confirms the 2027 prize pool, first two submission dates, advisor and travel requirements. The stated total covers all placements.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O828": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://jacobsoninstitute.org/bizinnovator/innovatorcompetition"
+    ],
+    "notes": "The Jacobson Institute confirms the 2027 spring dates, citizenship and residency limits, executive summary, adult support, virtual pitch and three seed awards.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O829": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.investprogram.org/students/join-our-student-challenge/",
+      "https://www.investprogram.org/wp-content/uploads/sites/51/2026/12/National-Invest-Program-Insurance-Challenge-2027-1.pdf"
+    ],
+    "notes": "Invest confirms the grand prize, reimbursement, entry materials, team rules and date. The two official prize tables disagree on lower places.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "Invest’s PDF and website give different second- and third-place amounts."
+    ]
+  },
+  "O830": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://energypath.org/science-fair/"
+    ],
+    "notes": "The fair page lists eligible grades, registration cutoff, division prizes, project and presentation requirements, venue and parent attendance.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O831": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.same.org/news/innovation-challenge/"
+    ],
+    "notes": "SAME’s competition announcement gives the membership rules, abstract and video requirements, 2027 calendar and prize by team placement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O832": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://caicc.utsa.edu/draper/",
+      "https://caicc.utsa.edu/draper/2027-draper-competition-handbook.pdf"
+    ],
+    "notes": "UT San Antonio confirms the January application and verification dates, eligibility and travel limits, equal division of placement awards and payment conditions.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O833": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.terry.uga.edu/entrepreneurship/next-top-entrepreneur/"
+    ],
+    "notes": "UGA lists the 2027 application date, entry requirements, sales and funding ceiling, placement prizes and team travel reimbursement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O834": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.nafems.org/students/student-awards/americas/"
+    ],
+    "notes": "NAFEMS lists the prize and conference benefits, accreditation and academic-year requirements, supervisor verification and both 2027 deadlines.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O835": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://event.asme.org/Events/media/library/resources/msec/MSEC-2027-Student-Manufacturing-Design-Competition.pdf"
+    ],
+    "notes": "The official ASME flyer confirms the 2027 submission date, full-time enrollment, project and faculty sponsor requirements, presentation obligations and cash awards.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O836": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://nss.org/nss-space-settlement-contest/about-the-contest/",
+      "https://nss.org/nss-space-settlement-contest/news/",
+      "https://nss.org/nss-space-settlement-contest/rules/",
+      "https://isdc.nss.org/nss-space-settlement-contest/"
+    ],
+    "notes": "NSS confirms the February 2027 closing date, early Pacific cutoff, entry fee and waiver, team sizes and the attendance condition for the Herman Rubin award.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O837": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://mdm2027.org/registration",
+      "https://mdm2027.org/faq",
+      "https://mdm2027.org/awards",
+      "https://mdm2027.org/"
+    ],
+    "notes": "The host confirms the two fee periods, registration cutoff, student-year and team-size rules, event format and planned team prizes.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O860": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://wacities.org/cqc-home/scholarships"
+    ],
+    "notes": "AWC dates the municipal nomination, specifies who may submit it and confirms local discretion over earlier student deadlines.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O861": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.collegesuccessfoundation.org/scholarship/leadership-1000-scholarship/"
+    ],
+    "notes": "CSF confirms the high school pathway, income test, award cap and separate form and document deadlines. This entry covers the senior pathway.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O862": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.golden1.com/our-community/scholarships",
+      "https://www.golden1.com/discoverg1/press-releases/2026/Golden%201%20Credit%20Union%20Opens%202027%20Annual%20Scholarship%20Program"
+    ],
+    "notes": "The FAQ confirms high school eligibility, amounts, renewal, documentation and deadline. The program announcement and FAQ give different overall and college GPA thresholds.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "unconfirmed"
+    },
+    "unresolved": [
+      "The FAQ gives 2.5 for college students but the announcement says 3.0 without distinguishing college applicants."
+    ]
+  },
+  "O863": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://mymagnifi.org/scholarship"
+    ],
+    "notes": "Magnifi confirms 2027 entry dates, eligibility, submission options and grade requirements for payment.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O864": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://secny.org/scholarship-application/"
+    ],
+    "notes": "SECNY confirms the family membership option, award count, local allocation, application materials and postmark cutoff.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O865": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://firstnewyork.org/2027-scholarship-program/"
+    ],
+    "notes": "The 2027 application lists transcript, résumé and essay uploads and the in-person presentation requirement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O866": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.mydccu.com/foundation/scholarships"
+    ],
+    "notes": "The foundation's 2027 guidelines confirm the high school routes, two-part essay, deadline and one-time payment.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O867": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.5pointcu.org/landing-pages-new/scholarships/",
+      "https://www.5pointcu.org/landing-pages-new/scholarship-application/"
+    ],
+    "notes": "5Point specifies separate qualification and application dates. Its form confirms transcript and test requirements and explains the weighted statement.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O868": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.pbcu.com/PBCU/media/Documents-and-PDFs/2027-Scholarship-Application.pdf",
+      "https://www.pbcu.com/about/why-point-breeze/scholarships"
+    ],
+    "notes": "The sponsor page and 2027 application confirm account types, submission options, essay limits and the acceptance letter exception.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O869": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://cufound.org/consumer-resources/apply-for-scholarships/",
+      "https://cufound.communityforce.com/Funds/Search.aspx"
+    ],
+    "notes": "The foundation lists the 2027 topics and awards. Its application portal confirms the essay length, time zone and personal membership rule.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O870": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.teachersfcu.org/scholarships",
+      "https://apply.mykaleidoscope.com/program/TeachersFederalCreditUnion2027Scholarship"
+    ],
+    "notes": "Teachers allocates ten of its fifteen $2,500 scholarships to this U.S. track. The application portal confirms full-time enrollment and essay review.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O871": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.teachersfcu.org/scholarships",
+      "https://apply.mykaleidoscope.com/program/TeachersFederalCreditUnion2027RGAScholarship"
+    ],
+    "notes": "The separate Allen form confirms the location requirement and essay review. Teachers lists five Allen awards within its fifteen $2,500 scholarships.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O872": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.argentcu.org/scholarships/"
+    ],
+    "notes": "Argent confirms all four awards on one form. The eligibility section gives the weighted GPA, transcript rules and a 250–500 word range that fits the upload field.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O873": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://www.cu1.org/scholarship"
+    ],
+    "notes": "CU1 confirms individual amounts vary, specifies parent membership and required documents, and distinguishes college, vocational and CTY routes.",
+    "outcome": "verified",
+    "checks": {
+      "identity": "supported",
+      "value": "supported",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": []
+  },
+  "O874": {
+    "checkedAt": "2026-12-22",
+    "sourceUrls": [
+      "https://nycua.org/uniting/scholarship-program/college-scholarship-program-applicants",
+      "https://my.reviewr.com/s2/site/nycua_scholarship"
+    ],
+    "notes": "The association and its entry portal confirm the membership code, submission checklist, eligible schools and deadline. Neither publishes a per-student amount.",
+    "outcome": "partial",
+    "checks": {
+      "identity": "supported",
+      "value": "unconfirmed",
+      "deadline": "supported",
+      "application": "supported",
+      "eligibility": "supported"
+    },
+    "unresolved": [
+      "The 2027 applicant pages do not specify the amount available to an individual recipient."
+    ]
   }
 }

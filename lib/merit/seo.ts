@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import type { MeritListing } from "./catalog";
+import { getVerification, type MeritListing } from "./catalog";
 import { getScholarshipTopic, TOPIC_BY_TYPE, topicPath } from "./topics";
 import { deadlineLabel } from "./deadline-status";
+import { SITE_DESCRIPTION, SITE_URL } from "./site";
 
-export const SITE_URL = "https://meritously.com";
+export { SITE_URL };
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   return {
@@ -11,27 +12,42 @@ export function pageMetadata(path: string, title: string, description: string): 
     description,
     alternates: { canonical: path },
     openGraph: {
-      title, description, url: `${SITE_URL}${path}`, siteName: "Meritously", type: "website",
+      title, description, url: `${SITE_URL}${path}`, siteName: "Meritously", type: "website", locale: "en_US",
     },
     twitter: { card: "summary_large_image", title, description },
   };
 }
 
+function compact(value: string, limit: number) {
+  if (limit < 2) return "";
+  const text = value.replace(/\s+/g, " ").trim();
+  return text.length <= limit ? text : `${text.slice(0, limit - 1).replace(/\s+\S*$/, "")}…`;
+}
+
+/** Keep previews from advertising an old cycle or a figure whose caveat would be clipped. */
+export function listingPreviewDate(listing: MeritListing): string {
+  if (listing.status === "excluded") return "This program has ended.";
+  if (!listing.deadlineDate || getVerification(listing)?.checks?.deadline === "unconfirmed") {
+    return "Confirm current dates with the provider.";
+  }
+  return `${deadlineLabel(listing)} ${listing.deadlineDate}.`;
+}
+
 export function listingDescription(listing: MeritListing): string {
-  const compact = (value: string, limit: number) => {
-    if (limit < 2) return "";
-    const text = value.replace(/\s+/g, " ").trim();
-    return text.length <= limit ? text : `${text.slice(0, limit - 1).replace(/\s+\S*$/, "")}…`;
-  };
-  // Give each decision field room instead of letting a long award description hide the deadline.
-  const date = listing.deadlineDate
-    ? `${deadlineLabel(listing)}: ${listing.deadlineDate}.`
-    : "Current deadline unconfirmed.";
-  const lead = `${listing.name}. ${date}`;
-  const budget = Math.max(0, 299 - lead.length);
-  const award = compact(listing.value, Math.min(88, Math.floor(budget * 0.55)));
-  const eligibility = compact(listing.eligibility, Math.max(0, budget - award.length - 15));
-  return `${lead} ${award}${eligibility ? ` Eligibility: ${eligibility}` : ""}`.trim();
+  const lead = `${listing.name}. ${listingPreviewDate(listing)}`;
+  if (listing.status === "excluded") return lead;
+  const checks = getVerification(listing)?.checks;
+  if (checks?.value === "unconfirmed" && checks.eligibility === "unconfirmed") {
+    return compact(`${listing.name}. Check current award terms, eligibility and application dates with ${listing.provider}.`, 300);
+  }
+  const value = checks?.value === "unconfirmed" ? "Confirm the award amount." : listing.value;
+  const eligibility = checks?.eligibility === "unconfirmed"
+    ? "Review eligibility on the official page."
+    : `Who can apply? ${listing.eligibility}`;
+  const budget = 297 - lead.length;
+  const award = compact(value, Math.min(88, Math.floor(budget * 0.55)));
+  const period = award && !/[.!?…]$/.test(award) ? "." : "";
+  return `${lead} ${award}${period} ${compact(eligibility, budget - award.length)}`.trim();
 }
 
 /** Escape catalog text before embedding it in an HTML script element. */
@@ -44,14 +60,14 @@ export const siteStructuredData = {
   "@graph": [
     {
       "@type": "Organization", "@id": `${SITE_URL}/#organization`,
-      name: "Meritously", url: SITE_URL,
+      name: "Meritously", url: SITE_URL, description: SITE_DESCRIPTION,
       logo: {
         "@type": "ImageObject", url: `${SITE_URL}/meritously-mark.png`, width: 512, height: 512,
       },
     },
     {
       "@type": "WebSite", "@id": `${SITE_URL}/#website`,
-      name: "Meritously", url: SITE_URL,
+      name: "Meritously", url: SITE_URL, description: SITE_DESCRIPTION,
       publisher: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-US",
     },
   ],
@@ -60,6 +76,7 @@ export const siteStructuredData = {
 export function listingStructuredData(listing: MeritListing) {
   const url = `${SITE_URL}/scholarships/${listing.slug}`;
   const topic = getScholarshipTopic(TOPIC_BY_TYPE[listing.type])!;
+  const evidence = getVerification(listing);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -67,6 +84,11 @@ export function listingStructuredData(listing: MeritListing) {
         "@type": "WebPage", "@id": `${url}#webpage`, url,
         name: `${listing.name}, ${listing.provider} | Meritously`,
         description: listingDescription(listing),
+        inLanguage: "en-US", isAccessibleForFree: true,
+        citation: listing.sources,
+        ...(evidence?.outcome === "verified" || evidence?.outcome === "partial"
+          ? { lastReviewed: evidence.checkedAt }
+          : {}),
         isPartOf: { "@id": `${SITE_URL}/#website` },
         publisher: { "@id": `${SITE_URL}/#organization` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
@@ -91,6 +113,8 @@ export function collectionStructuredData(path: string, title: string, descriptio
     "@graph": [
       {
         "@type": "CollectionPage", "@id": `${url}#webpage`, url, name: title, description,
+        inLanguage: "en-US", isAccessibleForFree: true,
+        publisher: { "@id": `${SITE_URL}/#organization` },
         isPartOf: { "@id": `${SITE_URL}/#website` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
         mainEntity: {

@@ -1,4 +1,4 @@
-import { hasUpcomingListedDate, type MeritListing } from "./catalog";
+import { hasUpcomingListedDate, type MeritListing } from "./listing";
 
 /** A date is past only after it has ended everywhere, since providers use different timezones. */
 export function expiredBeforeDate(now = new Date()): string {

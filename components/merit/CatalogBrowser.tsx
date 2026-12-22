@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { useLocalDate } from "./useLocalDate";
 import ProfileForm from "@/components/merit/ProfileForm";
 import { AwardComparisonProvider, AwardComparisonTray, CompareAwardButton } from "@/components/merit/AwardComparison";
 import comparisonStyles from "./AwardComparison.module.css";
@@ -18,45 +19,24 @@ import {
 import {
   STATUS_LABEL,
   TYPE_LABEL,
-  awardTier,
-  coverageHint,
   daysUntil,
   hasUpcomingListedDate,
-  localToday,
   monthDay,
   stateTags,
-  type MeritListing,
-  type MeritType,
-} from "@/lib/merit/catalog";
+} from "@/lib/merit/listing";
+import { ELIG_OPTIONS, HOW_OPTIONS, SIZE_OPTIONS, TYPE_ORDER, normalizeSearch, searchText, searchPath, type TypeFilter, type Sort, type TopicOption, type BrowserInitial, type BrowseListing as MeritListing } from "@/lib/merit/search";
+import { SITE_URL } from "@/lib/merit/site";
 
-type TypeFilter = "all" | MeritType;
-type Sort = "deadline" | "name";
+function subscribeToStorage(update: () => void) {
+  window.addEventListener("storage", update);
+  return () => window.removeEventListener("storage", update);
+}
 
-export type BrowserInitial = { type?: TypeFilter; month?: string; match?: boolean; q?: string };
+function profileSnapshot() {
+  const saved = loadProfile();
+  return saved && hasProfile(saved) ? JSON.stringify(saved) : "";
+}
 
-const HOW_OPTIONS = [
-  { value: "", label: "Any way to apply" },
-  { value: "automatic-consideration", label: "Automatic with admission" },
-  { value: "separate-application", label: "Separate application" },
-  { value: "honors-application", label: "Honors application" },
-  { value: "nomination", label: "Nomination" },
-];
-
-const ELIG_OPTIONS = [
-  { value: "", label: "All eligibility options" },
-  { value: "pr-eligible", label: "Permanent residents eligible" },
-  { value: "international-eligible", label: "International students eligible" },
-  { value: "test-optional", label: "Test optional" },
-];
-
-const SIZE_OPTIONS = [
-  { value: 0, label: "Any amount" },
-  { value: 2, label: "$5,000 or more" },
-  { value: 3, label: "$20,000 or more" },
-  { value: 4, label: "Full tuition or more" },
-];
-
-const TYPE_ORDER: TypeFilter[] = ["all", "college-program", "scholarship", "competition"];
 const TYPE_TAB: Record<TypeFilter, string> = {
   all: "Everything",
   "college-program": "College programs",
@@ -64,69 +44,80 @@ const TYPE_TAB: Record<TypeFilter, string> = {
   competition: "Competitions",
 };
 
-function matchesQuery(l: MeritListing, q: string) {
-  if (!q) return true;
-  const hay = `${l.name} ${l.provider} ${l.value} ${l.eligibility} ${l.tags.join(" ")}`.toLowerCase();
-  return q
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((w) => hay.includes(w));
-}
-
 export default function CatalogBrowser({
   listings,
-  initial,
+  initial, topics = [], todayUTC,
 }: {
+  topics?: TopicOption[];
+  todayUTC?: string;
   listings: MeritListing[];
   initial: BrowserInitial;
 }) {
   const [q, setQ] = useState(initial.q ?? "");
   const [type, setType] = useState<TypeFilter>(initial.type ?? "all");
   const [month, setMonth] = useState(initial.month ?? "");
-  const [how, setHow] = useState("");
-  const [size, setSize] = useState(0);
+  const [how, setHow] = useState(initial.how ?? "");
+  const [size, setSize] = useState(initial.size ?? 0);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [elig, setElig] = useState("");
-  const [state, setState] = useState("");
-  const [includeNeed, setIncludeNeed] = useState(false);
-  const [hideClosed, setHideClosed] = useState(true);
-  const [sort, setSort] = useState<Sort>("deadline");
+  const [elig, setElig] = useState(initial.elig ?? "");
+  const [state, setState] = useState(initial.state ?? "");
+  const [includeNeed, setIncludeNeed] = useState(initial.includeNeed ?? false);
+  const [hideClosed, setHideClosed] = useState(initial.hideClosed ?? true);
+  const [sort, setSort] = useState<Sort>(initial.sort ?? "deadline");
+  const [topic, setTopic] = useState(initial.topic ?? "");
+  const [copy, setCopy] = useState<{ url: string; ok: boolean } | null>(null);
+  const sharedUrl = SITE_URL + searchPath({ q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
+  async function copySearch() {
+    try {
+      await navigator.clipboard.writeText(sharedUrl);
+      setCopy({ url: sharedUrl, ok: true });
+    } catch {
+      setCopy({ url: sharedUrl, ok: false });
+    }
+  }
   const PAGE = 50;
-  const [limit, setLimit] = useState(PAGE);
-  const [today, setToday] = useState<string | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [editing, setEditing] = useState(false);
+  const [expanded, setExpanded] = useState<{ rows: MeritListing[]; limit: number } | null>(null);
+  const today = useLocalDate(todayUTC ?? "");
+  const saved = useSyncExternalStore(subscribeToStorage, profileSnapshot, () => null);
+  const storedProfile = useMemo<Profile | null>(() => saved ? JSON.parse(saved) : null, [saved]);
+  // Keep edits in memory when browser storage is unavailable.
+  const [editedProfile, setProfile] = useState<Profile | null>();
+  const profile = editedProfile === undefined ? storedProfile : editedProfile;
+  const [editingOverride, setEditing] = useState<boolean>();
+  const editing = editingOverride ?? Boolean(initial.match && saved !== null && !profile);
   const [onlyMatches, setOnlyMatches] = useState(true);
-  useEffect(() => {
-    const p = loadProfile();
-    setProfile(p && hasProfile(p) ? p : null);
-    if (initial.match && !(p && hasProfile(p))) setEditing(true);
-  }, [initial.match]);
 
   const verdicts = useMemo(() => {
     const m = new Map<string, MatchResult>();
     if (profile) for (const l of listings) m.set(l.id, matchListing(l, profile));
     return m;
   }, [listings, profile]);
-  useEffect(() => setToday(localToday()), []);
 
   const states = useMemo(
     () => Array.from(new Set(listings.flatMap(stateTags))).sort(),
     [listings],
   );
 
+  const months = useMemo(() => {
+    const keys = new Set(listings.flatMap((l) => l.deadlineDate && (!hideClosed || !today || l.deadlineDate >= today) ? [l.deadlineDate.slice(0, 7)] : []));
+    if (month) keys.add(month);
+    return Array.from(keys).sort();
+  }, [listings, hideClosed, today, month]);
+  const index = useMemo(() => new Map(listings.map((l) => [l.id, searchText(l)])), [listings]);
+  const words = useMemo(() => normalizeSearch(q).split(" ").filter(Boolean), [q]);
+
   const filteredListings = useMemo(() => listings.filter((l) => {
       if (type !== "all" && l.type !== type) return false;
       if (!includeNeed && l.status === "mixed-need") return false;
-      if (size && awardTier(l) < size) return false;
+      if (topic && !l.topics?.includes(topic)) return false;
+      if (size && (l.tier ?? 1) < size) return false;
       if (how && !l.tags.includes(how)) return false;
       if (elig && !l.tags.includes(elig)) return false;
       if (state && !stateTags(l).includes(state)) return false;
       if (month && !(l.deadlineDate ?? "").startsWith(month)) return false;
       if (hideClosed && today && l.deadlineDate && !hasUpcomingListedDate(l, today)) return false;
-      return matchesQuery(l, q);
-    }), [listings, type, size, includeNeed, how, elig, state, month, hideClosed, today, q]);
+      return words.every((word) => index.get(l.id)?.includes(word));
+    }), [listings, type, size, includeNeed, how, elig, state, month, hideClosed, today, topic, index, words]);
 
   const results = useMemo(() => {
     const out = filteredListings.filter((l) =>
@@ -143,7 +134,7 @@ export default function CatalogBrowser({
   }, [filteredListings, sort, profile, onlyMatches, verdicts, today]);
 
   // Start from the first page whenever the result set changes.
-  useEffect(() => setLimit(PAGE), [results]);
+  const limit = expanded?.rows === results ? expanded.limit : PAGE;
 
   const hiddenByProfile = useMemo(
     () => (profile ? filteredListings.filter((l) => verdicts.get(l.id)?.verdict === "no").length : 0),
@@ -152,6 +143,8 @@ export default function CatalogBrowser({
 
   function clearAll() {
     setQ("");
+    setTopic("");
+    setSort("deadline");
     setType("all");
     setMonth("");
     setHow("");
@@ -167,6 +160,28 @@ export default function CatalogBrowser({
     <AwardComparisonProvider listings={listings}>
     <div className="m-browse">
       <aside className="m-filters" aria-label="Filters">
+        <div className="m-filter-group">
+          <label className="m-filter-label" htmlFor="q">
+            Search
+          </label>
+          <div className="m-filter-search">
+            <svg className="m-filter-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <circle cx="8.75" cy="8.75" r="5.25" stroke="currentColor" strokeWidth="1.5" />
+              <path d="m12.5 12.5 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <input
+              id="q"
+              maxLength={100}
+              className="m-input"
+              type="search"
+              placeholder="Award, college or topic"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+            />
+          </div>
+        </div>
+
+
         <button
           type="button"
           className="m-btn m-btn-ghost m-filters-toggle"
@@ -183,26 +198,20 @@ export default function CatalogBrowser({
           </svg>
         </button>
         <div id="filter-body" className={`m-filters-body${filtersOpen ? " m-filters-body-open" : ""}`}>
+        {topics.length > 0 && <div className="m-filter-group">
+          <label className="m-filter-label" htmlFor="topic">Collection</label>
+          <select id="topic" className="m-select" value={topic} onChange={(e) => setTopic(e.target.value)}>
+            <option value="">All collections</option>
+            {topics.map((t) => <option key={t.slug} value={t.slug}>{t.title}</option>)}
+          </select>
+        </div>}
         <div className="m-filter-group">
-          <label className="m-filter-label" htmlFor="q">
-            Search
-          </label>
-          <div className="m-filter-search">
-            <svg className="m-filter-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="8.75" cy="8.75" r="5.25" stroke="currentColor" strokeWidth="1.5" />
-              <path d="m12.5 12.5 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-            <input
-              id="q"
-              className="m-input"
-              type="search"
-              placeholder="Award, college or topic"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-            />
-          </div>
+          <label className="m-filter-label" htmlFor="month">Deadline month</label>
+          <select id="month" className="m-select" value={month} onChange={(e) => setMonth(e.target.value)}>
+            <option value="">Any month</option>
+            {months.map((key) => <option key={key} value={key}>{monthLabel(key)}</option>)}
+          </select>
         </div>
-
         <fieldset className="m-filter-group">
           <legend className="m-filter-label">Type</legend>
           <div className="m-seg">
@@ -272,7 +281,7 @@ export default function CatalogBrowser({
             <option value="">All, including national</option>
             {states.map((s) => (
               <option key={s} value={s}>
-                {s} only
+                {s}
               </option>
             ))}
           </select>
@@ -369,11 +378,28 @@ export default function CatalogBrowser({
           </label>
         </div>
 
+        <div className="m-share-search">
+          <button type="button" className="m-clear" onClick={copySearch}>Copy search link</button>
+          <span className="m-fine" aria-live="polite">
+            {copy?.url === sharedUrl ? (copy.ok ? "Link copied" : "Select the link below to copy it") : "Includes filters, excludes profile answers"}
+          </span>
+          {copy?.url === sharedUrl && !copy.ok && <input className="m-input" readOnly aria-label="Search link" value={sharedUrl} onFocus={(e) => e.target.select()} />}
+        </div>
         <AwardComparisonTray />
 
         {results.length === 0 ? (
           <div className="m-empty">
             <p className="m-body">No awards match these filters. Try clearing one to see more.</p>
+            {(hideClosed || !includeNeed || (profile && onlyMatches)) && q.trim() && (
+              <button type="button" className="m-btn m-btn-primary m-btn-sm" onClick={() => {
+                clearAll();
+                setQ(q);
+                setHideClosed(false);
+                setIncludeNeed(true);
+              }}>
+                Search the full directory
+              </button>
+            )}
             <button type="button" className="m-btn m-btn-ghost m-btn-sm" onClick={clearAll}>
               Clear all filters
             </button>
@@ -392,7 +418,7 @@ export default function CatalogBrowser({
         )}
         {results.length > limit && (
           <div style={{ display: "flex", justifyContent: "center", paddingTop: 20 }}>
-            <button type="button" className="m-btn m-btn-ghost" onClick={() => setLimit((n) => n + PAGE)}>
+            <button type="button" className="m-btn m-btn-ghost" onClick={() => setExpanded({ rows: results, limit: limit + PAGE })}>
               Show {Math.min(PAGE, results.length - limit)} more of {results.length - limit}
             </button>
           </div>
@@ -445,9 +471,9 @@ function Row({
   today: string | null;
   verdict?: MatchResult;
 }) {
-  const hint = coverageHint(l);
+  const hint = l.hint;
   return (
-    <Link href={`/scholarships/${l.slug}`} className={`m-row ${comparisonStyles.listingLink}`}>
+    <Link prefetch={false} href={`/scholarships/${l.slug}`} className={`m-row ${comparisonStyles.listingLink}`}>
       <DateBlock iso={l.deadlineDate} today={today} pastLabel={today && hasUpcomingListedDate(l, today) ? "Earlier date" : "Date passed"} />
       <div className="m-row-main">
         <span className="m-row-provider">{l.provider}</span>

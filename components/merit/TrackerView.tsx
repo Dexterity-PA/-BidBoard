@@ -9,7 +9,7 @@ import {
   updateApplicationStatus,
 } from "@/app/actions/tracker";
 import { DateBlock } from "@/components/merit/CatalogBrowser";
-import { formatISODate, localToday } from "@/lib/merit/catalog";
+import { formatISODate, localToday } from "@/lib/merit/listing";
 
 export type TrackedAward = {
   id: number;

@@ -1,15 +1,15 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/merit/seo'
 import Link from 'next/link'
 import { SiteHeader, SiteFooter } from '@/components/merit/SiteChrome'
 
 const SANS = 'var(--font-dm-sans), -apple-system, sans-serif'
 const SERIF = 'var(--font-instrument-serif), Georgia, serif'
 
-export const metadata: Metadata = {
-  title: 'Security | Meritously',
-  description:
-    'How Meritously stores your data and how to contact us about security.',
-}
+export const metadata = pageMetadata(
+  '/security',
+  'Security | Meritously',
+  'How Meritously stores your data and how to contact us about security.',
+)
 
 export default function SecurityPage() {
   return (
