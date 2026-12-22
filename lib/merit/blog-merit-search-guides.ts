@@ -266,7 +266,7 @@ const guides: Guide[] = [
     title: "Leadership and community service scholarships: explain the work behind the title",
     description: "Find leadership and service scholarships and describe your contribution honestly, with examples for activities, essays and recommendations.",
     category: "Applications",
-    topics: ["national-scholarships", "outside-scholarships"],
+    topics: ["community-service-scholarships", "national-scholarships", "outside-scholarships"],
     related: ["scholarship-resume", "why-do-you-deserve-this-scholarship", "scholarship-recommendation-letter"],
     intro: [
       "For a leadership scholarship, describe a decision you made, a responsibility you carried or a problem you helped solve. Include your title if it helps explain the role, then show the reader what you did.",

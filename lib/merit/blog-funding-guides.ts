@@ -164,7 +164,7 @@ const guides: Guide[] = [
     title: "National Merit scholarships: understand recognition, awards and college packages",
     description: "Separate National Merit recognition from scholarship awards and compare the additional requirements attached to college-sponsored funding.",
     category: "Understanding awards",
-    topics: ["national-scholarships", "college-merit-scholarships", "full-tuition-scholarships"],
+    topics: ["national-merit-scholarships", "national-scholarships", "college-merit-scholarships", "full-tuition-scholarships"],
     related: ["merit-scholarship-deadlines", "automatic-merit-scholarships", "full-ride-vs-full-tuition", "scholarship-renewal-requirements"],
     intro: [
       "Commended Student, Semifinalist, Finalist and Scholar are different National Merit designations. A college scholarship tied to one designation may not be available to students with another, so check the wording before adding a package to your budget.",

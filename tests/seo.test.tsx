@@ -90,6 +90,7 @@ it("provides truthful breadcrumbs and safely embeds arbitrary catalog text", () 
 });
 
 it("renders every topic with indexable links, matching schema, and unique metadata", async () => {
+  const guideTitles = new Set(GUIDES.map((guide) => (guide.seoTitle ?? guide.title) + " | Meritously"));
   const titles = new Set();
   const membership = new Map<string, Set<string>>();
   const allAwardPaths = new Set(LISTINGS.map((listing) => `/scholarships/${listing.slug}`));
@@ -110,6 +111,7 @@ it("renders every topic with indexable links, matching schema, and unique metada
     const metadata = await topicMetadata({ params });
     expect(metadata.alternates?.canonical).toBe(topicPath(topic.slug));
     expect(metadata.robots).toBeUndefined();
+    expect(guideTitles.has(String(metadata.title))).toBe(false);
     titles.add(metadata.title);
     expect(html).toContain("official sources");
     const guideLinks = [...html.matchAll(/href="(\/blog\/[^"?#]+)"/g)].map((match) => match[1]);

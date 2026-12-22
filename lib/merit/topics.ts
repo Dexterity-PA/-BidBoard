@@ -87,7 +87,7 @@ export const SCHOLARSHIP_TOPICS: ScholarshipTopic[] = [
   },
   {
     slug: "international-student-scholarships",
-    title: "Scholarships for international students",
+    title: "International student scholarships and contests",
     description: "Explore catalog programs marked as open to international students. Compare college merit awards and other opportunities, with eligibility and official links.",
     introduction: "This collection includes programs marked as accepting international students in the catalog. Country, residency, school location and admission requirements can still narrow eligibility. Use each listing as a starting point and confirm your circumstances with the provider.",
     guidance: [
@@ -111,7 +111,7 @@ export const SCHOLARSHIP_TOPICS: ScholarshipTopic[] = [
   },
   {
     slug: "transfer-scholarships",
-    title: "Transfer student scholarships",
+    title: "Scholarships for transfer students",
     description: "Find transfer scholarships at U.S. colleges. Compare required college credits, transfer GPA, Phi Theta Kappa membership and application deadlines.",
     introduction: "Moving from a community college or another university? Start with the credits you will have when you enroll. A college may base your award on transferable coursework, a completed associate degree or membership in Phi Theta Kappa.",
     guidance: [
