@@ -53,8 +53,8 @@ function related(l: MeritListing): MeritListing[] {
   const score = (o: MeritListing) =>
     (o.provider === l.provider ? 3 : 0) + keyTags.filter((t) => o.tags.includes(t)).length * 2 + (coverageHint(o) && coverageHint(l) ? 1 : 0);
   return pool
-    .map((o) => ({ o, s: score(o) }))
-    .sort((a, b) => deadlineOrder(a.o, today) - deadlineOrder(b.o, today) || b.s - a.s || (a.o.deadlineDate ?? "9999").localeCompare(b.o.deadlineDate ?? "9999"))
+    .map((o) => ({ o, s: score(o), order: deadlineOrder(o, today) }))
+    .sort((a, b) => a.order - b.order || b.s - a.s || (a.o.deadlineDate ?? "9999").localeCompare(b.o.deadlineDate ?? "9999"))
     .slice(0, 3)
     .map((x) => x.o);
 }

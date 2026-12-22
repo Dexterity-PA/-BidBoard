@@ -200,7 +200,9 @@ export function getScholarshipTopic(slug: string) {
 export function topicListings(topic: ScholarshipTopic): MeritListing[] {
   const today = expiredBeforeDate();
   return LISTINGS.filter(topic.includes)
-    .sort((a, b) => deadlineOrder(a, today) - deadlineOrder(b, today) ||
+    .map((listing) => ({ listing, order: deadlineOrder(listing, today) }))
+    .sort(({ listing: a, order: aOrder }, { listing: b, order: bOrder }) => aOrder - bOrder ||
       (a.deadlineDate ?? "9999").localeCompare(b.deadlineDate ?? "9999") ||
-      a.name.localeCompare(b.name, "en") || a.provider.localeCompare(b.provider, "en"));
+      a.name.localeCompare(b.name, "en") || a.provider.localeCompare(b.provider, "en"))
+    .map(({ listing }) => listing);
 }
