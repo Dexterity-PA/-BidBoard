@@ -4,13 +4,15 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import TrackerView, { type TrackedAward } from "@/components/merit/TrackerView";
 import SaveMeritButton from "@/components/merit/SaveMeritButton";
 import { deleteApplication, updateApplicationChecklist, updateApplicationNotes, updateApplicationStatus } from "@/app/actions/tracker";
-import { saveMerit } from "@/app/actions/merit";
+import { isMeritSaved, saveMerit } from "@/app/actions/merit";
 
 vi.mock("@/app/actions/tracker", () => ({
   deleteApplication: vi.fn(), updateApplicationChecklist: vi.fn(),
   updateApplicationNotes: vi.fn(), updateApplicationStatus: vi.fn(),
 }));
-vi.mock("@/app/actions/merit", () => ({ saveMerit: vi.fn() }));
+const account = vi.hoisted(() => ({ userId: "student" as string | null }));
+vi.mock("@clerk/nextjs", () => ({ useAuth: () => account }));
+vi.mock("@/app/actions/merit", () => ({ isMeritSaved: vi.fn().mockResolvedValue(false), saveMerit: vi.fn() }));
 vi.mock("@/components/merit/CatalogBrowser", () => ({ DateBlock: () => null }));
 
 const award: TrackedAward = {
@@ -31,6 +33,7 @@ function openDetails() {
 }
 
 beforeEach(() => {
+  account.userId = "student";
   vi.mocked(deleteApplication).mockResolvedValue(undefined);
   vi.mocked(updateApplicationChecklist).mockResolvedValue(undefined);
   vi.mocked(updateApplicationNotes).mockResolvedValue(undefined);
@@ -172,10 +175,28 @@ describe("tracker confirmed writes", () => {
 });
 
 describe("save award", () => {
+  it("loads only the signed-in account's saved status and resets it on account or award changes", async () => {
+    account.userId = null;
+    const { rerender } = render(<SaveMeritButton slug="first" />);
+    expect(isMeritSaved).not.toHaveBeenCalled();
+    account.userId = "first-student";
+    vi.mocked(isMeritSaved).mockResolvedValueOnce(true);
+    rerender(<SaveMeritButton slug="first" />);
+    expect(await screen.findByRole("link", { name: "Saved. Open tracker" })).toBeTruthy();
+    account.userId = "other-student";
+    rerender(<SaveMeritButton slug="first" />);
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(await screen.findByRole("button", { name: "Save to tracker" })).toBeTruthy();
+    vi.mocked(isMeritSaved).mockResolvedValueOnce(true);
+    rerender(<SaveMeritButton slug="second" />);
+    expect(await screen.findByRole("link", { name: "Saved. Open tracker" })).toBeTruthy();
+    expect(vi.mocked(isMeritSaved).mock.calls).toEqual([["first"], ["first"], ["second"]]);
+  });
+
   it("keeps a transport failure retryable instead of showing saved", async () => {
     vi.mocked(saveMerit).mockRejectedValueOnce(new Error("offline"));
-    render(<SaveMeritButton slug="example" initiallySaved={false} />);
-    fireEvent.click(screen.getByRole("button", { name: "Save to tracker" }));
+    render(<SaveMeritButton slug="example" />);
+    fireEvent.click(await screen.findByRole("button", { name: "Save to tracker" }));
     await screen.findByRole("alert");
     expect(screen.queryByRole("link", { name: "Saved. Open tracker" })).toBeNull();
     vi.mocked(saveMerit).mockResolvedValueOnce({ ok: true });

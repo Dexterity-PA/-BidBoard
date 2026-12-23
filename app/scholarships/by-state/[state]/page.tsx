@@ -16,6 +16,8 @@ const reading: Record<string,[string,string]> = {
 };
 
 type Props = { params: Promise<{ state: string }> };
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return STATE_GUIDES.map(({slug}) => ({state:slug}));
 }

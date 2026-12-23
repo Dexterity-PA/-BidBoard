@@ -6,6 +6,8 @@ import { formatISODate, TYPE_LABEL } from "@/lib/merit/listing";
 import { collectionStructuredData, pageMetadata, serializeJsonLd } from "@/lib/merit/seo";
 import styles from "./updates.module.css";
 
+export const revalidate = 3600;
+
 export const metadata = {
   ...pageMetadata(UPDATE_PATH, UPDATE_TITLE + " | Meritously", UPDATE_DESCRIPTION),
   alternates: { canonical: UPDATE_PATH, types: { "application/rss+xml": FEED_PATH } },

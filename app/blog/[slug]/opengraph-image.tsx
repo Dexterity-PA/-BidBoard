@@ -1,7 +1,11 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import SocialPreview from "@/components/merit/SocialPreview";
-import { getGuide } from "@/lib/merit/blog";
+import { GUIDES, getGuide } from "@/lib/merit/blog";
+
+export function generateStaticParams() {
+  return GUIDES.map(({ slug }) => ({ slug }));
+}
 
 export const alt = "Meritously scholarship guide";
 export const size = { width: 1200, height: 630 };

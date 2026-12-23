@@ -12,6 +12,8 @@ import styles from "./states.module.css";
 const path = "/scholarships/by-state";
 const title = "Scholarships by state";
 const description = "Explore local and regional scholarships in all 50 states and Washington, D.C. Check location requirements, deadlines and official application links.";
+export const revalidate = 3600;
+
 export const metadata = pageMetadata(path, title + " and Washington, D.C. | Meritously", description);
 const localAwards = LISTINGS.filter(listing => stateTags(listing).length > 0);
 
