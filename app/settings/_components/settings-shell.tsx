@@ -57,10 +57,12 @@ export function SettingsShell({ data }: { data: SettingsData }) {
   })();
 
   return (
-    <div className="relative min-h-full p-6 lg:p-8">
+    <div className="relative min-h-full">
+      <h1 className="mb-7">Account settings</h1>
       {/* Mobile tab dropdown */}
       <div className="mb-5 lg:hidden">
         <select
+          aria-label="Settings section"
           value={activeTab}
           onChange={(e) => setActiveTab(e.target.value as TabId)}
           className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -76,10 +78,11 @@ export function SettingsShell({ data }: { data: SettingsData }) {
       {/* Two-column layout */}
       <div className="flex gap-6 items-start">
         {/* Left: tab nav (desktop only) */}
-        <nav className="hidden lg:flex w-52 shrink-0 flex-col gap-0.5">
+        <nav aria-label="Settings" className="hidden lg:flex w-64 shrink-0 flex-col gap-0.5">
           {TABS.map(({ id, label, Icon }) => (
             <button
               key={id}
+              aria-pressed={activeTab === id}
               onClick={() => setActiveTab(id)}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors text-left",
@@ -104,7 +107,7 @@ export function SettingsShell({ data }: { data: SettingsData }) {
 
         {/* Right: section card */}
         <div className="flex-1 min-w-0">
-          <div className="rounded-xl bg-white shadow-sm ring-1 ring-gray-200 p-6 lg:p-8">
+          <div className="rounded-lg bg-white border border-bb-border-strong p-4 sm:p-6 lg:p-8">
             {activeSection}
           </div>
         </div>

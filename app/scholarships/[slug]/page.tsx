@@ -1,3 +1,4 @@
+import { ArrowUpRight, Folders, ListChecks } from "lucide-react";
 import { STATE_GUIDES } from "@/lib/merit/local-guides";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -142,23 +143,11 @@ export default async function ListingPage({
                   rel="noopener noreferrer"
                   className="m-btn m-btn-primary"
                 >
-                  {retired ? "Read official update" : "Open official page"}
+                  {retired ? "Read official update" : "Open official page"} <ArrowUpRight aria-hidden size={17} />
                 </a>
               )}
               {!retired && (
                 <>
-                  <DeadlineExport deadline={{
-                    id: l.id, name: l.name, provider: l.provider, deadlineDate: l.deadlineDate,
-                    deadlineConfirmed,
-                    deadlineDescription: l.deadline,
-                    officialUrl: verification?.sourceUrls[0] ?? l.sources[0] ?? null,
-                    eligibilityUrl: `https://meritously.com/scholarships/${l.slug}#eligibility`, eligibility: l.eligibility,
-                  }} />
-                  <Link className="m-arrow-link" prefetch={false} href={"/scholarships/application-planner?award=" + l.id}>
-                    Plan this application
-                  </Link>
-                  <Link className="m-arrow-link" prefetch={false} href={"/scholarships/application-kit?awards=" + l.id}>Start a multi-award kit</Link>
-                  <MatchNote record={l} />
                   <SignedIn>
                     <SaveMeritButton slug={l.slug} initiallySaved={saved} />
                   </SignedIn>
@@ -170,6 +159,25 @@ export default async function ListingPage({
                       Sign up to save this award
                     </Link>
                   </SignedOut>
+                  <MatchNote record={l} />
+                  <details className="m-detail-extra">
+                    <summary>Calendar and application tools</summary>
+                    <DeadlineExport deadline={{
+                      id: l.id, name: l.name, provider: l.provider, deadlineDate: l.deadlineDate,
+                      deadlineConfirmed,
+                      deadlineDescription: l.deadline,
+                      officialUrl: verification?.sourceUrls[0] ?? l.sources[0] ?? null,
+                      eligibilityUrl: `https://meritously.com/scholarships/${l.slug}#eligibility`, eligibility: l.eligibility,
+                    }} />
+                    <div className="m-detail-links">
+                      <Link className="m-arrow-link" prefetch={false} href={"/scholarships/application-planner?award=" + l.id}>
+                        <ListChecks aria-hidden size={17} /> Plan this application
+                      </Link>
+                      <Link className="m-arrow-link" prefetch={false} href={"/scholarships/application-kit?awards=" + l.id}>
+                        <Folders aria-hidden size={17} /> Start a multi-award kit
+                      </Link>
+                    </div>
+                  </details>
                 </>
               )}
             </aside>

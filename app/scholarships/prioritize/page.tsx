@@ -29,7 +29,7 @@ export default function PriorityPage(){
       <nav className="m-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/scholarships">Scholarships</Link> / <span aria-current="page">Prioritize</span></nav>
       <header className={styles.heading}>
         <h1>{title}</h1>
-        <p>Set a time budget. Check the rules on your strongest options, then see what to tackle first.</p>
+        <p>Set your time budget and check eligibility to decide which applications to start.</p>
       </header>
       <Planner revision={revision} total={browseListings.length} />
       <noscript>Enable JavaScript to make a private plan, or <Link href="/scholarships/directory">browse the directory</Link>.</noscript>

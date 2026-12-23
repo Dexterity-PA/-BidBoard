@@ -1,12 +1,19 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import Analytics from "@/components/merit/Analytics";
 import { SITE_DESCRIPTION as description, SITE_TITLE as title, SITE_URL } from "@/lib/merit/site";
 import "./globals.css";
 import "./merit.css";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
 
 const geist = Geist({
   subsets: ["latin"],
@@ -81,11 +88,11 @@ export default function RootLayout({
       appearance={{
         layout: { logoImageUrl: "/icon.svg", logoLinkUrl: "/" },
         variables: {
-          colorPrimary: "#0f5d3e",
+          colorPrimary: "#115740",
           colorText: "#0c0f0d",
           colorTextSecondary: "#5a615c",
           fontFamily: "var(--font-geist), ui-sans-serif, sans-serif",
-          borderRadius: "0.625rem",
+          borderRadius: "0.375rem",
         },
         elements: {
           logoImage: { width: "40px", height: "40px" },
@@ -101,7 +108,7 @@ export default function RootLayout({
     >
       <html
         lang="en"
-        className={`${geist.variable} ${geistMono.variable}`}
+        className={`${newsreader.variable} ${geist.variable} ${geistMono.variable}`}
       >
         <body>{children}{process.env.ANALYTICS_ENABLED === "true" && <Analytics />}</body>
       </html>

@@ -1,5 +1,5 @@
 /* The journal uses the existing brand colors with a quieter reading rhythm. */
-.m-editorial { --m-editorial-serif: Georgia, "Times New Roman", serif; }
+.m-editorial { --m-editorial-serif: var(--m-serif); }
 .m-editorial .m-guide-index { padding-top: 56px; padding-bottom: 64px; }
 .m-editorial .m-guide-index-head { max-width: none; padding-bottom: 32px; margin-bottom: 40px; border-bottom: 1px solid var(--m-rule-strong); }
 .m-editorial .m-guide-index-title { font-family: var(--m-editorial-serif); font-weight: 400; font-size: clamp(42px, 6vw, 70px); letter-spacing: -.045em; line-height: 1.08; margin: 18px 0 24px; }

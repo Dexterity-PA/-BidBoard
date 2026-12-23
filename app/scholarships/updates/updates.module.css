@@ -2,7 +2,7 @@
 .head p, .explain p { max-width: 72ch; color: var(--m-muted); margin: 12px 0 0; line-height: 1.6; }
 .actions { display: flex; flex-direction: column; gap: 10px; }
 .actions a { white-space: nowrap; }
-.explain { background: var(--m-green-soft); padding: 16px 20px; border-radius: 12px; margin-bottom: 18px; }
+.explain { background: var(--m-green-soft); padding: 16px 20px; border-radius:var(--m-radius); margin-bottom: 18px; }
 .explain summary { color: var(--m-green); font-weight: 550; cursor: pointer; }
 .explain p { color: var(--m-ink); font-size: 15px; }
 .explain a { text-decoration: underline; }

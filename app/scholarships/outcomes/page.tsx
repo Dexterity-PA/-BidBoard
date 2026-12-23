@@ -29,7 +29,7 @@ export default function OutcomesPage(){
       <nav className="m-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/scholarships">Scholarships</Link> / <span aria-current="page">Time and results</span></nav>
       <header className={styles.intro}>
         <h1>My time and results</h1>
-        <p>Track the work you put in, see where you saved time and keep a record of the awards you won.</p>
+        <p>Log the time you spend applying and record the scholarships you win.</p>
       </header>
       <Log revision={revision} total={browseListings.length}/>
       <noscript>Enable JavaScript to use the stopwatch and save your private log.</noscript>

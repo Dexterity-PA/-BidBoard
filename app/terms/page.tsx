@@ -10,18 +10,18 @@ export const metadata: Metadata = {
 
 /* ─── Design tokens ─────────────────────────────────────────── */
 const C = {
-  indigo:      "#0F5D3E",
-  indigoDark:  "#0B4A31",
+  indigo:      "var(--m-green)",
+  indigoDark:  "var(--m-green-hover)",
   white:       "#FFFFFF",
-  surface1:    "#F9FAFB",
-  surface2:    "#F3F4F6",
-  textPrimary: "#111827",
-  textMuted:   "#6B7280",
-  textFaint:   "#9CA3AF",
-  border:      "#E5E7EB",
+  surface1:    "var(--m-paper)",
+  surface2:    "var(--m-paper)",
+  textPrimary: "var(--m-ink)",
+  textMuted:   "var(--m-muted)",
+  textFaint:   "var(--m-subtle)",
+  border:      "var(--m-rule)",
   dark:        "#0F172A",
   textOnDark:  "#94A3B8",
-  calloutBg:   "#F3F4F6",
+  calloutBg:   "var(--m-paper)",
   calloutBar:  "#D1D5DB",
 } as const;
 
@@ -93,9 +93,9 @@ function Section({
     >
       <h2
         style={{
-          fontFamily: sans,
-          fontSize: 19,
-          fontWeight: 700,
+          fontFamily: "var(--m-serif)",
+          fontSize: 26,
+          fontWeight: 500,
           color: C.textPrimary,
           margin: "0 0 14px 0",
           letterSpacing: "-0.01em",
@@ -152,17 +152,7 @@ export default function TermsPage() {
             >
               Last updated: October 18, 2026
             </p>
-            <h1
-              style={{
-                fontFamily: sans,
-                fontSize: 36,
-                fontWeight: 700,
-                color: C.textPrimary,
-                margin: "0 0 12px 0",
-                letterSpacing: "-0.02em",
-                lineHeight: 1.15,
-              }}
-            >
+            <h1 style={{ marginBottom: 18 }}>
               Terms of Service
             </h1>
             <p

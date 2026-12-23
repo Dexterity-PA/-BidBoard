@@ -1,7 +1,7 @@
 .heading { margin: 26px 0 28px; }
 .heading p { margin-top: 10px; }
 .grid { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.45fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-.form { border: 1px solid #d8e6dc; border-radius: 16px; padding: clamp(18px, 3vw, 28px); background: #f6faf6; }
+.form { border: 1px solid #d8e6dc; border-radius:var(--m-radius); padding: clamp(18px, 3vw, 28px); background: #f6faf6; }
 .form > label, .form fieldset { display: block; margin-top: 19px; }
 .form > input { width: 100%; min-width: 0; display: block; background: white; }
 .form fieldset { margin-bottom: 12px; }

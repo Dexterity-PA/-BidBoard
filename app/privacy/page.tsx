@@ -7,21 +7,21 @@ import { AnalyticsPreference } from "@/components/merit/AnalyticsPreference";
 
 /* ─── Design tokens (mirrors app/page.tsx) ─────────────────────── */
 const C = {
-  indigo:      "#0F5D3E",
-  indigoDark:  "#0B4A31",
+  indigo:      "var(--m-green)",
+  indigoDark:  "var(--m-green-hover)",
   indigoTint:  "#E7F1EC",
   white:       "#FFFFFF",
-  surface1:    "#F9FAFB",
-  surface2:    "#F3F4F6",
-  textPrimary: "#111827",
-  textMuted:   "#6B7280",
-  textFaint:   "#9CA3AF",
-  border:      "#E5E7EB",
+  surface1:    "var(--m-paper)",
+  surface2:    "var(--m-paper)",
+  textPrimary: "var(--m-ink)",
+  textMuted:   "var(--m-muted)",
+  textFaint:   "var(--m-subtle)",
+  border:      "var(--m-rule)",
   dark:        "#0F172A",
   textOnDark:  "#94A3B8",
 } as const;
 
-const serif = "var(--font-instrument-serif), Georgia, serif";
+const serif = "var(--m-serif)";
 const sans  = "var(--font-dm-sans), -apple-system, sans-serif";
 
 const SECTIONS = [
@@ -170,17 +170,7 @@ export default function PrivacyPage() {
         <main style={{ flex: 1, minWidth: 0, maxWidth: 720 }}>
           {/* Page header */}
           <div style={{ marginBottom: 48 }}>
-            <h1
-              style={{
-                fontFamily: serif,
-                fontSize: 40,
-                fontWeight: 400,
-                color: C.textPrimary,
-                letterSpacing: "-0.02em",
-                margin: "0 0 12px",
-                lineHeight: 1.1,
-              }}
-            >
+            <h1 style={{ marginBottom: 18 }}>
               Privacy Policy
             </h1>
             <p style={{ ...prose(14), color: C.textFaint }}>
@@ -502,7 +492,7 @@ export default function PrivacyPage() {
               To exercise any of these rights, email{" "}
               <a
                 href="mailto:contact@meritously.com"
-                style={{ color: C.indigo, textDecoration: "none" }}
+                className="lp-inline-link"
               >
                 contact@meritously.com
               </a>
@@ -592,7 +582,7 @@ export default function PrivacyPage() {
               information may contact us at{" "}
               <a
                 href="mailto:contact@meritously.com"
-                style={{ color: C.indigo, textDecoration: "none" }}
+                className="lp-inline-link"
               >
                 contact@meritously.com
               </a>{" "}
@@ -621,7 +611,7 @@ export default function PrivacyPage() {
               Cosmetic or clarifying changes (e.g., fixing a typo, improving wording
               without changing meaning) will not trigger a notification, but will still
               update the date. The current version of this policy is always available at{" "}
-              <Link href="/privacy" style={{ color: C.indigo, textDecoration: "none" }}>
+              <Link href="/privacy" className="lp-inline-link">
                 meritously.com/privacy
               </Link>
               .
@@ -666,7 +656,7 @@ export default function PrivacyPage() {
               Privacy inquiries:{" "}
               <a
                 href="mailto:contact@meritously.com"
-                style={{ color: C.indigo, textDecoration: "none" }}
+                className="lp-inline-link"
               >
                 contact@meritously.com
               </a>

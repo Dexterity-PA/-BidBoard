@@ -1,6 +1,8 @@
 .section { margin: 3rem 0; padding: 2rem 0; border-top: 1px solid #cbd5d1; border-bottom: 1px solid #cbd5d1; }
-.intro { max-width: 72ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.25rem 0; }
+.intro { max-width: 76ch; }
+.intro h2 { font: 500 clamp(28px, 3vw, 36px)/1.16 var(--m-serif); margin-block: 12px; color: var(--m-pine); }
+.intro p + p { margin-top: 12px; }
+.actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.25rem 0; }
 .tableWrap { overflow-x: auto; margin-top: 1.5rem; }
 .tableWrap:focus-visible { outline: 3px solid #17644c; outline-offset: 4px; }
 .table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: .95rem; line-height: 1.6; text-align: left; }

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import type { ReactNode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import HomePage from "@/app/page";
 import { SiteHeader } from "@/components/merit/SiteChrome";
 import { LISTINGS } from "@/lib/merit/catalog";
@@ -49,4 +49,30 @@ it.each([false, true])("links to the priority tool in the main navigation when s
   const main = within(screen.getByRole("navigation", { name: "Main" }));
   expect(main.getByRole("link", { name: "Prioritize" }).getAttribute("href")).toBe("/scholarships/prioritize");
   expect(main.getByRole("link", { name: signedIn ? "My tracker" : "Sign in" })).toBeTruthy();
+});
+
+it("keeps the planning tools reachable by keyboard and returns focus on Escape", () => {
+  render(<SiteHeader />);
+  const button = screen.getByRole("button", { name: "Tools" });
+  expect(button.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(button);
+  expect(button.getAttribute("aria-expanded")).toBe("true");
+  const panel = document.getElementById(button.getAttribute("aria-controls")!)!;
+  const log = within(panel).getByRole("link", { name: "Time and results" });
+  expect(log.getAttribute("href")).toBe("/scholarships/outcomes");
+  log.focus();
+  fireEvent.keyDown(log, { key: "Escape" });
+  expect(button.getAttribute("aria-expanded")).toBe("false");
+  expect(document.activeElement).toBe(button);
+});
+
+it("dismisses the small-screen menu on outside interaction", () => {
+  render(<SiteHeader />);
+  const button = screen.getByRole("button", { name: "Open menu" });
+  fireEvent.click(button);
+  expect(button.getAttribute("aria-expanded")).toBe("true");
+  const panel = document.getElementById(button.getAttribute("aria-controls")!)!;
+  expect(panel.getAttribute("data-visible")).toBe("true");
+  fireEvent.pointerDown(document.body);
+  expect(button.getAttribute("aria-expanded")).toBe("false");
 });

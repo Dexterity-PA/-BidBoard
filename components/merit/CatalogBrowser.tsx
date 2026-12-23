@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { browseIndex, filterRows, sortResults, PAGE_SIZE as PAGE } from "@/lib/merit/browse-results";
 import CalendarDownload from "./CalendarDownload";
-import { Download, Link2, ListOrdered, X } from "lucide-react";
+import { ChevronDown, Download, Link2, ListOrdered, X } from "lucide-react";
 import { downloadResults } from "@/lib/merit/export-results";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState } from "react";
+import { useProfileSnapshot } from "./useProfileSnapshot";
 import { useLocalDate } from "./useLocalDate";
 import ProfileForm from "@/components/merit/ProfileForm";
 import { AwardComparisonProvider, AwardComparisonTray, AwardWork, CompareAwardButton } from "@/components/merit/AwardComparison";
@@ -16,7 +17,6 @@ import {
   EMPTY_PROFILE, STATES,
   clearProfile,
   hasProfile,
-  loadProfile,
   matchListing,
   saveProfile,
   type MatchResult,
@@ -32,16 +32,6 @@ import {
 } from "@/lib/merit/listing";
 import { MATERIAL_OPTIONS, ELIG_OPTIONS, HOW_OPTIONS, SIZE_OPTIONS, TYPE_ORDER, DEADLINE_WINDOWS, searchPath, type TypeFilter, type Sort, type TopicOption, type BrowserInitial, type BrowseListing as MeritListing } from "@/lib/merit/search";
 import { SITE_URL } from "@/lib/merit/site";
-
-function subscribeToStorage(update: () => void) {
-  window.addEventListener("storage", update);
-  return () => window.removeEventListener("storage", update);
-}
-
-function profileSnapshot() {
-  const saved = loadProfile();
-  return saved && hasProfile(saved) ? JSON.stringify(saved) : "";
-}
 
 const TYPE_TAB: Record<TypeFilter, string> = {
   all: "Everything",
@@ -90,7 +80,7 @@ export default function CatalogBrowser({
   const local = useLocalDate(todayUTC ?? "");
   const pending = pendingCount !== undefined;
   const today = pending ? todayUTC ?? local : local;
-  const saved = useSyncExternalStore(subscribeToStorage, profileSnapshot, () => null);
+  const saved = useProfileSnapshot();
   const storedProfile = useMemo<Profile | null>(() => saved ? JSON.parse(saved) : null, [saved]);
   // Keep edits in memory when browser storage is unavailable.
   const [editedProfile, setProfile] = useState<Profile | null>();
@@ -377,19 +367,17 @@ export default function CatalogBrowser({
               </button>
             </span>
           </div>
-        ) : (
-          <div className="m-matchbar m-matchbar-empty">
-            <span>Tell us a little about yourself to narrow the list.</span>
-            <button type="button" className="m-btn m-btn-primary m-btn-sm" onClick={() => setEditing(true)}>
-              Get my matches
-            </button>
+        ) : null}
+        <div className={styles.quick}>
+          <div className="m-deadline-options" role="group" aria-label="Upcoming primary deadlines">
+            {DEADLINE_WINDOWS.map(windowDays => <button key={windowDays} type="button" aria-pressed={days === windowDays}
+              onClick={() => { setDays(days === windowDays ? 0 : windowDays); setMonth(""); }}>
+              Next {windowDays} days
+            </button>)}
           </div>
-        )}
-        <div className="m-deadline-options" role="group" aria-label="Upcoming primary deadlines">
-          {DEADLINE_WINDOWS.map(windowDays => <button key={windowDays} type="button" aria-pressed={days === windowDays}
-            onClick={() => { setDays(days === windowDays ? 0 : windowDays); setMonth(""); }}>
-            Next {windowDays} days
-          </button>)}
+          {!profile && !editing && <button type="button" className="m-btn m-btn-primary m-matchbar-empty" onClick={() => setEditing(true)}>
+            Get my matches
+          </button>}
         </div>
         {days > 0 && <p className="m-fine m-date-caption">Only primary dates in the next {days} days, including today. Check the exact cutoff with the provider.{" "}
           <button className="m-clear" type="button" onClick={() => setDays(0)}>Remove date range</button>
@@ -399,51 +387,58 @@ export default function CatalogBrowser({
             {label} <X size={14} aria-hidden="true" />
           </button>)}
         </div>}
-        <div className="m-results-bar">
-          <span role="status" aria-atomic="true">
-            {count === 1 ? "1 listing" : `${count} listings`}
-            {month && (
-              <>
-                {" "}
-                with primary dates in {monthLabel(month)}.{" "}
-                <button type="button" className="m-clear" onClick={() => setMonth("")}>
-                  Show all months
-                </button>
-              </>
-            )}
-          </span>
-          <label>
-            <span className="m-filter-label" style={{ marginRight: 8 }}>
-              Sort
+        <div className={styles.resultTools}>
+          <div className="m-results-bar">
+            <span role="status" aria-atomic="true">
+              {count === 1 ? "1 listing" : `${count.toLocaleString("en-US")} listings`}
+              {month && (
+                <>
+                  {" "}
+                  with primary dates in {monthLabel(month)}.{" "}
+                  <button type="button" className="m-clear" onClick={() => setMonth("")}>
+                    Show all months
+                  </button>
+                </>
+              )}
             </span>
-            <select className="m-select" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-              <option value="deadline">Deadline, soonest first</option>
-              <option value="name">Name, A to Z</option>
-            </select>
-          </label>
-        </div>
+            <label>
+              <span className="m-filter-label" style={{ marginRight: 8 }}>
+                Sort
+              </span>
+              <select className="m-select" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+                <option value="deadline">Soonest due</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </label>
+          </div>
 
-        <div className="m-share-search">
-          {pending ? (
-            <button type="button" className={styles.prioritize} disabled>
-              <ListOrdered size={16} aria-hidden="true" />Prioritize results
-            </button>
-          ) : priorityRows.length > 0 && (
-            <Link className={styles.prioritize} href={priorityPath(priorityRows.map(row => row.id))} prefetch={false}>
-              <ListOrdered size={16} aria-hidden="true" />
-              Prioritize {results.length > PRIORITY_LIMIT && "first "}{priorityRows.length} {priorityRows.length === 1 ? "result" : "results"}
-            </Link>
-          )}
-          <button type="button" className="m-clear" onClick={copySearch}><Link2 size={15} aria-hidden="true" />Copy search link</button>
-          {results.length > 0 && <button type="button" className="m-clear" onClick={() => downloadResults(results, today)}
-            title="Download all filtered listings with their dates and official links"><Download size={15} aria-hidden="true" />Download CSV</button>}
-          <span className="m-fine" aria-live="polite">
-            {copy?.url === sharedUrl ? (copy.ok ? "Link copied" : "Select the link below to copy it") : "Links exclude profile answers"}
-          </span>
-          {copy?.url === sharedUrl && !copy.ok && <input className="m-input" readOnly aria-label="Search link" value={sharedUrl} onFocus={(e) => e.target.select()} />}
+          <div className={styles.tools}>
+            {pending ? (
+              <button type="button" className={styles.prioritize} disabled>
+                <ListOrdered size={16} aria-hidden="true" />Prioritize results
+              </button>
+            ) : priorityRows.length > 0 && (
+              <Link className={styles.prioritize} href={priorityPath(priorityRows.map(row => row.id))} prefetch={false}>
+                <ListOrdered size={16} aria-hidden="true" />
+                Prioritize {results.length > PRIORITY_LIMIT && "first "}{priorityRows.length} {priorityRows.length === 1 ? "result" : "results"}
+              </Link>
+            )}
+            <details className={styles.share}>
+              <summary>Share or export <ChevronDown size={14} aria-hidden /></summary>
+              <div className="m-share-search">
+                <button type="button" className="m-clear" onClick={copySearch}><Link2 size={15} aria-hidden="true" />Copy search link</button>
+                {results.length > 0 && <button type="button" className="m-clear" onClick={() => downloadResults(results, today)}
+                  title="Download all filtered listings with their dates and official links"><Download size={15} aria-hidden="true" />Download CSV</button>}
+                <span className="m-fine" aria-live="polite">
+                  {copy?.url === sharedUrl ? (copy.ok ? "Link copied" : "Select the link below to copy it") : "Links exclude profile answers"}
+                </span>
+                {copy?.url === sharedUrl && !copy.ok && <input className="m-input" readOnly aria-label="Search link" value={sharedUrl} onFocus={(e) => e.target.select()} />}
+              </div>
+              {!pending && results.length > 0 && <CalendarDownload rows={results} today={today} />}
+            </details>
+          </div>
         </div>
         {pending && <p className="m-fine">Loading all awards and filters…</p>}
-        {!pending && results.length > 0 && <CalendarDownload rows={results} today={today} />}
         <AwardComparisonTray />
 
         {results.length === 0 ? (
