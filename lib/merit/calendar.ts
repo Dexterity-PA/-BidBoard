@@ -62,13 +62,6 @@ function foldLine(line: string): string {
 
 export function createDeadlineCalendar(input: DeadlineCalendarInput, today: string, now = new Date()): string {
   if (deadlineExportState(input, today) !== "ready") throw new Error("Only confirmed upcoming deadlines can be exported");
-  if (!Number.isFinite(now.getTime()) || now.getUTCFullYear() < 1 || now.getUTCFullYear() > 9999) {
-    throw new Error("A valid creation time with a four-digit year is required");
-  }
-  const start = input.deadlineDate!;
-  const endDate = new Date(`${start}T00:00:00Z`);
-  endDate.setUTCDate(endDate.getUTCDate() + 1);
-  const end = endDate.toISOString().slice(0, 10);
   const description = [
     `Provider: ${input.provider}`,
     `Published deadline: ${input.deadlineDescription}`,
@@ -77,16 +70,55 @@ export function createDeadlineCalendar(input: DeadlineCalendarInput, today: stri
     `Eligibility: ${input.eligibility}`,
     `Eligibility and application details: ${safeWebUrl(input.eligibilityUrl)}`,
   ].join("\n\n");
+  return createEventCalendar([{
+    key: "award-" + input.id, day: input.deadlineDate!, title: input.name + " — application deadline",
+    description, url: input.officialUrl!,
+  }], now);
+}
+
+type Event = { key: string; day: string; title: string; description: string; url?: string };
+
+/** Assemble one file for a collection of all-day entries. Each event has a distinct stable UID. */
+export function createEventCalendar(events: Event[], now = new Date()): string {
+  if (!Number.isFinite(now.getTime()) || now.getUTCFullYear() < 1 || now.getUTCFullYear() > 9999) {
+    throw new Error("A valid creation time with a four-digit year is required");
+  }
+  if (!events.length || new Set(events.map(event => event.key)).size !== events.length) {
+    throw new Error("Supply one or more distinct calendar events");
+  }
   return [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Meritously//Award deadlines//EN", "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    `UID:award-${encodeURIComponent(input.id)}@meritously.com`,
-    `DTSTAMP:${now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z")}`,
-    `DTSTART;VALUE=DATE:${start.replace(/-/g, "")}`,
-    `DTEND;VALUE=DATE:${end.replace(/-/g, "")}`,
-    `SUMMARY:${escapeCalendarText(`${input.name} — application deadline`)}`,
-    `DESCRIPTION:${escapeCalendarText(description)}`,
-    `URL:${safeWebUrl(input.officialUrl)}`,
-    "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR",
+    ...events.flatMap(event => {
+      if (!isCalendarDate(event.day) || !event.key.trim() || (event.url !== undefined && !safeWebUrl(event.url))) {
+        throw new Error("Invalid event");
+      }
+      const end = new Date(Date.parse(event.day) + 86_400_000).toISOString().slice(0, 10);
+      return [
+        "BEGIN:VEVENT",
+        "UID:" + encodeURIComponent(event.key) + "@meritously.com",
+        "DTSTAMP:" + now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z"),
+        "DTSTART;VALUE=DATE:" + event.day.replace(/-/g, ""),
+        "DTEND;VALUE=DATE:" + end.replace(/-/g, ""),
+        "SUMMARY:" + escapeCalendarText(event.title),
+        "DESCRIPTION:" + escapeCalendarText(event.description),
+        ...(event.url ? ["URL:" + safeWebUrl(event.url)] : []),
+        "TRANSP:TRANSPARENT", "END:VEVENT",
+      ];
+    }),
+    "END:VCALENDAR",
   ].map(foldLine).join("\r\n") + "\r\n";
+}
+
+export function downloadCalendar(content: string, filename: string) {
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([content], { type: "text/calendar;charset=utf-8" }));
+  try {
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+  } finally {
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  }
 }

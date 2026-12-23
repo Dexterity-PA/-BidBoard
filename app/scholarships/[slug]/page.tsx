@@ -8,7 +8,7 @@ import DeadlineExport from "@/components/merit/DeadlineExport";
 import { deadlineLabel, deadlineOrder, expiredBeforeDate, listedDeadlineState } from "@/lib/merit/deadline-status";
 import { isMeritSaved } from "@/app/actions/merit";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
-import { listingDescription, listingStructuredData, pageMetadata, serializeJsonLd } from "@/lib/merit/seo";
+import { listingDescription, listingTitle, listingStructuredData, pageMetadata, serializeJsonLd } from "@/lib/merit/seo";
 import { getScholarshipTopic, SCHOLARSHIP_TOPICS, TOPIC_BY_TYPE, topicPath } from "@/lib/merit/topics";
 import {
   LISTINGS,
@@ -38,7 +38,7 @@ export async function generateMetadata({
   const l = getDetailListing(slug);
   if (!l) notFound();
   return {
-    ...pageMetadata(`/scholarships/${l.slug}`, `${l.name}, ${l.provider} | Meritously`, listingDescription(l)),
+    ...pageMetadata(`/scholarships/${l.slug}`, listingTitle(l), listingDescription(l)),
     ...(l.status === "excluded" ? { robots: { index: false, follow: true } } : {}),
   };
 }
@@ -147,6 +147,9 @@ export default async function ListingPage({
                     officialUrl: verification?.sourceUrls[0] ?? l.sources[0] ?? null,
                     eligibilityUrl: `https://meritously.com/scholarships/${l.slug}#eligibility`, eligibility: l.eligibility,
                   }} />
+                  <Link className="m-arrow-link" prefetch={false} href={"/scholarships/application-planner?award=" + l.id}>
+                    Plan this application
+                  </Link>
                   <MatchNote record={l} />
                   <SignedIn>
                     <SaveMeritButton slug={l.slug} initiallySaved={saved} />
@@ -206,6 +209,7 @@ export default async function ListingPage({
                     ) : (
                       l.deadline || "Not published yet"
                     )}
+                    {steps.length > 0 && <p className="m-fine m-cutoffs">{l.deadline}</p>}
                   </dd>
                 </div>
                 {l.apply && (
@@ -271,7 +275,7 @@ export default async function ListingPage({
                           <span className="m-row-provider">{o.provider}</span>
                           <span className="m-related-name">{o.name}</span>
                           <span className="m-fine">
-                            {o.deadlineDate ? `Due ${formatISODate(o.deadlineDate)}` : "No confirmed date"}
+                            {o.deadlineDate ? `${deadlineLabel(o)} · ${formatISODate(o.deadlineDate)}` : "No confirmed date"}
                           </span>
                         </Link>
                       </li>

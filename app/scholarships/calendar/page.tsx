@@ -47,6 +47,11 @@ export default async function CalendarPage({
         <header className={styles.header}>
           <h1 className="m-h2">{title}</h1>
           <p>Pick a date to see which awards are due. Open an award for eligibility and application steps.</p>
+          <nav className="m-discovery-links" aria-label="Calendar tools">
+            <Link href="/scholarships/application-planner">Plan an application</Link>
+            <Link href="/scholarships?days=7&dated=1&need=1">Find the next 7 days</Link>
+            <Link href="/scholarships/updates">Follow recently checked awards</Link>
+          </nav>
         </header>
         <DeadlineCalendar key={JSON.stringify(initial)} awards={publicCalendarAwards(todayUTC)} initial={initial} todayUTC={todayUTC} />
       </main>

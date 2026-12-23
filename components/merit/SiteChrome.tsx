@@ -53,7 +53,10 @@ export function SiteFooter() {
         </span>
         <nav className="m-footer-links" aria-label="Footer">
           <Link href="/scholarships">Browse</Link>
-          <Link href="/scholarships/directory">Full directory</Link>
+          <Link href="/scholarships/directory" prefetch={false}>Full directory</Link>
+          <Link href="/scholarships/providers" prefetch={false}>Providers A–Z</Link>
+          <Link href="/scholarships/updates" prefetch={false}>Recently checked</Link>
+          <Link href="/scholarships/application-planner" prefetch={false}>Application planner</Link>
           <Link href="/scholarships/by-state">Scholarships by state</Link>
           <Link href="/scholarships/calendar">Deadline calendar</Link>
           <Link href="/scholarships/offer-calculator">Offer calculator</Link>

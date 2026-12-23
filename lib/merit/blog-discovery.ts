@@ -34,7 +34,7 @@ export const GUIDE_READING_PATHS = [
 ] as const;
 
 export const TOPIC_GUIDE_PICKS: Record<string, readonly string[]> = {
-  "transfer-scholarships": ["fall-2027-transfer-scholarship-deadlines", "transfer-student-scholarships"],
+  "transfer-scholarships": ["fall-2027-transfer-scholarship-deadlines", "phi-theta-kappa-transfer-scholarships-2027", "transfer-student-scholarships"],
   "college-merit-scholarships": ["automatic-merit-scholarships", "merit-scholarship-deadlines", "scholarships-by-gpa", "scholarships-without-sat-act", "out-of-state-merit-scholarships", "scholarships-for-middle-income-families"],
   "outside-scholarships": ["how-to-find-new-scholarships", "how-to-find-local-scholarships", "scholarships-through-employers", "scholarship-application-checklist", "can-you-combine-scholarships", "how-scholarship-money-is-paid"],
   "automatic-merit-scholarships": ["automatic-merit-scholarships", "scholarships-by-gpa", "scholarships-without-sat-act", "merit-scholarship-deadlines", "out-of-state-merit-scholarships", "scholarship-renewal-requirements"],

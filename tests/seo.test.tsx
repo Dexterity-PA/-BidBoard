@@ -16,7 +16,7 @@ import sitemap from "@/app/sitemap";
 import blogSitemap from "@/app/blog/sitemap";
 import manifest from "@/app/manifest";
 import { LISTINGS, MERIT_RECORDS } from "@/lib/merit/catalog";
-import { SITE_URL, listingStructuredData, serializeJsonLd, siteStructuredData } from "@/lib/merit/seo";
+import { SITE_URL, listingTitle, listingStructuredData, serializeJsonLd, siteStructuredData } from "@/lib/merit/seo";
 import { SCHOLARSHIP_TOPICS, TOPIC_BY_TYPE, topicPath, topicListings } from "@/lib/merit/topics";
 import { GUIDES, getTopicGuides, guideModifiedAt, guidePath } from "@/lib/merit/blog";
 import { TOPIC_GUIDE_PICKS } from "@/lib/merit/blog-discovery";
@@ -34,6 +34,7 @@ it("includes exactly the public catalog and directory in the production sitemap"
   expect(new Set(urls).size).toBe(urls.length);
   expect(new Set(urls)).toEqual(new Set([
     SITE_URL, `${SITE_URL}/scholarships`, `${SITE_URL}/scholarships/directory`,
+    `${SITE_URL}/scholarships/updates`, `${SITE_URL}/scholarships/providers`, `${SITE_URL}/scholarships/application-planner`,
     `${SITE_URL}/scholarships/by-state`, `${SITE_URL}/scholarships/calendar`, `${SITE_URL}/scholarships/offer-calculator`,
     `${SITE_URL}/blog`, `${SITE_URL}/for-counselors`, ...GUIDES.map((guide) => `${SITE_URL}${guidePath(guide.slug)}`),
     ...SCHOLARSHIP_TOPICS.map((topic) => `${SITE_URL}${topicPath(topic.slug)}`),
@@ -57,7 +58,12 @@ it("offers a blog-only sitemap with the same canonical URLs and editorial dates 
 it("gives every award matching search and social metadata with its own canonical URL", async () => {
   for (const listing of LISTINGS) {
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: listing.slug }) });
-    expect(metadata.title).toBe(`${listing.name}, ${listing.provider} | Meritously`);
+    expect(metadata.title).toBe(listingTitle(listing));
+    expect(metadata.title).toMatch(/ \| Meritously$/);
+    expect(listingStructuredData(listing)["@graph"][0]).toMatchObject({ name: metadata.title });
+    if (!["C066","C090A","C090B","C119","C222","P015","P035","P577","P646"].includes(listing.id)) {
+      expect(metadata.title).toBe(`${listing.name}, ${listing.provider} | Meritously`);
+    }
     expect(metadata.description).toContain(listing.name);
     expect(metadata.description!.length).toBeLessThanOrEqual(300);
     expect(metadata.alternates?.canonical).toBe(`/scholarships/${listing.slug}`);

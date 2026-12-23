@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
 import CatalogBrowser from "@/components/merit/CatalogBrowser";
-import { LISTINGS, awardTier, coverageHint } from "@/lib/merit/catalog";
-import { pageMetadata } from "@/lib/merit/seo";
+import { getVerification, LISTINGS, awardTier, coverageHint } from "@/lib/merit/catalog";
+import { pageMetadata, serializeJsonLd, SITE_URL } from "@/lib/merit/seo";
 import { SCHOLARSHIP_TOPICS } from "@/lib/merit/topics";
 import { parseSearch } from "@/lib/merit/search";
 
@@ -14,13 +14,32 @@ export const metadata = pageMetadata(
 
 const topics = SCHOLARSHIP_TOPICS.map(({ slug, title }) => ({ slug, title }));
 
-// Only the comparison view needs an official URL. Keep the source list, notes
+// Pass just the date of a substantiated primary deadline for calendar downloads. Keep the source list, notes
 // and verification ledger on the server, including the rules for award size.
-const browseListings = LISTINGS.map((listing) => ({
-  ...listing, notes: "", sources: listing.sources.slice(0, 1),
-  topics: SCHOLARSHIP_TOPICS.filter((topic) => topic.includes(listing)).map((topic) => topic.slug),
-  tier: awardTier(listing), hint: coverageHint(listing),
-}));
+const browseListings = LISTINGS.map((listing) => {
+  const review = getVerification(listing);
+  const checked = listing.deadlineDate && !listing.tags.includes("needs-split") &&
+    review?.sourceUrls.includes(listing.sources[0]) && ["supported", "corrected"].includes(review.checks?.deadline ?? "");
+  return {
+    ...(checked && review ? { dateChecked: review.checkedAt } : {}),
+    ...listing, notes: "", sources: listing.sources.slice(0, 1),
+    topics: SCHOLARSHIP_TOPICS.filter((topic) => topic.includes(listing)).map((topic) => topic.slug),
+    tier: awardTier(listing), hint: coverageHint(listing),
+  };
+});
+
+const schema = {
+  "@context": "https://schema.org", "@type": "CollectionPage",
+  name: "Merit scholarships", url: SITE_URL + "/scholarships",
+  description: metadata.description, isAccessibleForFree: true, inLanguage: "en-US",
+  isPartOf: { "@id": SITE_URL + "/#website" },
+  breadcrumb: {
+    "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Scholarships", item: SITE_URL + "/scholarships" },
+    ],
+  },
+};
 
 export default async function BrowsePage({
   searchParams,
@@ -31,6 +50,7 @@ export default async function BrowsePage({
 
   return (
     <div className="m-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
       <SiteHeader />
       <main className="m-main">
         <div className="m-wrap">
@@ -40,8 +60,11 @@ export default async function BrowsePage({
               Search {LISTINGS.length.toLocaleString("en-US")} awards by college, topic or deadline. Compare up to three side by side.
             </p>
             <nav className="m-discovery-links" aria-label="More ways to browse">
+              <Link href="/scholarships/updates">Recent checks</Link>
+              <Link href="/scholarships/providers" prefetch={false}>By provider</Link>
               <Link href="/scholarships/by-state">By state</Link>
               <Link href="/scholarships/calendar">Calendar</Link>
+              <Link href="/scholarships/application-planner">Application planner</Link>
               <Link href="/scholarships/offer-calculator">Offer calculator</Link>
               <Link href="/scholarships/directory">Full directory</Link>
             </nav>

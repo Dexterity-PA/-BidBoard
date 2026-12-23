@@ -4,6 +4,8 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { formatISODate, requirements, TYPE_LABEL, type MeritListing } from "@/lib/merit/listing";
 import { COMPARISON_STORAGE_KEY, MAX_COMPARISON_AWARDS, officialComparisonSource, parseComparisonIds, toggleComparisonId } from "@/lib/merit/comparison";
+import CalendarDownload from "./CalendarDownload";
+import { useLocalDate } from "./useLocalDate";
 import styles from "./AwardComparison.module.css";
 
 type ComparisonState = {
@@ -106,6 +108,7 @@ export function CompareAwardButton({ listing }: { listing: MeritListing }) {
 
 export function AwardComparisonTray() {
   const { selected, remove, clear, open, setOpen } = useComparison();
+  const today = useLocalDate("");
   const regionId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const trayRef = useRef<HTMLDivElement>(null);
@@ -156,6 +159,7 @@ export function AwardComparisonTray() {
           <button type="button" className={styles.textButton} onClick={() => { setOpen(false); triggerRef.current?.focus(); }}>Close comparison</button>
         </div>
         <p className={styles.note}>Compare the listed terms, then confirm current details with each provider. Award amounts may cover different time periods.</p>
+        <CalendarDownload rows={selected} today={today} comparison />
         <div className={styles.scroll} tabIndex={0} role="region" aria-label="Award comparison table; scroll horizontally to see all awards">
           <table className={styles.table}>
             <caption className={styles.srOnly}>Award amounts, deadlines, application requirements and eligibility for selected awards</caption>

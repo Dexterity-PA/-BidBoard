@@ -33,7 +33,33 @@ export function listingPreviewDate(listing: MeritListing): string {
   return `${deadlineLabel(listing)} ${listing.deadlineDate}.`;
 }
 
+// Use names students recognize when an official program name omits the college or sponsor.
+// The dated summaries only apply to this particular source review.
+const highlights: Record<string, [title: string, summary: string]> = {
+  P646: ["Create a Greeting Card Scholarship 2027 | Meritously", "Submit an original design for a $10,000 scholarship. Check age and enrollment rules, file requirements and the March 8, 2027 deadline."],
+  P015: ["Unigo Top Ten List Scholarship 2026 | Meritously", "Review the $1,500 award, age minimum, writing prompt and December 31, 2026 cutoff at 11:59 p.m. Pacific."],
+  P035: ["New York Life Award | Scholastic Art & Writing | Meritously", "See who can enter, what the 100-word minimum means and how to find your regional deadline for the 2027 Scholastic Awards."],
+  P577: ["Tailhook Scholarship 2027 | Eligibility and dates | Meritously", "Check family service requirements and choose the correct application. Forms and documents are due February 16, 2027 at noon Pacific."],
+  C066: ["University of Toledo Presidential Scholarship | Meritously", "The fall 2027 deadline passed November 1, 2026. See the $28,000 annual award, GPA minimum and expected August 2027 reopening."],
+  C090A: ["Carthage Presidential Scholarship 2027 | Meritously", "Carthage closed applications December 3, 2026. Review the second round, award amounts and next application window."],
+  C090B: ["Carthage Business and Economics Scholarships | Meritously", "See the two full-tuition awards, eligible majors and next steps after the fall 2027 application deadline."],
+  C119: ["Haslam Leadership Scholars at UT Knoxville | Meritously", "The fall 2027 application closed November 20, 2026. Check the selection schedule, video requirements and four years of tuition and housing."],
+  C222: ["Montana State Achievement Awards for nonresidents | Meritously", "Compare 2027 tuition awards of $9,000 to $18,000 per year by GPA and learn how admission timing affects scholarship review."],
+};
+
+function highlight(listing: MeritListing) {
+  const review = getVerification(listing);
+  return listing.status !== "excluded" && review?.checkedAt === "2026-12-22" && review.outcome === "verified"
+    ? highlights[listing.id] : undefined;
+}
+
+export function listingTitle(listing: MeritListing) {
+  return highlight(listing)?.[0] ?? `${listing.name}, ${listing.provider} | Meritously`;
+}
+
 export function listingDescription(listing: MeritListing): string {
+  const feature = highlight(listing);
+  if (feature) return listing.name + ". " + feature[1];
   const lead = `${listing.name}. ${listingPreviewDate(listing)}`;
   if (listing.status === "excluded") return lead;
   const checks = getVerification(listing)?.checks;
@@ -82,7 +108,7 @@ export function listingStructuredData(listing: MeritListing) {
     "@graph": [
       {
         "@type": "WebPage", "@id": `${url}#webpage`, url,
-        name: `${listing.name}, ${listing.provider} | Meritously`,
+        name: listingTitle(listing),
         description: listingDescription(listing),
         inLanguage: "en-US", isAccessibleForFree: true,
         citation: listing.sources,

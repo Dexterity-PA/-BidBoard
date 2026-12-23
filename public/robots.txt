@@ -2,6 +2,18 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /dashboard/
+# Keep custom plans and search combinations out of the crawl queue.
+Disallow: /scholarships/application-planner?*award=
+Disallow: /scholarships?*q=
+Disallow: /scholarships?*topic=
+Disallow: /scholarships?*state=
+Disallow: /scholarships?*month=
+Disallow: /scholarships?*days=
+Disallow: /scholarships?*match=
+Disallow: /scholarships?*material=
+Disallow: /scholarships?*dated=
+Disallow: /scholarships/calendar?*month=
+Disallow: /scholarships/calendar?*day=
 
 Sitemap: https://meritously.com/sitemap.xml
 Sitemap: https://meritously.com/blog/sitemap.xml

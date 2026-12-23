@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search, ArrowRight, ChevronRight, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette, MapPinned, CalendarDays, Calculator } from "lucide-react";
+import { Search, ArrowRight, ChevronRight, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette, MapPinned, CalendarDays, Calculator, Landmark, ListChecks, Rss } from "lucide-react";
 import Campus from "@/components/merit/Campus";
 import { featuredDeadlineGuide } from "@/lib/merit/blog-discovery";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
@@ -11,7 +11,7 @@ import { serializeJsonLd, siteStructuredData } from "@/lib/merit/seo";
 import { GUIDES, guidePath } from "@/lib/merit/blog";
 import { LISTINGS, awardTier, coverageHint, maxDollars, type MeritListing } from "@/lib/merit/catalog";
 
-export const metadata = { alternates: { canonical: "/", types: { "application/rss+xml": "/blog/feed.xml" } } };
+export const metadata = { alternates: { canonical: "/", types: { "application/rss+xml": [{url:"/blog/feed.xml",title:"Meritously guides"},{url:"/scholarships/feed.xml",title:"Meritously scholarships"}] } } };
 
 function valueLabel(l: MeritListing): string | null {
   const hint = coverageHint(l);
@@ -148,6 +148,9 @@ export default function HomePage() {
           {([
             ["/scholarships/by-state", "Find local scholarships", "Explore all 50 states and D.C.", MapPinned],
             ["/scholarships/calendar", "Deadline calendar", "See which awards are due each day.", CalendarDays],
+            ["/scholarships/application-planner", "Application planner", "Schedule each step and print a checklist.", ListChecks],
+            ["/scholarships/providers", "Providers A–Z", "Find awards by college or sponsor.", Landmark],
+            ["/scholarships/updates", "Recently checked", "See current awards and follow by RSS.", Rss],
             ["/scholarships/offer-calculator", "Compare college offers", "Calculate costs after scholarships.", Calculator],
           ] as const).map(([href, heading, caption, Icon]) => (
             <Link key={href} href={href} prefetch={false}>
