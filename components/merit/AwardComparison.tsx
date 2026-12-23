@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { formatISODate, requirements, TYPE_LABEL, type MeritListing } from "@/lib/merit/listing";
 import { COMPARISON_STORAGE_KEY, MAX_COMPARISON_AWARDS, officialComparisonSource, parseComparisonIds, toggleComparisonId } from "@/lib/merit/comparison";
+import { kitPath } from "@/lib/merit/kit";
 import CalendarDownload from "./CalendarDownload";
 import { useLocalDate } from "./useLocalDate";
 import styles from "./AwardComparison.module.css";
@@ -33,7 +34,7 @@ function useComparison() {
 }
 
 /** Pass the entire public catalog so selections survive search and filter changes. */
-export function AwardComparisonProvider({ listings, children }: { listings: MeritListing[]; children: ReactNode }) {
+export function AwardComparisonProvider({ listings, children, pending = false }: { pending?: boolean; listings: MeritListing[]; children: ReactNode }) {
   const [{ ids, open }, setSelection] = useState<ComparisonSelection>({ ids: [], open: false });
   const [ready, setReady] = useState(false);
   const restoredRef = useRef(false);
@@ -41,6 +42,8 @@ export function AwardComparisonProvider({ listings, children }: { listings: Meri
   const validIds = useMemo(() => new Set(byId.keys()), [byId]);
 
   useEffect(() => {
+    // Wait for the full list before discarding selections outside the first page.
+    if (pending) return;
     let storage: Storage | undefined;
     try { storage = window.localStorage; } catch { /* Storage is optional. */ }
     if (!restoredRef.current) {
@@ -65,7 +68,7 @@ export function AwardComparisonProvider({ listings, children }: { listings: Meri
     }
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, [validIds]);
+  }, [validIds, pending]);
 
   useEffect(() => {
     if (!ready) return;
@@ -159,6 +162,7 @@ export function AwardComparisonTray() {
           <button type="button" className={styles.textButton} onClick={() => { setOpen(false); triggerRef.current?.focus(); }}>Close comparison</button>
         </div>
         <p className={styles.note}>Compare the listed terms, then confirm current details with each provider. Award amounts may cover different time periods.</p>
+        <Link href={kitPath(selected.map(l=>l.id))} className="lp-inline-link" prefetch={false}>Build a shared materials checklist →</Link>
         <CalendarDownload rows={selected} today={today} comparison />
         <div className={styles.scroll} tabIndex={0} role="region" aria-label="Award comparison table; scroll horizontally to see all awards">
           <table className={styles.table}>

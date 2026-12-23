@@ -3,7 +3,10 @@ Allow: /
 Disallow: /api/
 Disallow: /dashboard/
 # Keep custom plans and search combinations out of the crawl queue.
+Disallow: /scholarships/application-kit?*awards=
+Disallow: /scholarships?*renewable=
 Disallow: /scholarships/application-planner?*award=
+Disallow: /scholarships?*render=
 Disallow: /scholarships?*q=
 Disallow: /scholarships?*topic=
 Disallow: /scholarships?*state=

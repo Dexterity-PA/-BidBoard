@@ -1,3 +1,4 @@
+import { STATE_GUIDES } from "@/lib/merit/local-guides";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
 import { formatISODate, LISTINGS, stateTags } from "@/lib/merit/catalog";
@@ -43,10 +44,14 @@ export default function StateDirectory() {
           <a href="#locations" className="lp-inline-link">Back to map ↑</a>
         </div>
         <p className="m-body">An award can appear in several states. Counts include past and unconfirmed dates. You can also search <Link href="/scholarships/topics/national-scholarships" className="lp-inline-link">national awards</Link> or <Link href="/blog/how-to-find-local-scholarships" className="lp-inline-link">find local sponsors</Link>.</p>
+        <details className={styles.focus}><summary>Local scholarship guides by state</summary>
+          <nav aria-label="Local award guides">{STATE_GUIDES.map(g => <Link prefetch={false} key={g.code} href={g.path}>{g.name} ({g.awards.length})</Link>)}</nav>
+        </details>
         <div className={styles.groups}>
           {groups.map(({code,name,listings}) => <details key={code} id={code} className={styles.state}>
             <summary><span>{name}</span><small>{listings.length} {listings.length === 1 ? "listing" : "listings"}</small></summary>
             <div className={styles.content}>
+              {STATE_GUIDES.filter(g=>g.code===code).map(g=><Link key={code} prefetch={false} href={g.path} className="lp-inline-link">{g.name} scholarship deadlines and eligibility →</Link>)}
               <ul>{listings.map(listing => <li key={listing.id}>
                 <Link href={"/scholarships/" + listing.slug} prefetch={false} className={styles.award}>
                   <span>{listing.provider}</span>

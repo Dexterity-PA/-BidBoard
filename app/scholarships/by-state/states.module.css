@@ -48,3 +48,8 @@
   .map { gap: 2px; }
   .legend { gap: 10px; }
 }
+
+.focus {margin:18px 0;padding:16px;background:#eff6f1;border-radius:12px}
+.focus summary {font-weight:600;cursor:pointer;color:var(--m-green)}
+.focus nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;font-size:15px;margin-top:16px}
+.focus a:hover {text-decoration:underline}

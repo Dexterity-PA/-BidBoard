@@ -48,6 +48,7 @@ export default async function ApplicationPlanner({ searchParams }: {
         <p>Use the earliest cutoff that applies to you. If your school needs a nomination by January 15 and the sponsor accepts applications until February 1, plan for January 15 first. Create another plan for the final submission.</p>
         <p>These targets use calendar days, including weekends. If a school office will be closed, move its tasks earlier. Leave time to submit before the official cutoff.</p>
         <nav className="m-discovery-links" aria-label="Application resources">
+          <Link href={"/scholarships/application-kit"+(item ? "?awards="+item.id : "")} prefetch={false}>Combine applications in a kit</Link>
           <Link href="/scholarships/calendar">Browse upcoming deadlines</Link>
           <Link href="/blog/scholarship-application-checklist">Application checklist</Link>
           <Link href="/blog/how-to-write-a-scholarship-essay">Essay guide</Link>
