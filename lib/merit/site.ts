@@ -2,4 +2,4 @@
 export const SITE_URL = "https://meritously.com";
 export const SITE_TITLE = "Find Merit Scholarships and Student Competitions | Meritously";
 export const SITE_DESCRIPTION =
-  "Search college merit awards, outside scholarships and student competitions for free. Compare eligibility, application steps and deadlines with official sources.";
+  "Search merit scholarships and student competitions for free. Compare eligibility, deadlines and award terms to see which applications fit your schedule.";

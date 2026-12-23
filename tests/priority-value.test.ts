@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import type { MeritListing } from "@/lib/merit/listing";
+import { LISTINGS } from "@/lib/merit/catalog";
+import { rewardSignal } from "@/lib/merit/priority-value";
+
+const listing = (value: string, changes: Partial<MeritListing> = {}): MeritListing => ({
+  ...LISTINGS[0], status: "live", value, tags: [], ...changes,
+});
+
+describe("individual scholarship value for application priorities", () => {
+  it.each([
+    ["$499", 1], ["$4,999", 1], ["$5,000", 2], ["$19,999", 2], ["$20,000", 3],
+    ["$25k", 3], ["Full tuition for four years", 4], ["Full cost of attendance", 4],
+    ["Five full-tuition awards plus a $2,000 project stipend.", 4],
+    ["$1,000 for tuition, fees, room and board.", 1],
+    ["$1,000 to $25,000 per academic year", 1], ["$5,000–$30,000", 2],
+    ["Up to five $2,000 awards.", 1], ["Two awards of $5,000 each.", 2],
+  ] as const)("scores the supported individual terms for %s", (value, band) => {
+    expect(rewardSignal(listing(value), true).band).toBe(band);
+  });
+
+  it("requires a current check and an eligible listing status even for tuition awards", () => {
+    const award = listing("Full tuition");
+    expect(rewardSignal(award, false).band).toBe(0);
+    for (const status of ["watchlist", "directory", "excluded"] as const) {
+      expect(rewardSignal({ ...award, status }, true).band).toBe(0);
+    }
+    expect(rewardSignal({ ...award, status: "mixed-need" }, true).band).toBe(4);
+  });
+
+  it.each([
+    "$100,000 prize pool with individual awards of $10,000.",
+    "$25,000 divided among members of each winning team.",
+    "$20,000 split evenly between two winners.",
+    "$50,000 for 10 students.", "$5,000 distributed to three recipients.",
+    "$10,000 across 15 awards.", "$1 million in scholarships.", "$25,000 total for five recipients.",
+    "$10,000 combined prizes.", "$25,000 shared by two winners.",
+    "Up to $15,000 annually.", "$25,000 maximum.", "Up to full tuition.",
+    "$20,000 per year maximum.", "$60,000 total (up to $15,000 annually).",
+    "Full tuition or half tuition, depending on the award.", "Full tuition after other aid.",
+    "Full tuition has been discontinued.", "$25,000 in a previous cycle.",
+    "Historical award of $25,000", "$20,000, current amount unconfirmed.",
+    "$20,000 estimated value.", "Amount varies", "No published value.",
+    "$10,000 over four years.", "Four-year award totaling $25,000.", "$25,000 total.",
+    "$10,000 in the first year or $5,000 for transfer students.",
+    "$2,500+ annually.", "$200,000 family income limit.", "$0",
+  ])("does not infer an individual payment from %s", (value) => {
+    const signal = rewardSignal(listing(value), true);
+    expect(signal.band).toBe(0);
+    expect(signal.reason.length).toBeGreaterThan(10);
+  });
+
+  it("distinguishes a single award, annual payments, semester payments and renewal", () => {
+    const once = rewardSignal(listing("A one-time award of $5,000."), true);
+    const renewable = rewardSignal(listing("$5,000 per year, renewable for up to four years."), true);
+    expect(once).toMatchObject({ band: 2, label: "$5,000 once" });
+    expect(once.reason).not.toMatch(/future renewals/i);
+    expect(renewable).toMatchObject({ band: 2, label: "$5,000 per year" });
+    expect(renewable.reason).toMatch(/renew/i);
+    expect(rewardSignal(listing("$750 per semester for four semesters, up to $3,000."), true))
+      .toMatchObject({ band: 1, label: "$750 per semester" });
+    expect(rewardSignal(listing("$20,000 for one year, renewable for up to four years."), true).label)
+      .not.toContain("once");
+  });
+
+  it("uses a published annual payment regardless of the order of figures", () => {
+    for (const value of ["$3,000 per year for four years, $12,000 total.", "$12,000 over four years ($3,000 annually)."]) {
+      expect(rewardSignal(listing(value), true)).toMatchObject({ band: 1, label: "$3,000 per year" });
+    }
+    expect(rewardSignal(listing("$40,000 to $45,000 annually."), true))
+      .toMatchObject({ band: 3, label: "From $40,000 per year" });
+  });
+
+  it("checks real catalog examples without scoring any unchecked value", () => {
+    for (const row of LISTINGS) expect(rewardSignal(row, false).band).toBe(0);
+    const byId = (id: string) => rewardSignal(LISTINGS.find(row => row.id === id)!, true);
+    expect(byId("C2053")).toMatchObject({ band: 2, label: "$5,000 per year" });
+    expect(byId("O2296").band).toBe(0);
+    expect(byId("O827").band).toBe(0);
+    expect(byId("O2383").band).toBe(0);
+    expect(byId("C2174").band).toBe(4);
+    expect(byId("O1405").band).toBe(0);
+    expect(byId("O1411")).toMatchObject({ band: 2, label: "$5,000 per year" });
+    expect(byId("O1412")).toMatchObject({ band: 2, label: "$5,000 once" });
+  });
+});

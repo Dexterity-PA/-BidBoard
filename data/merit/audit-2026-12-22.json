@@ -9,12 +9,12 @@
     "validReviews": 2143,
     "pending": 0,
     "newListings": 1343,
-    "recheckedExisting": 25,
-    "carriedForwardReviews": 775,
-    "changedListings": 1368,
+    "recheckedExisting": 32,
+    "carriedForwardReviews": 768,
+    "changedListings": 1375,
     "outcomes": {
-      "verified": 1566,
-      "partial": 574,
+      "verified": 1560,
+      "partial": 580,
       "retired": 1,
       "unavailable": 2
     },
@@ -35069,13 +35069,13 @@
     "C527": {
       "id": "C527",
       "file": "data/merit/colleges-5.json",
-      "reviewedAt": "2026-09-29",
-      "outcome": "verified",
+      "reviewedAt": "2026-12-23",
+      "outcome": "partial",
       "sources": [
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/honors-scholarship/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "identity: Earlham College confirms Honors Scholarship.",
             "value: $1,000 per year, renewable for up to four years.",
@@ -35085,32 +35085,32 @@
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "2027-28 admission cycle: ED/EA I November 1 and EA II December 1."
           ]
         },
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Named award, amount and separate February 1 application; directory eligibility summaries."
+            "The scholarship directory lists January 10 for this award and requires an Early Action or Early Decision application."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Additional Scholarship Day applications due February 1, 2027; eligibility requires ED or EA admission."
+            "Earlham lists February 1, 2027 for Scholarship Day applications from admitted Early Decision or Early Action applicants."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "Common Application, essay, official transcript and counselor/core-teacher recommendation; tests optional."
           ]
@@ -35132,8 +35132,8 @@
           ]
         },
         "deadline": {
-          "status": "supported",
-          "note": "Fall 2027 admission: Early Decision or Early Action I by November 1, 2026, or Early Action II by December 1, 2026. Separate Scholarship Day application by February 1, 2027. The Honors presentation date is supplied separately.",
+          "status": "unconfirmed",
+          "note": "For fall 2027, you must have applied by November 1, 2026 for Early Decision or Early Action I, or by December 1, 2026 for Early Action II. Earlham lists January 10 in its scholarship directory and February 1, 2027 in its Scholarship Day instructions. Confirm the deadline with Earlham before January 10.",
           "sourceUrls": [
             "https://earlham.edu/admissions/how-to-apply/",
             "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
@@ -35156,21 +35156,25 @@
           ]
         }
       },
-      "changes": [],
-      "unresolved": [],
-      "publicNote": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-      "finalRecordHash": "4530f43eacb2afd79aaa00c9ca624483b4672a52d81148e68f380f7c398606bc"
+      "changes": [
+        "Removed the calendar deadline because the scholarship directory and admissions guidance disagree."
+      ],
+      "unresolved": [
+        "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+      ],
+      "publicNote": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+      "finalRecordHash": "e0776e5ad9069eb7d4dedb0ba0b69b16c339d4d8a1ecc11842465c6843cd6649"
     },
     "C528": {
       "id": "C528",
       "file": "data/merit/colleges-5.json",
-      "reviewedAt": "2026-09-29",
-      "outcome": "verified",
+      "reviewedAt": "2026-12-23",
+      "outcome": "partial",
       "sources": [
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/creative-writing-scholarship/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "identity: Earlham College confirms Creative Writing Scholarship.",
             "value: $2,500 per year, renewable for up to four years.",
@@ -35180,32 +35184,32 @@
         },
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Named award, amount and separate February 1 application; directory eligibility summaries."
+            "The scholarship directory lists January 10 for this award and requires an Early Action or Early Decision application."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "2027-28 admission cycle: ED/EA I November 1 and EA II December 1."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Additional Scholarship Day applications due February 1, 2027; eligibility requires ED or EA admission."
+            "Earlham lists February 1, 2027 for Scholarship Day applications from admitted Early Decision or Early Action applicants."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "Common Application, essay, official transcript and counselor/core-teacher recommendation; tests optional."
           ]
@@ -35227,8 +35231,8 @@
           ]
         },
         "deadline": {
-          "status": "supported",
-          "note": "Fall 2027 admission: Early Decision or Early Action I by November 1, 2026, or Early Action II by December 1, 2026. Separate Scholarship Day application by February 1, 2027.",
+          "status": "unconfirmed",
+          "note": "For fall 2027, you must have applied by November 1, 2026 for Early Decision or Early Action I, or by December 1, 2026 for Early Action II. Earlham lists January 10 in its scholarship directory and February 1, 2027 in its Scholarship Day instructions. Confirm the deadline with Earlham before January 10.",
           "sourceUrls": [
             "https://earlham.edu/admissions/how-to-apply/",
             "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
@@ -35251,21 +35255,25 @@
           ]
         }
       },
-      "changes": [],
-      "unresolved": [],
-      "publicNote": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-      "finalRecordHash": "a5ec8a21b289742e16e1927506f6022e65266d4b9dc3bd508066ffd005824472"
+      "changes": [
+        "Removed the calendar deadline because the scholarship directory and admissions guidance disagree."
+      ],
+      "unresolved": [
+        "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+      ],
+      "publicNote": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+      "finalRecordHash": "426a9389bdf86cd33cacd20d7e1bacdae79af3d156c41cda7371dc6487e65160"
     },
     "C529": {
       "id": "C529",
       "file": "data/merit/colleges-5.json",
-      "reviewedAt": "2026-09-29",
-      "outcome": "verified",
+      "reviewedAt": "2026-12-23",
+      "outcome": "partial",
       "sources": [
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/music-scholarship/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "identity: Earlham College confirms Music Scholarship.",
             "value: $1,000 to $2,500 per year, renewable for up to four years. The Rariden Scholarship offers $5,000 per year to select Indiana residents.",
@@ -35275,32 +35283,32 @@
         },
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Named award, amount and separate February 1 application; directory eligibility summaries."
+            "The scholarship directory lists January 10 for this award and requires an Early Action or Early Decision application."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "2027-28 admission cycle: ED/EA I November 1 and EA II December 1."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Additional Scholarship Day applications due February 1, 2027; eligibility requires ED or EA admission."
+            "Earlham lists February 1, 2027 for Scholarship Day applications from admitted Early Decision or Early Action applicants."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "Common Application, essay, official transcript and counselor/core-teacher recommendation; tests optional."
           ]
@@ -35322,8 +35330,8 @@
           ]
         },
         "deadline": {
-          "status": "supported",
-          "note": "Fall 2027 admission: Early Decision or Early Action I by November 1, 2026, or Early Action II by December 1, 2026. Separate Scholarship Day application by February 1, 2027.",
+          "status": "unconfirmed",
+          "note": "For fall 2027, you must have applied by November 1, 2026 for Early Decision or Early Action I, or by December 1, 2026 for Early Action II. Earlham lists January 10 in its scholarship directory and February 1, 2027 in its Scholarship Day instructions. Confirm the deadline with Earlham before January 10.",
           "sourceUrls": [
             "https://earlham.edu/admissions/how-to-apply/",
             "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
@@ -35346,21 +35354,25 @@
           ]
         }
       },
-      "changes": [],
-      "unresolved": [],
-      "publicNote": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-      "finalRecordHash": "e9add9ab9bd72284b0baae5007a6ebdc4e5f4fc0bb32901ebc22b3d4df670d64"
+      "changes": [
+        "Removed the calendar deadline because the scholarship directory and admissions guidance disagree."
+      ],
+      "unresolved": [
+        "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+      ],
+      "publicNote": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+      "finalRecordHash": "2b362ce468d0ca2336a61a521be17d1f763eece5a6ffef54d7c39e3f31441a12"
     },
     "C530": {
       "id": "C530",
       "file": "data/merit/colleges-5.json",
-      "reviewedAt": "2026-09-29",
-      "outcome": "verified",
+      "reviewedAt": "2026-12-23",
+      "outcome": "partial",
       "sources": [
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/art-scholarship/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "identity: Earlham College confirms Art Scholarship.",
             "value: $1,000 to $2,500 per year, renewable for up to four years.",
@@ -35370,32 +35382,32 @@
         },
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Named award, amount and separate February 1 application; directory eligibility summaries."
+            "The scholarship directory lists January 10 for this award and requires an Early Action or Early Decision application."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "2027-28 admission cycle: ED/EA I November 1 and EA II December 1."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Additional Scholarship Day applications due February 1, 2027; eligibility requires ED or EA admission."
+            "Earlham lists February 1, 2027 for Scholarship Day applications from admitted Early Decision or Early Action applicants."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "Common Application, essay, official transcript and counselor/core-teacher recommendation; tests optional."
           ]
@@ -35417,8 +35429,8 @@
           ]
         },
         "deadline": {
-          "status": "supported",
-          "note": "Fall 2027 admission: Early Decision or Early Action I by November 1, 2026, or Early Action II by December 1, 2026. Separate Scholarship Day application by February 1, 2027.",
+          "status": "unconfirmed",
+          "note": "For fall 2027, you must have applied by November 1, 2026 for Early Decision or Early Action I, or by December 1, 2026 for Early Action II. Earlham lists January 10 in its scholarship directory and February 1, 2027 in its Scholarship Day instructions. Confirm the deadline with Earlham before January 10.",
           "sourceUrls": [
             "https://earlham.edu/admissions/how-to-apply/",
             "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
@@ -35441,21 +35453,25 @@
           ]
         }
       },
-      "changes": [],
-      "unresolved": [],
-      "publicNote": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-      "finalRecordHash": "6cbe717fa60fedebbbb4b407822739269c7cbe2b7274807dacaf313651c906a6"
+      "changes": [
+        "Removed the calendar deadline because the scholarship directory and admissions guidance disagree."
+      ],
+      "unresolved": [
+        "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+      ],
+      "publicNote": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+      "finalRecordHash": "836a0f3105beef75be88828f3d7cdab5313fe75fe3815bde66c431aa45253d19"
     },
     "C531": {
       "id": "C531",
       "file": "data/merit/colleges-5.json",
-      "reviewedAt": "2026-09-29",
-      "outcome": "verified",
+      "reviewedAt": "2026-12-23",
+      "outcome": "partial",
       "sources": [
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/theatre-arts-scholarship/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "identity: Earlham College confirms Theatre Arts Scholarship.",
             "value: $1,000 to $2,500 per year, renewable for up to four years.",
@@ -35465,32 +35481,32 @@
         },
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Named award, amount and separate February 1 application; directory eligibility summaries."
+            "The scholarship directory lists January 10 for this award and requires an Early Action or Early Decision application."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "2027-28 admission cycle: ED/EA I November 1 and EA II December 1."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Additional Scholarship Day applications due February 1, 2027; eligibility requires ED or EA admission."
+            "Earlham lists February 1, 2027 for Scholarship Day applications from admitted Early Decision or Early Action applicants."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "Common Application, essay, official transcript and counselor/core-teacher recommendation; tests optional."
           ]
@@ -35512,8 +35528,8 @@
           ]
         },
         "deadline": {
-          "status": "supported",
-          "note": "Fall 2027 admission: Early Decision or Early Action I by November 1, 2026, or Early Action II by December 1, 2026. Separate Scholarship Day application by February 1, 2027.",
+          "status": "unconfirmed",
+          "note": "For fall 2027, you must have applied by November 1, 2026 for Early Decision or Early Action I, or by December 1, 2026 for Early Action II. Earlham lists January 10 in its scholarship directory and February 1, 2027 in its Scholarship Day instructions. Confirm the deadline with Earlham before January 10.",
           "sourceUrls": [
             "https://earlham.edu/admissions/how-to-apply/",
             "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
@@ -35536,70 +35552,82 @@
           ]
         }
       },
-      "changes": [],
-      "unresolved": [],
-      "publicNote": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-      "finalRecordHash": "88c2980570eaa39a99dbb47fab6be662e658526718f14a58e0568fd6e805a22b"
+      "changes": [
+        "Removed the calendar deadline because the scholarship directory and admissions guidance disagree."
+      ],
+      "unresolved": [
+        "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+      ],
+      "publicNote": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+      "finalRecordHash": "128909cffdc46d2241c45c185da76d1d464f0ff084d9aa6d585814c732b0b9c5"
     },
     "C532": {
       "id": "C532",
       "file": "data/merit/colleges-5.json",
-      "reviewedAt": "2026-09-29",
+      "reviewedAt": "2026-12-23",
       "outcome": "partial",
       "sources": [
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403); current directory Quaker section reread",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Named award, amount and separate February 1 application; directory eligibility summaries.",
+            "The scholarship directory lists January 10 for this award and requires an Early Action or Early Decision application.",
             "deadline",
             "eligibility"
           ]
         },
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/quaker-scholarship/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403); current program eligibility and selection sections reread",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "identity: Earlham College confirms The Quaker Scholarship.",
             "value: Awards range from $5,000 to full tuition, housing and meals, renewable for up to four years.",
             "application: Apply through the Common Application with an essay, official high-school transcript and a counselor or core-teacher recommendation; test scores are optional. Submit a Quaker Scholarship application with a personal reflection and verification of affiliation with a Quaker meeting or Friends school. Selected finalists interview at Scholarship Day; international students may interview virtually.",
-            "deadline",
+            "The application and reflection are listed for January 10, 2027. Finalist interviews are February 28 and March 1, 2027.",
             "eligibility"
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "2027-28 admission cycle: ED/EA I November 1 and EA II December 1."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Additional Scholarship Day applications due February 1, 2027; eligibility requires ED or EA admission."
+            "Earlham lists February 1, 2027 for Scholarship Day applications from admitted Early Decision or Early Action applicants."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "Common Application, essay, official transcript and counselor/core-teacher recommendation; tests optional."
           ]
         },
         {
           "url": "https://earlham.edu/news-events/earlham-college-announces-direct-admissions-pathways-with-8-friends-schools/",
-          "accessedAt": "2026-09-29T18:30:58.669975+00:00",
-          "method": "substantive Sept 28 2026 official release read: 19 new Quaker awards and distinct Quaker Fellows program",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "identity",
             "eligibility"
+          ]
+        },
+        {
+          "url": "https://earlham.edu/for-quakers/",
+          "accessedAt": "2026-12-23",
+          "method": "Official Quaker admissions guidance reviewed",
+          "supports": [
+            "Earlham lists February 1, 2027 for the written reflection and requires Early Action or Early Decision."
           ]
         }
       ],
@@ -35620,10 +35648,13 @@
         },
         "deadline": {
           "status": "unconfirmed",
-          "note": "Current Quaker-specific page says January 10 and February 28, 2027 Scholarship Day, while current aid directory gives February 1; the earlier program-specific cutoff is displayed and discrepancy remains.",
+          "note": "For fall 2027, you must have applied by November 1, 2026 for Early Decision or Early Action I, or by December 1, 2026 for Early Action II. The scholarship page and directory list January 10 for the application, but Earlham’s Quaker admissions page lists February 1, 2027 for the reflection. Confirm the deadline before January 10. Finalist interviews are February 28 and March 1, 2027.",
           "sourceUrls": [
             "https://earlham.edu/cost-affordability/types-of-aid/scholarships/quaker-scholarship/",
-            "https://earlham.edu/cost-affordability/types-of-aid/scholarships/"
+            "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
+            "https://earlham.edu/admissions/how-to-apply/",
+            "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
+            "https://earlham.edu/for-quakers/"
           ]
         },
         "application": {
@@ -35639,7 +35670,9 @@
           "note": "Current Quaker-specific eligibility paragraph requires Quaker meeting membership but its selection paragraph accepts verification of Friends-school affiliation. New 2026 Quaker-program announcement confirms multiple separate awards, not that school affiliation alone meets this particular award criterion.",
           "sourceUrls": [
             "https://earlham.edu/cost-affordability/types-of-aid/scholarships/quaker-scholarship/",
-            "https://earlham.edu/news-events/earlham-college-announces-direct-admissions-pathways-with-8-friends-schools/"
+            "https://earlham.edu/news-events/earlham-college-announces-direct-admissions-pathways-with-8-friends-schools/",
+            "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
+            "https://earlham.edu/for-quakers/"
           ]
         }
       },
@@ -35667,13 +35700,15 @@
             "https://earlham.edu/cost-affordability/types-of-aid/scholarships/quaker-scholarship/",
             "https://earlham.edu/cost-affordability/types-of-aid/scholarships/"
           ]
-        }
+        },
+        "Rechecked the conflicting scholarship and reflection dates and updated the interview dates."
       ],
       "unresolved": [
-        "Current Earlham pages conflict on January 10 versus February 1 application deadline and whether Friends-school affiliation alone satisfies Quaker Scholarship eligibility."
+        "Earlham gives January 10 and February 1, 2027 for the Quaker application or reflection.",
+        "Earlham does not clarify whether Friends school affiliation alone satisfies the Quaker meeting membership requirement."
       ],
-      "publicNote": "Earlham lists January 10 on the Quaker Scholarship page but February 1 in its scholarship directory. Use the earlier date. The program page also gives different wording for meeting membership and Friends-school affiliation; confirm eligibility before applying.",
-      "finalRecordHash": "6eb31a3b68472fc0db4000851bc52cfddcf4e2be7a5e195df597d6549c463342",
+      "publicNote": "Earlham gives conflicting dates for the written reflection. Confirm the deadline and whether Friends school affiliation alone qualifies you before January 10.",
+      "finalRecordHash": "2e62c2d78ff9f879cc8ebd8ee2d5ae6a54a5af6436006b365b518850c0a9eef1",
       "deepReview": {
         "previousOutcome": "partial",
         "newSources": [
@@ -35693,7 +35728,7 @@
           {
             "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
             "method": "official-domain search and substantive official content read",
-            "result": "Compared directory February 1 cutoff to specific-page January 10 cutoff."
+            "result": "The September 2026 review compared the former directory date of February 1 with the scholarship page’s January 10 date."
           }
         ],
         "resolved": [
@@ -35705,48 +35740,48 @@
     "C533": {
       "id": "C533",
       "file": "data/merit/colleges-5.json",
-      "reviewedAt": "2026-09-29",
-      "outcome": "verified",
+      "reviewedAt": "2026-12-23",
+      "outcome": "partial",
       "sources": [
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Named award, amount and separate February 1 application; directory eligibility summaries."
+            "The scholarship directory lists January 10 for this award and requires an Early Action or Early Decision application."
           ]
         },
         {
           "url": "https://earlham.edu/cost-affordability/types-of-aid/scholarships/carleton-b-edwards-chemistry-scholarships/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "identity: Earlham College confirms Carleton B. Edwards Chemistry Scholarships.",
             "value: At least $1,000 per year, renewable for up to four years.",
             "application: Apply through the Common Application with an essay, official high-school transcript and a counselor or core-teacher recommendation; test scores are optional. Complete the separate Chemistry Scholarship form and personal essay explaining the planned chemistry or biochemistry major, significant experiences and any independent science study or research. Science reports or project examples are optional. The program page does not require additional scholarship reference letters.",
-            "eligibility: Outstanding incoming students who plan to major in chemistry or biochemistry; judged on high school achievement, interest in chemistry and references."
+            "eligibility: Fall entrants who applied through Early Action or Early Decision and plan to major in chemistry or biochemistry. Faculty consider high school achievement, interest in chemistry and the scholarship application essay."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/",
-          "accessedAt": "2026-09-29T01:04:56Z",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "2027-28 admission cycle: ED/EA I November 1 and EA II December 1."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
-            "Additional Scholarship Day applications due February 1, 2027; eligibility requires ED or EA admission."
+            "Earlham lists February 1, 2027 for Scholarship Day applications from admitted Early Decision or Early Action applicants."
           ]
         },
         {
           "url": "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/",
-          "accessedAt": "2026-09-29",
-          "method": "web-open-content; full substantive official page read (direct HTTP 403)",
+          "accessedAt": "2026-12-23",
+          "method": "Official Earlham College page reviewed",
           "supports": [
             "Common Application, essay, official transcript and counselor/core-teacher recommendation; tests optional."
           ]
@@ -35768,8 +35803,8 @@
           ]
         },
         "deadline": {
-          "status": "supported",
-          "note": "Fall 2027 admission: Early Decision or Early Action I by November 1, 2026, or Early Action II by December 1, 2026. Separate Scholarship Day application by February 1, 2027.",
+          "status": "unconfirmed",
+          "note": "For fall 2027, you must have applied by November 1, 2026 for Early Decision or Early Action I, or by December 1, 2026 for Early Action II. Earlham lists January 10 in its scholarship directory and February 1, 2027 in its Scholarship Day instructions. Confirm the deadline with Earlham before January 10.",
           "sourceUrls": [
             "https://earlham.edu/admissions/how-to-apply/",
             "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
@@ -35785,17 +35820,22 @@
           ]
         },
         "eligibility": {
-          "status": "supported",
-          "note": "Outstanding incoming students who plan to major in chemistry or biochemistry; judged on high school achievement, interest in chemistry and references.",
+          "status": "corrected",
+          "note": "Fall entrants who applied through Early Action or Early Decision and plan to major in chemistry or biochemistry. Faculty consider high school achievement, interest in chemistry and the scholarship application essay.",
           "sourceUrls": [
             "https://earlham.edu/cost-affordability/types-of-aid/scholarships/carleton-b-edwards-chemistry-scholarships/"
           ]
         }
       },
-      "changes": [],
-      "unresolved": [],
-      "publicNote": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-      "finalRecordHash": "b9156769734eba556ba82863cfa6c31398a551c93e8fc1902de07c2eb1e3ddb8"
+      "changes": [
+        "Removed the calendar deadline because the scholarship directory and admissions guidance disagree.",
+        "Clarified the prior early admission requirement and the selection criteria on the chemistry program page."
+      ],
+      "unresolved": [
+        "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+      ],
+      "publicNote": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+      "finalRecordHash": "533a8e4e4464edacd6d3e7889b382104fa6257055b30ad1b8f84b762d519b50d"
     },
     "C534": {
       "id": "C534",

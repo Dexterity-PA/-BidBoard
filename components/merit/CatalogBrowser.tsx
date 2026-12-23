@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { browseIndex, filterRows, sortResults, PAGE_SIZE as PAGE } from "@/lib/merit/browse-results";
 import CalendarDownload from "./CalendarDownload";
-import { Download, Link2, X } from "lucide-react";
+import { Download, Link2, ListOrdered, X } from "lucide-react";
 import { downloadResults } from "@/lib/merit/export-results";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useLocalDate } from "./useLocalDate";
 import ProfileForm from "@/components/merit/ProfileForm";
-import { AwardComparisonProvider, AwardComparisonTray, CompareAwardButton } from "@/components/merit/AwardComparison";
+import { AwardComparisonProvider, AwardComparisonTray, AwardWork, CompareAwardButton } from "@/components/merit/AwardComparison";
 import comparisonStyles from "./AwardComparison.module.css";
+import styles from "./CatalogBrowser.module.css";
+import { PRIORITY_LIMIT, priorityPath } from "@/lib/merit/priority-path";
 import {
   EMPTY_PROFILE, STATES,
   clearProfile,
@@ -123,6 +125,7 @@ export default function CatalogBrowser({
     !(profile && onlyMatches && verdicts.get(l.id)?.verdict === "no")
   ), today, sort), [filteredListings, sort, profile, onlyMatches, verdicts, today]);
   const count = pendingCount ?? results.length;
+  const priorityRows = results.slice(0, PRIORITY_LIMIT);
 
   // Start from the first page whenever the result set changes.
   const limit = expanded?.rows === results ? expanded.limit : PAGE;
@@ -421,6 +424,16 @@ export default function CatalogBrowser({
         </div>
 
         <div className="m-share-search">
+          {pending ? (
+            <button type="button" className={styles.prioritize} disabled>
+              <ListOrdered size={16} aria-hidden="true" />Prioritize results
+            </button>
+          ) : priorityRows.length > 0 && (
+            <Link className={styles.prioritize} href={priorityPath(priorityRows.map(row => row.id))} prefetch={false}>
+              <ListOrdered size={16} aria-hidden="true" />
+              Prioritize {results.length > PRIORITY_LIMIT && "first "}{priorityRows.length} {priorityRows.length === 1 ? "result" : "results"}
+            </Link>
+          )}
           <button type="button" className="m-clear" onClick={copySearch}><Link2 size={15} aria-hidden="true" />Copy search link</button>
           {results.length > 0 && <button type="button" className="m-clear" onClick={() => downloadResults(results, today)}
             title="Download all filtered listings with their dates and official links"><Download size={15} aria-hidden="true" />Download CSV</button>}
@@ -525,6 +538,7 @@ function Row({
         <span className="m-row-provider">{l.provider}</span>
         <span className="m-row-name">{l.name}</span>
         <span className="m-row-value">{l.value}</span>
+        <AwardWork listing={l} />
         {today && l.deadlineDate && l.deadlineDate < today && hasUpcomingListedDate(l, today) && <span className="m-fine">Earlier milestone shown. Check later rounds and any prior-application requirement.</span>}
       </div>
       <div className="m-row-side">

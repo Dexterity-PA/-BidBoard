@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getDetailListing, getListing, getVerification, isFullyVerified, LISTINGS, MERIT_RECORDS, validateVerificationLedger, verificationState } from "@/lib/merit/catalog";
 import ledger from "@/data/merit/verification.json";
 import sitemap from "@/app/sitemap";
+import { isIndividual } from "@/lib/merit/priority-path";
 import { buildRows, buildRowsFromRecords } from "@/scripts/seed-merit.mjs";
 
 const record = { id: "TEST1", sources: ["https://provider.edu/awards/example/"] };
@@ -73,7 +74,7 @@ describe("per-listing verification evidence", () => {
     }
   });
 
-  it("keeps unknown check dates out of the sitemap and database seed", () => {
+  it("dates the effort estimates only on individual award pages and leaves source verification unchanged", () => {
     const rows = buildRows();
     const rowsBySlug = new Map(rows.map((row) => [row.slug, row]));
     const sitemapRows = sitemap();
@@ -83,8 +84,10 @@ describe("per-listing verification evidence", () => {
       const page = sitemapRows.find((entry) => entry.url.endsWith(`/scholarships/${listing.slug}`))!;
       expect(row.is_verified).toBe(isFullyVerified(evidence));
       expect(row.last_verified).toBe(isFullyVerified(evidence) ? `${evidence!.checkedAt}T00:00:00Z` : null);
-      if (evidence) {
-        expect(page.lastModified).toBe(`${evidence.checkedAt}T00:00:00Z`);
+      const changed = isIndividual(listing) && (!evidence || evidence.checkedAt < "2026-12-23")
+        ? "2026-12-23" : evidence?.checkedAt;
+      if (changed) {
+        expect(page.lastModified).toBe(`${changed}T00:00:00Z`);
       } else {
         expect(page).not.toHaveProperty("lastModified");
       }

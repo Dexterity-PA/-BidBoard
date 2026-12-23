@@ -4,12 +4,14 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ClipboardList, Printer, Link2, X } from "lucide-react";
 import { KIT_LIMIT, groupKitTasks, kitPath } from "@/lib/merit/kit";
+import { isIndividual } from "@/lib/merit/priority-path";
 import { formatISODate } from "@/lib/merit/listing";
 import { SITE_URL } from "@/lib/merit/site";
 import type { BrowseListing } from "@/lib/merit/search";
 import { useLocalDate } from "@/components/merit/useLocalDate";
 import AwardFinder from "@/components/merit/AwardFinder";
 import CalendarDownload from "@/components/merit/CalendarDownload";
+import PriorityHandoff from "@/components/merit/PriorityHandoff";
 import styles from "./kit.module.css";
 
 const storageKey = "meritously:kit-checks:v1";
@@ -56,6 +58,7 @@ export default function Kit({rows,todayUTC}: {rows:BrowseListing[]; todayUTC:str
       {ids.length < KIT_LIMIT && <AwardFinder key={ids.join()} kit={ids} />}
       <p className="m-fine">{ids.length===KIT_LIMIT ? "Remove one to add another." : "Type at least two characters, then choose a result."}</p>
       {!ids.length && <Link className="lp-inline-link" prefetch={false} href={kitPath(["O752","O753","O754"])}>Try three landscape architecture awards →</Link>}
+      <PriorityHandoff ids={rows.filter(isIndividual).map(row => row.id)} source="kit" />
       {rows.map(r=><article key={r.id}>
         <div className={styles.row}>
           <div><small>{r.provider}</small><h3><Link prefetch={false} href={"/scholarships/"+r.slug}>{r.name}</Link></h3></div>

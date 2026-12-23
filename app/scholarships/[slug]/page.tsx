@@ -6,6 +6,7 @@ import { SignedIn, SignedOut } from "@clerk/nextjs";
 import SaveMeritButton from "@/components/merit/SaveMeritButton";
 import MatchNote from "@/components/merit/MatchNote";
 import DeadlineExport from "@/components/merit/DeadlineExport";
+import TimeEstimate from "@/components/merit/TimeEstimate";
 import { deadlineLabel, deadlineOrder, expiredBeforeDate, listedDeadlineState } from "@/lib/merit/deadline-status";
 import { isMeritSaved } from "@/app/actions/merit";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
@@ -89,6 +90,9 @@ export default async function ListingPage({
   const collections = retired ? [] : SCHOLARSHIP_TOPICS.filter((entry) => entry.slug !== topic.slug && entry.includes(l));
   const verification = getVerification(l);
   const freshness = verificationState(verification?.checkedAt);
+  const deadlineState = listedDeadlineState(l);
+  const deadlineConfirmed = freshness === "current" && verification?.outcome !== "unavailable" &&
+    verification?.outcome !== "retired" && ["supported", "corrected"].includes(verification?.checks?.deadline ?? "");
   const reportHref = `mailto:hello@meritously.com?subject=${encodeURIComponent(
     `Listing ${l.id}: ${l.name} (${l.provider})`,
   )}&body=${encodeURIComponent("What looks wrong or out of date?\n\n")}`;
@@ -128,8 +132,8 @@ export default async function ListingPage({
               <span className="m-card-deadline">
                 {retired ? "No longer offered" : l.deadlineDate ? formatISODate(l.deadlineDate) : "No confirmed date"}
               </span>
-              {!retired && listedDeadlineState(l) === "past" && <p className="m-fine">This listed date has passed. The next cycle is not confirmed here. Check the provider before preparing an application.</p>}
-              {!retired && listedDeadlineState(l) === "later-stage" && <p className="m-fine">An earlier milestone has passed. Read the full timeline below: a later stage may require an earlier application.</p>}
+              {!retired && deadlineState === "past" && <p className="m-fine">This listed date has passed. The next cycle is not confirmed here. Check the provider before preparing an application.</p>}
+              {!retired && deadlineState === "later-stage" && <p className="m-fine">An earlier milestone has passed. Check whether the remaining steps require an earlier application.</p>}
               {!retired && freshness === "stale" && verification?.outcome !== "unavailable" && <p className="m-fine">It’s been at least 90 days since we checked this award. Check the current dates and rules before applying.</p>}
               {l.sources[0] && (
                 <a
@@ -145,7 +149,7 @@ export default async function ListingPage({
                 <>
                   <DeadlineExport deadline={{
                     id: l.id, name: l.name, provider: l.provider, deadlineDate: l.deadlineDate,
-                    deadlineConfirmed: freshness === "current" && verification?.outcome !== "unavailable" && verification?.outcome !== "retired" && ["supported", "corrected"].includes(verification?.checks?.deadline ?? ""),
+                    deadlineConfirmed,
                     deadlineDescription: l.deadline,
                     officialUrl: verification?.sourceUrls[0] ?? l.sources[0] ?? null,
                     eligibilityUrl: `https://meritously.com/scholarships/${l.slug}#eligibility`, eligibility: l.eligibility,
@@ -216,6 +220,14 @@ export default async function ListingPage({
                     {steps.length > 0 && <p className="m-fine m-cutoffs">{l.deadline}</p>}
                   </dd>
                 </div>
+              </dl>
+
+              <TimeEstimate
+                listing={l}
+                deadlineState={deadlineState === "listed" && !deadlineConfirmed ? "unconfirmed" : deadlineState}
+              />
+
+              <dl>
                 {l.apply && (
                   <div className="m-fact">
                     <dt>{retired ? "Application status" : "How to apply"}</dt>

@@ -15,7 +15,8 @@ const nextConfig = {
       // Merit pivot: the EV dashboard, EV matches and the need-based
       // onboarding profile are retired. Temporary so they can come back.
       { source: "/dashboard", destination: "/tracker", permanent: false },
-      { source: "/matches", destination: "/scholarships", permanent: false },
+      { source: "/matches", destination: "/scholarships/prioritize", permanent: false },
+      { source: "/planner", destination: "/scholarships/prioritize", permanent: false },
       { source: "/onboarding", destination: "/tracker", permanent: false },
     ];
   },

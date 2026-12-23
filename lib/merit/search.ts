@@ -47,7 +47,7 @@ export type BrowserInitial = {
   includeNeed?: boolean; hideClosed?: boolean; sort?: Sort;
 };
 
-export type BrowseListing = MeritListing & { dateChecked?: string; tier?: number; hint?: string | null; topics?: string[] };
+export type BrowseListing = MeritListing & { verified?: boolean; dateChecked?: string; tier?: number; hint?: string | null; topics?: string[] };
 export type TopicOption = { slug: string; title: string };
 
 export function parseSearch(params: Record<string, string | string[] | undefined>, topics: TopicOption[] = []): BrowserInitial {

@@ -1,7 +1,7 @@
 export const COUNSELOR_PATH = "/for-counselors";
 export const COUNSELOR_TITLE = "Free scholarship resources for school counselors | Meritously";
-export const COUNSELOR_DESCRIPTION = "Share a free scholarship directory, practical application guides and planning templates with students. Includes a short classroom activity and ready-to-use newsletter text.";
-export const COUNSELOR_BLURB = "Looking for merit scholarships? Meritously is a free website for exploring college merit awards, outside scholarships and competitions. You can browse without an account, read practical application guides and download a deadline tracker and award comparison worksheet. Check eligibility and current deadlines on each provider's official website before applying. Start at https://meritously.com. Guides and free tools: https://meritously.com/for-counselors.";
+export const COUNSELOR_DESCRIPTION = "Help students prioritize scholarship applications with a free time comparison tool, a 15-minute classroom activity, a deadline tracker and practical guides.";
+export const COUNSELOR_BLURB = "Have an hour to work on scholarships? Meritously lets you compare eligibility, deadlines, award terms and estimated application time for free. Choose what to start at https://meritously.com/scholarships/prioritize without creating an account. Check current rules and deadlines on each provider’s official website. Find application guides and a free deadline tracker at https://meritously.com/for-counselors.";
 export const STUDENT_PATHS = [
   { title: "Starting the search", description: "Turn a long list into a few applications the student can explain and complete.", slug: "how-to-find-scholarships" },
   { title: "High school juniors", description: "Separate current opportunities from a watch list for senior year.", slug: "scholarships-for-high-school-juniors" },

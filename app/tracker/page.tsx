@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getApplications } from "@/app/actions/tracker";
 import TrackerView, { type TrackedAward } from "@/components/merit/TrackerView";
 import { LISTINGS, coverageHint, datedSteps, getDetailListing, requirements } from "@/lib/merit/catalog";
+import { isIndividual } from "@/lib/merit/priority-path";
 import { trackerAward, trackerHref } from "@/lib/tracker-format";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,7 @@ export default async function TrackerPage() {
 
   const awards: TrackedAward[] = rows.map((a) => {
     const l = a.scholarshipSource === "merit-ledger" ? bySlug.get(a.scholarshipSlug) : undefined;
+    const inactive = a.scholarshipIsActive === false || (a.scholarshipSource === "merit-ledger" && !l);
     return {
       id: a.id,
       status: a.status,
@@ -28,7 +30,8 @@ export default async function TrackerPage() {
       deadline: a.deadline,
       officialDeadline: l?.deadlineDate ?? null,
       catalogTracked: a.scholarshipSource === "merit-ledger",
-      inactive: a.scholarshipIsActive === false || (a.scholarshipSource === "merit-ledger" && !l),
+      catalogId: !inactive && l && isIndividual(l) ? l.id : undefined,
+      inactive,
       retiredDetailAvailable: a.scholarshipSource === "merit-ledger" &&
         getDetailListing(a.scholarshipSlug)?.status === "excluded",
       award: l ? coverageHint(l) ?? l.value : trackerAward(a),
