@@ -7,7 +7,7 @@ const guides: Guide[] = [
     title: "Engineering scholarships: search by program, year and the work you have done",
     description: "Find engineering scholarship routes through colleges and professional societies, check program accreditation, and explain technical projects clearly.",
     category: "Finding scholarships",
-    topics: ["stem-scholarships", "college-merit-scholarships", "outside-scholarships"],
+    topics: ["engineering-merit-scholarships", "stem-scholarships", "college-merit-scholarships", "outside-scholarships"],
     related: ["stem-scholarships", "scholarships-for-current-college-students", "scholarship-career-goals-essay"],
     intro: [
       "For an engineering scholarship search, your exact degree and year matter more than the broad STEM label. An award for a first-year engineering student can have different requirements from one for a junior in an accredited civil engineering program.",
@@ -42,7 +42,7 @@ const guides: Guide[] = [
     title: "Nursing scholarships: check your degree route and any service commitment",
     description: "Research nursing scholarships for your degree level, compare school and outside funding, and understand service obligations before accepting an award.",
     category: "Finding scholarships",
-    topics: ["outside-scholarships", "college-merit-scholarships"],
+    topics: ["healthcare-scholarships", "outside-scholarships", "college-merit-scholarships"],
     related: ["community-college-scholarships", "scholarships-for-adults-returning-to-college", "how-scholarship-money-is-paid"],
     intro: [
       "Start a nursing scholarship search with the program you are entering: associate degree, BSN, an RN-to-BSN route or graduate study. An award for one stage may not support another, even when the headline simply says 'nursing students.'",
@@ -113,7 +113,7 @@ const guides: Guide[] = [
     title: "How to write a scholarship career-goals essay when your plan is still taking shape",
     description: "Connect your current experience, educational plans and career interests in a scholarship essay without pretending every future decision is settled.",
     category: "Applications",
-    topics: ["essay-scholarships", "college-merit-scholarships", "outside-scholarships"],
+    topics: ["business-scholarships", "essay-scholarships", "college-merit-scholarships", "outside-scholarships"],
     related: ["scholarship-essay-about-yourself", "engineering-scholarships", "nursing-scholarships"],
     intro: [
       "A career-goals essay can explain a direction without claiming you have planned the next thirty years. Describe the work that interests you, what has led you there and the next educational step you want to take.",
@@ -222,7 +222,7 @@ const guides: Guide[] = [
     title: "Scholarship application checklist: what to check before you submit",
     description: "Use a final scholarship submission checklist for eligibility, essays, files, recommendations and confirmation, with a free plain-text download.",
     category: "Applications",
-    topics: ["outside-scholarships", "college-merit-scholarships"],
+    topics: ["video-scholarships", "outside-scholarships", "college-merit-scholarships"],
     related: ["scholarship-deadline-tracker", "scholarship-recommendation-letter", "merit-scholarship-deadlines"],
     intro: [
       "Before you press submit, open the application instructions beside the form. Check the required items against what the provider will actually receive. A polished essay cannot compensate for an unreadable file or a missing nomination.",

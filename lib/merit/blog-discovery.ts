@@ -3,6 +3,8 @@ function deadlineGuidePicks(today = new Date().toISOString().slice(0, 10)) {
   const picks: string[] = [];
   if (today <= "2027-01-31") picks.push("january-2027-scholarship-deadlines");
   if (today <= "2027-02-20") picks.push("february-2027-scholarship-deadlines");
+  if (today <= "2027-03-31") picks.push("march-2027-scholarship-deadlines");
+  if (today <= "2027-04-30") picks.push("april-2027-scholarship-deadlines");
   return [...picks, "merit-scholarship-deadlines", "scholarship-deadline-tracker"].slice(0, 2);
 }
 
@@ -32,6 +34,7 @@ export const GUIDE_READING_PATHS = [
 ] as const;
 
 export const TOPIC_GUIDE_PICKS: Record<string, readonly string[]> = {
+  "transfer-scholarships": ["fall-2027-transfer-scholarship-deadlines", "transfer-student-scholarships"],
   "college-merit-scholarships": ["automatic-merit-scholarships", "merit-scholarship-deadlines", "scholarships-by-gpa", "scholarships-without-sat-act", "out-of-state-merit-scholarships", "scholarships-for-middle-income-families"],
   "outside-scholarships": ["how-to-find-new-scholarships", "how-to-find-local-scholarships", "scholarships-through-employers", "scholarship-application-checklist", "can-you-combine-scholarships", "how-scholarship-money-is-paid"],
   "automatic-merit-scholarships": ["automatic-merit-scholarships", "scholarships-by-gpa", "scholarships-without-sat-act", "merit-scholarship-deadlines", "out-of-state-merit-scholarships", "scholarship-renewal-requirements"],

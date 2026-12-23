@@ -127,7 +127,7 @@ export function AwardComparisonTray() {
   }
 
   return (
-    <section className={styles.comparison} aria-label="Award comparison">
+    <section className={styles.comparison} data-empty={selected.length === 0} aria-label="Award comparison">
       <div className={styles.tray} ref={trayRef} tabIndex={-1} role="group" aria-label="Comparison selections">
         <div className={styles.summary}>
           <strong>Compare awards</strong>

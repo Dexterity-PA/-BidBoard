@@ -82,7 +82,7 @@ const guides: Guide[] = [
     title: "Scholarships by GPA: what a 3.0, 3.5 or 4.0 can tell you",
     description: "Read scholarship GPA requirements accurately, compare weighted and unweighted rules, and distinguish a minimum GPA from a guaranteed merit award.",
     category: "Understanding awards",
-    topics: ["automatic-merit-scholarships", "college-merit-scholarships"],
+    topics: ["gpa-merit-scholarships", "automatic-merit-scholarships", "college-merit-scholarships"],
     related: ["scholarships-for-low-gpa-students", "scholarships-without-sat-act", "automatic-merit-scholarships"],
     intro: [
       "A 3.5 GPA does not come with one scholarship value. It may meet an eligibility cutoff, fall into an award tier or be one part of a competitive review. The answer depends on the program and the GPA it uses.",
@@ -266,7 +266,7 @@ const guides: Guide[] = [
     title: "Leadership and community service scholarships: explain the work behind the title",
     description: "Find leadership and service scholarships and describe your contribution honestly, with examples for activities, essays and recommendations.",
     category: "Applications",
-    topics: ["community-service-scholarships", "national-scholarships", "outside-scholarships"],
+    topics: ["leadership-scholarships", "community-service-scholarships", "national-scholarships", "outside-scholarships"],
     related: ["scholarship-resume", "why-do-you-deserve-this-scholarship", "scholarship-recommendation-letter"],
     intro: [
       "For a leadership scholarship, describe a decision you made, a responsibility you carried or a problem you helped solve. Include your title if it helps explain the role, then show the reader what you did.",

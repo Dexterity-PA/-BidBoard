@@ -34,6 +34,7 @@ it("includes exactly the public catalog and directory in the production sitemap"
   expect(new Set(urls).size).toBe(urls.length);
   expect(new Set(urls)).toEqual(new Set([
     SITE_URL, `${SITE_URL}/scholarships`, `${SITE_URL}/scholarships/directory`,
+    `${SITE_URL}/scholarships/by-state`, `${SITE_URL}/scholarships/calendar`, `${SITE_URL}/scholarships/offer-calculator`,
     `${SITE_URL}/blog`, `${SITE_URL}/for-counselors`, ...GUIDES.map((guide) => `${SITE_URL}${guidePath(guide.slug)}`),
     ...SCHOLARSHIP_TOPICS.map((topic) => `${SITE_URL}${topicPath(topic.slug)}`),
     ...LISTINGS.map((listing) => `${SITE_URL}/scholarships/${listing.slug}`),

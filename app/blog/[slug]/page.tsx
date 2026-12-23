@@ -43,6 +43,13 @@ export default async function GuidePage({ params }: Props) {
           return <li key={slug}><Link href={guidePath(slug)} className="m-guide-link">{related.title}</Link></li>;
         })}</ul></section>
         <section><h2 className="m-h3">Find relevant awards</h2><ul className="m-guide-more-list">{guide.topics.map((slug) => <li key={slug}><Link href={topicPath(slug)} className="m-guide-link">{getScholarshipTopic(slug)!.title}</Link></li>)}</ul><Link href="/scholarships/directory" className="m-arrow-link">Browse the full directory</Link></section>
+        <section><h2 className="m-h3">Free planning tools</h2>
+          <ul className="m-guide-more-list">
+            <li><Link href="/scholarships/by-state" className="m-guide-link">Scholarships by state</Link></li>
+            <li><Link href="/scholarships/calendar" className="m-guide-link">Scholarship deadline calendar</Link></li>
+            <li><Link href="/scholarships/offer-calculator" className="m-guide-link">College offer calculator</Link></li>
+          </ul>
+        </section>
       </aside>
     </main>
     <SiteFooter />

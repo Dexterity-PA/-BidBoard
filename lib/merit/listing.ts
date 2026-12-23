@@ -89,8 +89,9 @@ export const TAG_LABEL: Record<string, string> = {
   team: "Team entry",
 };
 
+// Discovery also includes regional rules with exceptions. Only strict state tags can exclude a profile.
 export function stateTags(r: MeritRecord): string[] {
-  return r.tags.filter((t) => t.startsWith("state:")).map((t) => t.slice(6));
+  return r.tags.filter((t) => /^(state|region):[A-Z]{2}$/.test(t)).map((t) => t.slice(-2));
 }
 
 export function majorTags(r: MeritRecord): string[] {
@@ -217,6 +218,7 @@ const REQUIREMENT_TAGS: [string, string][] = [
   ["local-route", "Entry through a local chapter or club"],
   ["acceptance-required", "A college acceptance"],
   ["fafsa-required", "Required financial-aid forms (check the program's rules)"],
+  ["financial-aid-form", "Financial aid information or forms (see the accepted options)"],
   ["fee", "An application fee"],
 ];
 

@@ -84,7 +84,7 @@ export const GUIDES: Guide[] = [
     title: "How to find local scholarships without chasing old listings",
     description: "Search counselors, community foundations and local organizations, then verify the application year, eligibility and submission instructions.",
     category: "Finding scholarships",
-    topics: ["outside-scholarships"],
+    topics: ["agriculture-environment-scholarships", "outside-scholarships"],
     related: ["how-to-find-new-scholarships", "leadership-community-service-scholarships", "how-to-find-scholarships", "scholarship-scams", "scholarship-recommendation-letter"],
     intro: ["Local scholarships turn up on school pages, foundation portals and community announcements. Finding a promising award is the first hurdle. Working out whether the application is from this year or five years ago is sometimes the second.", "A useful local search has two jobs: find the organizations connected to your community, and confirm which opportunities are current."],
     sections: [
