@@ -18,6 +18,9 @@ export function SiteHeader() {
           <Link href="/scholarships" className="m-nav-link">
             Browse
           </Link>
+          <Link href="/scholarships/by-state" className="m-nav-link m-wide-nav">By state</Link>
+          <Link href="/scholarships/calendar" className="m-nav-link">Calendar</Link>
+          <Link href="/scholarships/offer-calculator" className="m-nav-link m-wide-nav">Offer calculator</Link>
           <Link href="/blog" className="m-nav-link">Guides</Link>
           <SignedOut>
             <Link href="/sign-in" className="m-nav-link">
@@ -51,6 +54,9 @@ export function SiteFooter() {
         <nav className="m-footer-links" aria-label="Footer">
           <Link href="/scholarships">Browse</Link>
           <Link href="/scholarships/directory">Full directory</Link>
+          <Link href="/scholarships/by-state">Scholarships by state</Link>
+          <Link href="/scholarships/calendar">Deadline calendar</Link>
+          <Link href="/scholarships/offer-calculator">Offer calculator</Link>
           <Link href="/blog">Scholarship guides</Link>
           <Link href="/for-counselors">For counselors</Link>
           <Link href="/#about">About</Link>

@@ -910,3 +910,62 @@
 .m-share-blurb { padding: 24px; border-left: 3px solid var(--m-green); background: var(--m-paper); font-size: 17px; line-height: 1.8; overflow-wrap: anywhere; margin: 24px 0; }
 .m-counselor-share { scroll-margin-top: 140px; max-width: 850px; }
 @media (max-width: 700px) { .m-counselor-activity { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Accessible shortcuts to public planning tools */
+@media (max-width: 825px) { .m-nav-link.m-wide-nav { display: none; } }
+@media (max-width: 460px) {
+  .m-header-row { flex-wrap: nowrap; }
+  .m-nav { gap: 1px; }
+  .m-nav-link { font-size: 12px; padding: 6px 4px; }
+  .m-header .m-brand { gap: 4px; }
+  .m-nav-link[href="/scholarships/calendar"] { display: none; }
+}
+@media (max-width: 380px) { .m-header .m-brand-mark { display: none; } }
+.lp-toolbelt { margin-top: 22px; display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.lp-toolbelt a { display: flex; gap: 14px; align-items: center; padding: 18px; border: 1px solid #dce8dd; border-radius: 14px; background: #fff; color: var(--m-green); transition: background .16s, border-color .16s; }
+.lp-toolbelt a:hover { background: #f7faf6; border-color: #80b99e; }
+.lp-toolbelt svg { flex-shrink: 0; }
+.lp-toolbelt span { flex: 1; }
+.lp-toolbelt strong { font-weight: 600; font-size: 16px; color: var(--m-ink); letter-spacing: -.02em; }
+.lp-toolbelt small { display: block; font-size: 13px; margin-top: 3px; color: var(--m-muted); }
+.m-discovery-links { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 18px; color: var(--m-green); font-size: 14px; font-weight: 550; }
+.m-discovery-links a { padding: 4px 0; }
+.m-discovery-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 960px) { .lp-toolbelt a { padding: 14px; gap: 10px; } }
+@media (max-width: 800px) {
+  .lp-toolbelt { margin-top: 14px; grid-template-columns: 1fr; gap: 0; }
+  .lp-toolbelt a { padding: 14px 8px; border-radius: 0; border-width: 0 0 1px; gap: 14px; }
+  .lp-toolbelt small { margin-top: 1px; }
+  .m-discovery-links { gap: 4px 12px; font-size: 13px; }
+}
+
+.m-deadline-options, .m-active-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.m-deadline-options button, .m-active-filters button { background: white; border-radius: 24px; padding: 8px 13px; border: 1px solid var(--m-rule-strong); min-height: 36px; font-size: 13px; font-weight: 500; color: var(--m-green-ink); cursor: pointer; }
+.m-active-filters button { border: 0; border-radius: 8px; background: var(--m-green-soft); display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 6px 10px; }
+.m-deadline-options button:hover,.m-active-filters button:hover { background: #d7eade; }
+.m-deadline-options button[aria-pressed=true] { color: #fff; background: var(--m-green); border-color: var(--m-green); }
+.m-date-caption { margin-bottom: 12px; }
+.m-share-search button { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 580px) {
+  .m-deadline-options button { padding-inline: 6px; font-size: 12px; flex: 1; min-height: 40px; }
+  .m-share-search button { min-height: 38px; }
+  .m-share-search .m-fine { width: 100%; }
+  .m-share-search { margin: 4px 0 0; gap: 0 16px; }
+}
+
+.m-compact-tools { display: none; }
+@media (max-width: 900px) {
+  .m-compact-tools { display: flex; align-items: center; gap: 10px; }
+  .m-compact-tools .m-btn { height: 44px; font-size: 14px; padding-inline: 13px; }
+  .m-matchbar-empty { display: none; }
+  .m-filters { gap: 12px; }
+  .m-browse-head { padding: 26px 0 18px; gap: 8px; }
+  .m-browse .m-share-search .m-fine { margin-bottom: 8px; }
+}
+@media (max-width: 355px) {
+  .m-header-row { flex-wrap: wrap; }
+  .m-compact-tools .m-btn { font-size: 13px; padding-inline: 9px; gap: 6px; }
+}
+
+.m-guide-more > section:last-child:nth-child(3) { grid-column: 1 / -1; }
+.m-guide-more > section:last-child:nth-child(3) ul { display: flex; flex-wrap: wrap; gap: 10px 22px; }

@@ -6,7 +6,7 @@ export const GOLDWATER_GROWTH_GUIDES: Guide[] = [{
   description: "Check Goldwater's research-career fit, campus nomination, annual funding limit and research essay before planning a 2027 application.",
   publishedAt: "2026-10-29T10:40:00Z",
   category: "Applications",
-  topics: ["outside-scholarships", "stem-scholarships"],
+  topics: ["nomination-scholarships", "research-scholarships", "outside-scholarships", "stem-scholarships"],
   related: ["scholarship-recommendation-letter", "scholarship-application-checklist", "how-to-find-scholarships"],
   intro: [
     "For Goldwater, your college's internal deadline is the first date to find. Students cannot submit directly to the foundation: a campus representative must nominate them. Waiting for the national January deadline can mean missing your institution's selection process.",

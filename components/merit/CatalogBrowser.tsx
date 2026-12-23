@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { Download, Link2, X } from "lucide-react";
+import { downloadResults } from "@/lib/merit/export-results";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useLocalDate } from "./useLocalDate";
 import ProfileForm from "@/components/merit/ProfileForm";
 import { AwardComparisonProvider, AwardComparisonTray, CompareAwardButton } from "@/components/merit/AwardComparison";
 import comparisonStyles from "./AwardComparison.module.css";
 import {
-  EMPTY_PROFILE,
+  EMPTY_PROFILE, STATES,
   clearProfile,
   hasProfile,
   loadProfile,
@@ -24,7 +26,7 @@ import {
   monthDay,
   stateTags,
 } from "@/lib/merit/listing";
-import { ELIG_OPTIONS, HOW_OPTIONS, SIZE_OPTIONS, TYPE_ORDER, normalizeSearch, searchText, searchPath, type TypeFilter, type Sort, type TopicOption, type BrowserInitial, type BrowseListing as MeritListing } from "@/lib/merit/search";
+import { ELIG_OPTIONS, HOW_OPTIONS, SIZE_OPTIONS, TYPE_ORDER, DEADLINE_WINDOWS, searchWords, searchText, searchPath, type TypeFilter, type Sort, type TopicOption, type BrowserInitial, type BrowseListing as MeritListing } from "@/lib/merit/search";
 import { SITE_URL } from "@/lib/merit/site";
 
 function subscribeToStorage(update: () => void) {
@@ -56,6 +58,7 @@ export default function CatalogBrowser({
   const [q, setQ] = useState(initial.q ?? "");
   const [type, setType] = useState<TypeFilter>(initial.type ?? "all");
   const [month, setMonth] = useState(initial.month ?? "");
+  const [days, setDays] = useState(initial.days ?? 0);
   const [how, setHow] = useState(initial.how ?? "");
   const [size, setSize] = useState(initial.size ?? 0);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -66,7 +69,7 @@ export default function CatalogBrowser({
   const [sort, setSort] = useState<Sort>(initial.sort ?? "deadline");
   const [topic, setTopic] = useState(initial.topic ?? "");
   const [copy, setCopy] = useState<{ url: string; ok: boolean } | null>(null);
-  const sharedUrl = SITE_URL + searchPath({ q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
+  const sharedUrl = SITE_URL + searchPath({ days, q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
   async function copySearch() {
     try {
       await navigator.clipboard.writeText(sharedUrl);
@@ -104,7 +107,7 @@ export default function CatalogBrowser({
     return Array.from(keys).sort();
   }, [listings, hideClosed, today, month]);
   const index = useMemo(() => new Map(listings.map((l) => [l.id, searchText(l)])), [listings]);
-  const words = useMemo(() => normalizeSearch(q).split(" ").filter(Boolean), [q]);
+  const words = useMemo(() => searchWords(q), [q]);
 
   const filteredListings = useMemo(() => listings.filter((l) => {
       if (type !== "all" && l.type !== type) return false;
@@ -114,10 +117,15 @@ export default function CatalogBrowser({
       if (how && !l.tags.includes(how)) return false;
       if (elig && !l.tags.includes(elig)) return false;
       if (state && !stateTags(l).includes(state)) return false;
+      if (days) {
+        if (!l.deadlineDate || !today) return false;
+        const left = daysUntil(l.deadlineDate, today);
+        if (left < 0 || left >= days) return false;
+      }
       if (month && !(l.deadlineDate ?? "").startsWith(month)) return false;
       if (hideClosed && today && l.deadlineDate && !hasUpcomingListedDate(l, today)) return false;
       return words.every((word) => index.get(l.id)?.includes(word));
-    }), [listings, type, size, includeNeed, how, elig, state, month, hideClosed, today, topic, index, words]);
+    }), [listings, type, size, includeNeed, how, elig, state, month, days, hideClosed, today, topic, index, words]);
 
   const results = useMemo(() => {
     const out = filteredListings.filter((l) =>
@@ -147,6 +155,7 @@ export default function CatalogBrowser({
     setSort("deadline");
     setType("all");
     setMonth("");
+    setDays(0);
     setHow("");
     setSize(0);
     setElig("");
@@ -155,6 +164,18 @@ export default function CatalogBrowser({
     setHideClosed(true);
     setOnlyMatches(false);
   }
+
+  const activeFilters = [
+    { label: type === "all" ? "" : TYPE_TAB[type], clear: () => setType("all") },
+    { label: topics.find(t => t.slug === topic)?.title, clear: () => setTopic("") },
+    { label: month && monthLabel(month), clear: () => setMonth("") },
+    { label: size ? SIZE_OPTIONS.find(o => o.value === size)?.label : "", clear: () => setSize(0) },
+    { label: how && HOW_OPTIONS.find(o => o.value === how)?.label, clear: () => setHow("") },
+    { label: elig && ELIG_OPTIONS.find(o => o.value === elig)?.label, clear: () => setElig("") },
+    { label: state && STATES.find(([code]) => state === code)?.[1], clear: () => setState("") },
+    { label: includeNeed && "Including merit + need", clear: () => setIncludeNeed(false) },
+    { label: !hideClosed && !days && "Including past dates", clear: () => setHideClosed(true) },
+  ].filter(item => item.label);
 
   return (
     <AwardComparisonProvider listings={listings}>
@@ -182,6 +203,7 @@ export default function CatalogBrowser({
         </div>
 
 
+        <div className="m-compact-tools">
         <button
           type="button"
           className="m-btn m-btn-ghost m-filters-toggle"
@@ -197,6 +219,8 @@ export default function CatalogBrowser({
             <path d="m6 8 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
+          {!profile && !editing && <button className="m-btn m-btn-primary" type="button" onClick={() => setEditing(true)}>Find matches</button>}
+        </div>
         <div id="filter-body" className={`m-filters-body${filtersOpen ? " m-filters-body-open" : ""}`}>
         {topics.length > 0 && <div className="m-filter-group">
           <label className="m-filter-label" htmlFor="topic">Collection</label>
@@ -207,7 +231,7 @@ export default function CatalogBrowser({
         </div>}
         <div className="m-filter-group">
           <label className="m-filter-label" htmlFor="month">Deadline month</label>
-          <select id="month" className="m-select" value={month} onChange={(e) => setMonth(e.target.value)}>
+          <select id="month" className="m-select" value={month} onChange={(e) => { setMonth(e.target.value); setDays(0); }}>
             <option value="">Any month</option>
             {months.map((key) => <option key={key} value={key}>{monthLabel(key)}</option>)}
           </select>
@@ -281,7 +305,7 @@ export default function CatalogBrowser({
             <option value="">All, including national</option>
             {states.map((s) => (
               <option key={s} value={s}>
-                {s}
+                {STATES.find(([code]) => code === s)?.[1] ?? s}
               </option>
             ))}
           </select>
@@ -354,13 +378,27 @@ export default function CatalogBrowser({
             </button>
           </div>
         )}
+        <div className="m-deadline-options" role="group" aria-label="Upcoming primary deadlines">
+          {DEADLINE_WINDOWS.map(windowDays => <button key={windowDays} type="button" aria-pressed={days === windowDays}
+            onClick={() => { setDays(days === windowDays ? 0 : windowDays); setMonth(""); }}>
+            Next {windowDays} days
+          </button>)}
+        </div>
+        {days > 0 && <p className="m-fine m-date-caption">Only primary dates in the next {days} days, including today. Check the exact cutoff with the provider.{" "}
+          <button className="m-clear" type="button" onClick={() => setDays(0)}>Remove date range</button>
+        </p>}
+        {activeFilters.length > 0 && <div className="m-active-filters" role="group" aria-label="Active filters">
+          {activeFilters.map(({label, clear}, i) => <button key={i} type="button" onClick={clear} aria-label={`Remove filter ${label}`}>
+            {label} <X size={14} aria-hidden="true" />
+          </button>)}
+        </div>}
         <div className="m-results-bar">
           <span role="status" aria-atomic="true">
             {results.length === 1 ? "1 listing" : `${results.length} listings`}
             {month && (
               <>
                 {" "}
-                closing in {monthLabel(month)}.{" "}
+                with primary dates in {monthLabel(month)}.{" "}
                 <button type="button" className="m-clear" onClick={() => setMonth("")}>
                   Show all months
                 </button>
@@ -379,9 +417,11 @@ export default function CatalogBrowser({
         </div>
 
         <div className="m-share-search">
-          <button type="button" className="m-clear" onClick={copySearch}>Copy search link</button>
+          <button type="button" className="m-clear" onClick={copySearch}><Link2 size={15} aria-hidden="true" />Copy search link</button>
+          {results.length > 0 && <button type="button" className="m-clear" onClick={() => downloadResults(results, today)}
+            title="Download all filtered listings with their dates and official links"><Download size={15} aria-hidden="true" />Download CSV</button>}
           <span className="m-fine" aria-live="polite">
-            {copy?.url === sharedUrl ? (copy.ok ? "Link copied" : "Select the link below to copy it") : "Includes filters, excludes profile answers"}
+            {copy?.url === sharedUrl ? (copy.ok ? "Link copied" : "Select the link below to copy it") : "Links exclude profile answers"}
           </span>
           {copy?.url === sharedUrl && !copy.ok && <input className="m-input" readOnly aria-label="Search link" value={sharedUrl} onFocus={(e) => e.target.select()} />}
         </div>

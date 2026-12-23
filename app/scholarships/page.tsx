@@ -39,7 +39,12 @@ export default async function BrowsePage({
             <p className="m-lede">
               Search {LISTINGS.length.toLocaleString("en-US")} awards by college, topic or deadline. Compare up to three side by side.
             </p>
-            <Link href="/scholarships/directory" className="m-arrow-link">See the full directory</Link>
+            <nav className="m-discovery-links" aria-label="More ways to browse">
+              <Link href="/scholarships/by-state">By state</Link>
+              <Link href="/scholarships/calendar">Calendar</Link>
+              <Link href="/scholarships/offer-calculator">Offer calculator</Link>
+              <Link href="/scholarships/directory">Full directory</Link>
+            </nav>
           </div>
           <CatalogBrowser key={JSON.stringify(initial)} topics={topics} listings={browseListings} initial={initial} todayUTC={new Date().toISOString().slice(0, 10)} />
         </div>

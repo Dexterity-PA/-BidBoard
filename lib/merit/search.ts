@@ -24,11 +24,13 @@ export const SIZE_OPTIONS = [
   { value: 4, label: "Full tuition or more" },
 ];
 
+export const DEADLINE_WINDOWS = [7, 30, 90] as const;
+
 export type TypeFilter = "all" | MeritType;
 export type Sort = "deadline" | "name";
 export const TYPE_ORDER: TypeFilter[] = ["all", "college-program", "scholarship", "competition"];
 export type BrowserInitial = {
-  type?: TypeFilter; month?: string; match?: boolean; q?: string;
+  days?: number; type?: TypeFilter; month?: string; match?: boolean; q?: string;
   size?: number; how?: string; elig?: string; state?: string; topic?: string;
   includeNeed?: boolean; hideClosed?: boolean; sort?: Sort;
 };
@@ -39,9 +41,11 @@ export type TopicOption = { slug: string; title: string };
 export function parseSearch(params: Record<string, string | string[] | undefined>, topics: TopicOption[] = []): BrowserInitial {
   const one = (key: string) => typeof params[key] === "string" ? params[key] : "";
   const type = TYPE_ORDER.find((t) => t === one("type"));
+  const days = DEADLINE_WINDOWS.find(n => String(n) === one("days"));
   return {
+    ...(days ? { days } : {}),
     type: type ?? "all", q: one("q").slice(0, 100), match: one("match") === "1",
-    month: /^20\d{2}-(0[1-9]|1[0-2])$/.test(one("month")) ? one("month") : "",
+    month: !days && /^20\d{2}-(0[1-9]|1[0-2])$/.test(one("month")) ? one("month") : "",
     size: SIZE_OPTIONS.find((o) => String(o.value) === one("size"))?.value ?? 0,
     elig: ELIG_OPTIONS.find((o) => o.value === one("elig"))?.value ?? "",
     how: HOW_OPTIONS.find((o) => o.value === one("how"))?.value ?? "",
@@ -59,7 +63,8 @@ export function searchPath(filters: BrowserInitial) {
   if (q?.trim()) params.set("q", q.trim().slice(0, 100));
   if (type && type !== "all") params.set("type", type);
   if (topic) params.set("topic", topic);
-  if (month) params.set("month", month);
+  if (filters.days) params.set("days", String(filters.days));
+  else if (month) params.set("month", month);
   if (size) params.set("size", String(size));
   if (elig) params.set("elig", elig);
   if (how) params.set("how", how);
@@ -77,6 +82,18 @@ export function normalizeSearch(value: string) {
 
 const stateNames = new Map(STATES);
 export function searchText(listing: BrowseListing) {
-  const tags = listing.tags.map((tag) => tag.startsWith("state:") ? tag + " " + (stateNames.get(tag.slice(6)) ?? "") : tag);
-  return normalizeSearch([listing.name, listing.provider, listing.value, listing.eligibility, ...tags].join(" "));
+  const tags = listing.tags.map((tag) => /^(state|region):/.test(tag) ? tag + " " + (stateNames.get(tag.slice(-2)) ?? "") : tag);
+  const kind = listing.type === "competition" ? "competition contest" :
+    listing.type === "college-program" ? "college merit scholarship" : "outside scholarship";
+  return normalizeSearch([listing.name, listing.provider, kind, "award", listing.value, listing.eligibility, ...tags].join(" "));
+}
+
+/** Singularize common search terms without changing names, surnames or acronyms. */
+const aliases = new Map([
+  ["scholarships", "scholarship"], ["competitions", "competition"], ["contests", "contest"],
+  ["essays", "essay"], ["awards", "award"], ["transfers", "transfer"], ["colleges", "college"],
+]);
+
+export function searchWords(query: string): string[] {
+  return normalizeSearch(query).split(" ").filter(Boolean).map(word => aliases.get(word) ?? word);
 }

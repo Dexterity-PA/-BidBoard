@@ -192,7 +192,7 @@ export const ARIZONA_GUIDES: Guide[] = [
     title: "Arizona engineering scholarships for fall 2027: the Scholar Award and Thomas R. Brown compared",
     seoTitle: "Arizona Engineering Scholar and Thomas R. Brown scholarships, 2027",
     description: "Compare Arizona's first-year Engineering Scholar Award with the selective Thomas R. Brown scholarship, including stacking, timing and renewal.",
-    category: "Finding scholarships", topics: ["college-merit-scholarships", "stem-scholarships"],
+    category: "Finding scholarships", topics: ["engineering-merit-scholarships", "college-merit-scholarships", "stem-scholarships"],
     related: ["engineering-scholarships", "national-merit-scholarships", "can-you-combine-scholarships"],
     publishedAt: "2026-10-29T10:12:00Z", updatedAt: "2026-10-29T10:12:00Z",
     intro: ["University of Arizona engineering applicants with qualifying national or Flinn recognition should distinguish the first-year Engineering Scholar Award from the selective Thomas R. Brown scholarship. They have different durations, and the Brown award replaces the Engineering Scholar Award rather than stacking on top of it.", "This is a targeted comparison for fall 2027 applicants, not a claim that every engineering student qualifies. The College of Engineering's published terms were checked October 29, 2026."],

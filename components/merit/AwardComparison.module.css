@@ -44,3 +44,5 @@
   .catalogRowAction { justify-content: flex-start; margin: 0 0 14px 84px; }
 }
 @media (max-width: 640px) { .catalogRowAction { margin-left: 66px; } }
+
+@media (max-width: 900px) { .comparison[data-empty="true"] { display: none; } }

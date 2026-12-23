@@ -226,6 +226,7 @@ const guides: Guide[] = [
     "description": "Prepare an arts scholarship portfolio with a clear selection process, useful captions, honest authorship and a final upload check.",
     "category": "Applications",
     "topics": [
+      "video-scholarships",
       "scholarship-competitions",
       "college-merit-scholarships"
     ],

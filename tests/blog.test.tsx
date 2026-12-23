@@ -20,7 +20,11 @@ it("rotates the featured deadline article after the last listed date", () => {
   expect(featuredDeadlineGuide("2027-01-31")).toBe("january-2027-scholarship-deadlines");
   expect(featuredDeadlineGuide("2027-02-01")).toBe("february-2027-scholarship-deadlines");
   expect(featuredDeadlineGuide("2027-02-20")).toBe("february-2027-scholarship-deadlines");
-  expect(featuredDeadlineGuide("2027-02-21")).toBe("merit-scholarship-deadlines");
+  expect(featuredDeadlineGuide("2027-02-21")).toBe("march-2027-scholarship-deadlines");
+  expect(featuredDeadlineGuide("2027-03-31")).toBe("march-2027-scholarship-deadlines");
+  expect(featuredDeadlineGuide("2027-04-01")).toBe("april-2027-scholarship-deadlines");
+  expect(featuredDeadlineGuide("2027-04-30")).toBe("april-2027-scholarship-deadlines");
+  expect(featuredDeadlineGuide("2027-05-01")).toBe("merit-scholarship-deadlines");
 });
 
 it("makes each guide discoverable from the rendered index", () => {

@@ -1,0 +1,127 @@
+.crumb { display: flex; align-items: center; gap: 9px; }
+.header { margin: 30px 0 22px; }
+.header p { color: var(--m-muted); margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+.filters button, .monthBar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: 1px solid var(--m-rule-strong);
+  border-radius: 8px;
+  background: var(--m-bg);
+  padding: 0 15px;
+  color: var(--m-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.filters button:hover, .monthBar button:enabled:hover { background: var(--m-paper); }
+.filters button[aria-pressed="true"] { color: white; background: var(--m-green); border-color: var(--m-green); }
+.columns { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); align-items: start; gap: clamp(26px, 4vw, 56px); }
+.sidebar, .agenda { min-width: 0; }
+@media (min-width: 801px) and (min-height: 820px) {
+  .sidebar { position: sticky; top: 84px; }
+}
+.panel {
+  border: 1px solid var(--m-rule-strong);
+  background: var(--m-surface);
+  padding: 18px;
+  border-radius: 16px;
+  scroll-margin-top: 130px;
+}
+.monthBar, .key, .next, .summary, .summary h2, .dateLine, .award {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.monthBar { padding: 0 5px 16px; gap: 6px; }
+.jump { display: inline-flex; margin-right: auto; position: relative; }
+.jump span { display: flex; align-items: center; gap: 6px; font-size: clamp(18px, 1.75vw, 23px); font-weight: 600; letter-spacing: -.035em; }
+.jump select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.jump:focus-within { outline: 2px solid var(--m-green); outline-offset: 3px; border-radius: 6px; }
+.monthBar button { width: 40px; padding: 0; }
+.monthBar button:disabled { color: var(--m-subtle); background: var(--m-paper); cursor: default; }
+.dates { table-layout: fixed; border-collapse: separate; border-spacing: 4px; width: 100%; font-variant-numeric: tabular-nums; }
+.dates th { padding: 0 0 8px; text-align: center; font-size: 12px; color: var(--m-muted); font-weight: 500; }
+.dates td { height: 55px; text-align: center; font-size: 15px; color: var(--m-muted); border-radius: 9px; }
+.dates td[data-past="true"] { color: var(--m-subtle); }
+.dates td[data-today="true"] { outline: 1.5px solid var(--m-green); outline-offset: -2px; color: var(--m-green-ink); font-weight: 600; }
+.dates button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  color: var(--m-green-ink);
+  font-weight: 600;
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  line-height: 1.15;
+  border-radius: inherit;
+  background: var(--m-green-soft);
+}
+.dates button:hover { box-shadow: inset 0 0 0 1px var(--m-green); }
+.dates button span { background: var(--m-green); color: white; border-radius: 12px; padding: 2px 5px; font: 500 11px/1.15 var(--m-mono); min-width: 18px; }
+.dates button[aria-pressed="true"] { background: var(--m-green); color: white; }
+.dates button[aria-pressed="true"] span { color: var(--m-green-ink); background: white; }
+.key { font-size: 13px; color: var(--m-muted); padding: 12px 5px 0; min-height: 44px; }
+.key span { display: flex; align-items: center; gap: 7px; }
+.key i { display: inline-block; height: 11px; width: 11px; border-radius: 4px; background: var(--m-green); }
+.key .ring { background: transparent; border: 1.5px solid var(--m-green); }
+.key button, .summary button { color: var(--m-green); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.key button:hover, .summary button:hover, .agenda .back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.next { width: 100%; padding: 16px 5px 2px; margin-top: 12px; border-top: 1px solid var(--m-rule); color: var(--m-green); font-size: 14px; font-weight: 600; }
+.next span { font-weight: 400; color: var(--m-muted); margin-right: auto; }
+.next:hover { color: var(--m-green-hover); }
+.note { font-size: 13.5px; line-height: 1.6; color: var(--m-muted); margin: 16px 4px 0; }
+.summary { margin-bottom: 14px; min-height: 44px; }
+.summary h2 { justify-content: start; flex-wrap: wrap; gap: 4px 12px; font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -.03em; scroll-margin-top: 130px; }
+.summary h2 span { color: var(--m-muted); white-space: nowrap; font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.summary button { min-height: 42px; }
+.list { margin: 0; padding: 0; list-style: none; }
+.dateLine { font-size: 14px; background: var(--m-green-soft); padding: 10px 14px; color: var(--m-green-ink); font-weight: 600; border-radius: 8px; }
+.dateLine span { font-size: 13px; font-weight: 500; }
+.list li + li .dateLine { margin-top: 22px; }
+.agenda .award { align-items: center; padding: 17px 10px; border-bottom: 1px solid var(--m-rule); text-decoration: none; overflow-wrap: anywhere; }
+.award svg { flex-shrink: 0; color: var(--m-muted); }
+.award:hover { background: var(--m-paper); }
+.award:hover h3 { color: var(--m-green); text-decoration: underline; text-underline-offset: 3px; }
+.award p { margin: 0; font-size: 13px; color: var(--m-green); font-weight: 500; }
+.award span { font-size: 14px; color: var(--m-muted); font-weight: 400; }
+.award p span { font-size: inherit; }
+.recheck { display: block; width: fit-content; margin-top: 6px; border-radius: 5px; padding: 3px 7px; background: var(--m-amber-soft); color: var(--m-amber); font-size: 12px; font-weight: 500; }
+.award h3 { margin: 3px 0; font-size: 17px; font-weight: 600; line-height: 1.32; letter-spacing: -.015em; }
+.empty { background: var(--m-paper); padding: 24px; border-radius: 12px; }
+.empty h3 { font-size: 18px; font-weight: 600; }
+.empty p { color: var(--m-muted); font-size: 15px; margin: 10px 0; }
+.empty a, .empty button { margin: 8px 8px 0 0; }
+.more { width: 100%; margin-top: 18px; }
+.agenda .back { display: block; text-align: center; font-size: 14px; color: var(--m-green); margin-top: 18px; padding: 10px; }
+@media (max-width: 800px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .header { margin: 22px 0 16px; }
+  .filters { margin-bottom: 18px; }
+  .sidebar { position: static; }
+  .agenda .award { padding-inline: 4px; }
+}
+@media (max-width: 520px) {
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  .filters button { padding-inline: 4px; }
+  .header p { font-size: 15px; }
+  .panel { padding: 12px 8px; border-radius: 12px; }
+  .monthBar { padding: 0 4px 10px; gap: 4px; }
+  .monthBar button { width: 36px; height: 36px; }
+  .jump span { font-size: 17px; gap: 3px; }
+  .dates { border-spacing: 3px; }
+  .dates td { height: 45px; font-size: 14px; }
+  .dates button { min-height: 45px; }
+  .dates th { font-size: 11px; padding-bottom: 4px; }
+  .next { padding-top: 12px; }
+  .key { padding-top: 6px; min-height: 36px; }
+  .note { margin-top: 12px; font-size: 13px; }
+  .summary h2 { font-size: 19px; }
+  .dateLine { font-size: 13px; padding-inline: 10px; gap: 4px; }
+  .dateLine span { font-size: 12px; white-space: nowrap; }
+}

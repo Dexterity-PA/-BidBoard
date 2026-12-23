@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search, ArrowRight, ChevronRight, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette } from "lucide-react";
+import { Search, ArrowRight, ChevronRight, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette, MapPinned, CalendarDays, Calculator } from "lucide-react";
 import Campus from "@/components/merit/Campus";
 import { featuredDeadlineGuide } from "@/lib/merit/blog-discovery";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
@@ -144,14 +144,28 @@ export default function HomePage() {
           ))}
         </nav>
 
+        <nav className="m-wrap lp-toolbelt" aria-label="Scholarship planning tools">
+          {([
+            ["/scholarships/by-state", "Find local scholarships", "Explore all 50 states and D.C.", MapPinned],
+            ["/scholarships/calendar", "Deadline calendar", "See which awards are due each day.", CalendarDays],
+            ["/scholarships/offer-calculator", "Compare college offers", "Calculate costs after scholarships.", Calculator],
+          ] as const).map(([href, heading, caption, Icon]) => (
+            <Link key={href} href={href} prefetch={false}>
+              <Icon aria-hidden="true" size={23} strokeWidth={1.7} />
+              <span><strong>{heading}</strong><small>{caption}</small></span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+
         <section className="lp-section" aria-labelledby="lp-next">
           <div className="m-wrap">
             <div className="lp-head">
               <div>
                 <h2 id="lp-next" className="lp-section-title">Upcoming deadlines</h2>
               </div>
-              <Link href="/scholarships" className="lp-head-link">
-                Browse all awards
+              <Link href="/scholarships/calendar" className="lp-head-link">
+                Open calendar
               </Link>
             </div>
             <DeadlineBoard rows={rows} show={5} initialToday={now.toISOString().slice(0, 10)} />
