@@ -28,6 +28,8 @@ export const MATERIAL_OPTIONS = [
   { value: "", label: "Any materials", tags: [] },
   { value: "essay", label: "Essay or written response", tags: ["essay", "essays", "short-essay"] },
   { value: "letter", label: "Recommendations", tags: ["recommendations"] },
+  { value: "resume", label: "Résumé or activities list", tags: ["resume", "résumé"] },
+  { value: "transcript", label: "Transcripts", tags: ["transcript","transcripts"] },
   { value: "portfolio", label: "Portfolio", tags: ["portfolio"] },
   { value: "video", label: "Video", tags: ["video"] },
   { value: "interview", label: "Interview", tags: ["interview"] },
@@ -40,7 +42,7 @@ export type TypeFilter = "all" | MeritType;
 export type Sort = "deadline" | "name";
 export const TYPE_ORDER: TypeFilter[] = ["all", "college-program", "scholarship", "competition"];
 export type BrowserInitial = {
-  dated?: boolean; material?: string; days?: number; type?: TypeFilter; month?: string; match?: boolean; q?: string;
+  renewable?: boolean; dated?: boolean; material?: string; days?: number; type?: TypeFilter; month?: string; match?: boolean; q?: string;
   size?: number; how?: string; elig?: string; state?: string; topic?: string;
   includeNeed?: boolean; hideClosed?: boolean; sort?: Sort;
 };
@@ -56,6 +58,7 @@ export function parseSearch(params: Record<string, string | string[] | undefined
   return {
     ...(days ? { days } : {}),
     ...(material ? { material } : {}),
+    ...(one("renewable") === "1" ? { renewable:true } : {}),
     ...(one("dated") === "1" ? {dated: true} : {}),
     type: type ?? "all", q: one("q").slice(0, 100), match: one("match") === "1",
     month: !days && /^20\d{2}-(0[1-9]|1[0-2])$/.test(one("month")) ? one("month") : "",
@@ -79,6 +82,7 @@ export function searchPath(filters: BrowserInitial) {
   if (filters.days) params.set("days", String(filters.days));
   else if (month) params.set("month", month);
   if (filters.material) params.set("material", filters.material);
+  if (filters.renewable) params.set("renewable", "1");
   if (filters.dated) params.set("dated", "1");
   if (size) params.set("size", String(size));
   if (elig) params.set("elig", elig);
@@ -100,13 +104,13 @@ export function searchText(listing: BrowseListing) {
   const tags = listing.tags.map((tag) => /^(state|region):/.test(tag) ? tag + " " + (stateNames.get(tag.slice(-2)) ?? "") : tag);
   const kind = listing.type === "competition" ? "competition contest" :
     listing.type === "college-program" ? "college merit scholarship" : "outside scholarship";
-  return normalizeSearch([listing.name, listing.provider, kind, "award", listing.value, listing.eligibility, ...tags].join(" "));
+  return normalizeSearch([listing.id, listing.name, listing.provider, kind, "award", listing.value, listing.eligibility, ...tags].join(" "));
 }
 
 /** Singularize common search terms without changing names, surnames or acronyms. */
 const aliases = new Map([
   ["scholarships", "scholarship"], ["competitions", "competition"], ["contests", "contest"],
-  ["essays", "essay"], ["awards", "award"], ["transfers", "transfer"], ["colleges", "college"],
+  ["essays", "essay"], ["awards", "award"], ["transfers", "transfer"], ["colleges", "college"], ["grants", "grant"], ["programs", "program"],
 ]);
 
 export function searchWords(query: string): string[] {

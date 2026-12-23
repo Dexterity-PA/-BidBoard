@@ -1,5 +1,6 @@
+import AwardFinder from "@/components/merit/AwardFinder";
 import Link from "next/link";
-import { Search, ArrowRight, ChevronRight, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette, MapPinned, CalendarDays, Calculator, Landmark, ListChecks, Rss } from "lucide-react";
+import { Folders, ArrowRight, ChevronRight, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette, MapPinned, CalendarDays, Calculator, Landmark, ListChecks } from "lucide-react";
 import Campus from "@/components/merit/Campus";
 import { featuredDeadlineGuide } from "@/lib/merit/blog-discovery";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
@@ -96,12 +97,7 @@ export default function HomePage() {
               <p className="lp-sub">
                 Search {total.toLocaleString("en-US")} college awards, outside scholarships and competitions. Compare deadlines, eligibility and what each award covers.
               </p>
-              <form action="/scholarships" method="get" className="lp-search" role="search">
-                <label htmlFor="lp-q" className="lp-sr">Search scholarships</label>
-                <Search size={21} aria-hidden="true" />
-                <input id="lp-q" name="q" type="search" maxLength={100} className="lp-search-input" placeholder="Award, college or topic" autoComplete="off" />
-                <button type="submit" className="m-btn m-btn-primary lp-search-btn">Search</button>
-              </form>
+              <AwardFinder />
               <div className="lp-actions">
                 <Link href="/scholarships?match=1" className="lp-match">Find my matches <ArrowRight aria-hidden="true" size={17} /></Link>
                 <Link href="/scholarships" className="lp-inline-link">Browse all awards</Link>
@@ -150,7 +146,7 @@ export default function HomePage() {
             ["/scholarships/calendar", "Deadline calendar", "See which awards are due each day.", CalendarDays],
             ["/scholarships/application-planner", "Application planner", "Schedule each step and print a checklist.", ListChecks],
             ["/scholarships/providers", "Providers A–Z", "Find awards by college or sponsor.", Landmark],
-            ["/scholarships/updates", "Recently checked", "See current awards and follow by RSS.", Rss],
+            ["/scholarships/application-kit", "Application kit", "Group materials for up to eight awards.", Folders],
             ["/scholarships/offer-calculator", "Compare college offers", "Calculate costs after scholarships.", Calculator],
           ] as const).map(([href, heading, caption, Icon]) => (
             <Link key={href} href={href} prefetch={false}>
@@ -167,6 +163,7 @@ export default function HomePage() {
               <div>
                 <h2 id="lp-next" className="lp-section-title">Upcoming deadlines</h2>
               </div>
+              <Link href="/scholarships/updates" prefetch={false} className="lp-head-link">Recent checks and RSS</Link>
               <Link href="/scholarships/calendar" className="lp-head-link">
                 Open calendar
               </Link>

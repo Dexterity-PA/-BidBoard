@@ -1,3 +1,4 @@
+import { STATE_GUIDES } from "@/lib/merit/local-guides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +13,7 @@ import { listingDescription, listingTitle, listingStructuredData, pageMetadata, 
 import { getScholarshipTopic, SCHOLARSHIP_TOPICS, TOPIC_BY_TYPE, topicPath } from "@/lib/merit/topics";
 import {
   LISTINGS,
+  stateTags,
   STATUS_LABEL,
   TAG_LABEL,
   TYPE_LABEL,
@@ -83,6 +85,7 @@ export default async function ListingPage({
   const steps = retired ? [] : timelineSteps(l);
   const needs = retired ? [] : requirements(l);
   const more = related(l);
+  const areas = retired ? [] : STATE_GUIDES.filter(g => stateTags(l).includes(g.code));
   const collections = retired ? [] : SCHOLARSHIP_TOPICS.filter((entry) => entry.slug !== topic.slug && entry.includes(l));
   const verification = getVerification(l);
   const freshness = verificationState(verification?.checkedAt);
@@ -150,6 +153,7 @@ export default async function ListingPage({
                   <Link className="m-arrow-link" prefetch={false} href={"/scholarships/application-planner?award=" + l.id}>
                     Plan this application
                   </Link>
+                  <Link className="m-arrow-link" prefetch={false} href={"/scholarships/application-kit?awards=" + l.id}>Start a multi-award kit</Link>
                   <MatchNote record={l} />
                   <SignedIn>
                     <SaveMeritButton slug={l.slug} initiallySaved={saved} />
@@ -258,8 +262,9 @@ export default async function ListingPage({
                 )}
               </dl>
 
-              {collections.length > 0 && (
+              {(collections.length > 0 || areas.length > 0) && (
                 <nav aria-label="Related collections" className="m-collection-actions">
+                  {areas.map(g => <Link key={g.code} href={g.path} prefetch={false} className="lp-inline-link">{g.title}</Link>)}
                   {collections.map((entry) => <Link key={entry.slug} prefetch={false} className="lp-inline-link" href={topicPath(entry.slug)}>{entry.title}</Link>)}
                 </nav>
               )}

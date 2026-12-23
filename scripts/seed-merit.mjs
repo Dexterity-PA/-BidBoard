@@ -15,7 +15,7 @@ import { isFullyVerified, validateVerificationLedger } from "../lib/merit/verifi
 import { coverageFromValue, maxDollarsFromValue } from "../lib/merit/award-value.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FILES = ["colleges-1", "colleges-2", "outside-1", "outside-2", "colleges-3", "states", "outside-3", "colleges-4", "outside-4", "regional", "colleges-5", "outside-5", "regional-2", "outside-6", "regional-3", "winter-2027", "spring-2027", "expanded-2027"];
+const FILES = ["colleges-1", "colleges-2", "outside-1", "outside-2", "colleges-3", "states", "outside-3", "colleges-4", "outside-4", "regional", "colleges-5", "outside-5", "regional-2", "outside-6", "regional-3", "winter-2027", "spring-2027", "expanded-2027", "deadlines-2027"];
 export const SOURCE = "merit-ledger";
 
 export function slugify(s) {

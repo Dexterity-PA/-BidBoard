@@ -1,3 +1,4 @@
+import { STATE_GUIDES } from "@/lib/merit/local-guides";
 import type { MetadataRoute } from "next";
 import { getVerification, LISTINGS } from "@/lib/merit/catalog";
 import { SITE_URL } from "@/lib/merit/seo";
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/scholarships`, lastModified: latestCatalogChange, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/scholarships/directory`, lastModified: latestCatalogChange, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/scholarships/providers`, lastModified: latestCatalogChange },
+    { url: `${siteUrl}/scholarships/application-kit`, lastModified: "2026-12-22" },
     { url: `${siteUrl}/scholarships/application-planner`, lastModified: "2026-12-22" },
     { url: `${siteUrl}/scholarships/updates`, lastModified: latestCatalogChange },
     { url: `${siteUrl}/scholarships/by-state`, lastModified: latestCatalogChange, changeFrequency: "weekly", priority: 0.8 },
@@ -22,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/scholarships/offer-calculator`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/blog`, lastModified: BLOG_UPDATED_AT, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/for-counselors`, lastModified: PLANNER_CHECKED_AT, changeFrequency: "monthly", priority: 0.8 },
+    ...STATE_GUIDES.map(({ path }) => ({ url: siteUrl + path, lastModified: latestCatalogChange })),
     ...GUIDES.map((guide) => ({ url: `${siteUrl}${guidePath(guide.slug)}`, lastModified: guideModifiedAt(guide), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...SCHOLARSHIP_TOPICS.map((topic) => ({
       url: `${siteUrl}${topicPath(topic.slug)}`, lastModified: latestCatalogChange, changeFrequency: "weekly" as const, priority: 0.8,

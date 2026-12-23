@@ -56,6 +56,7 @@ export function SiteFooter() {
           <Link href="/scholarships/directory" prefetch={false}>Full directory</Link>
           <Link href="/scholarships/providers" prefetch={false}>Providers A–Z</Link>
           <Link href="/scholarships/updates" prefetch={false}>Recently checked</Link>
+          <Link href="/scholarships/application-kit" prefetch={false}>Application kit</Link>
           <Link href="/scholarships/application-planner" prefetch={false}>Application planner</Link>
           <Link href="/scholarships/by-state">Scholarships by state</Link>
           <Link href="/scholarships/calendar">Deadline calendar</Link>

@@ -16,6 +16,7 @@ import regional3 from "@/data/merit/regional-3.json";
 import winter from "@/data/merit/winter-2027.json";
 import spring from "@/data/merit/spring-2027.json";
 import expanded from "@/data/merit/expanded-2027.json";
+import deadlines from "@/data/merit/deadlines-2027.json";
 import verificationLedger from "@/data/merit/verification.json";
 import { validateVerificationLedger, type MeritVerification } from "./verification.mjs";
 import { coverageFromValue, maxDollarsFromValue } from "./award-value.mjs";
@@ -43,6 +44,7 @@ const ALL = [
   ...winter,
   ...spring,
   ...expanded,
+  ...deadlines,
 ] as MeritRecord[];
 
 /** Includes retired research records for audit validation; public routes use LISTINGS. */

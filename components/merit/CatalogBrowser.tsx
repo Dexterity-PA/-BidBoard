@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { exportableDate } from "@/lib/merit/award-calendar";
+import { browseIndex, filterRows, sortResults, PAGE_SIZE as PAGE } from "@/lib/merit/browse-results";
 import CalendarDownload from "./CalendarDownload";
 import { Download, Link2, X } from "lucide-react";
 import { downloadResults } from "@/lib/merit/export-results";
@@ -28,7 +28,7 @@ import {
   monthDay,
   stateTags,
 } from "@/lib/merit/listing";
-import { MATERIAL_OPTIONS, ELIG_OPTIONS, HOW_OPTIONS, SIZE_OPTIONS, TYPE_ORDER, DEADLINE_WINDOWS, searchWords, searchText, searchPath, type TypeFilter, type Sort, type TopicOption, type BrowserInitial, type BrowseListing as MeritListing } from "@/lib/merit/search";
+import { MATERIAL_OPTIONS, ELIG_OPTIONS, HOW_OPTIONS, SIZE_OPTIONS, TYPE_ORDER, DEADLINE_WINDOWS, searchPath, type TypeFilter, type Sort, type TopicOption, type BrowserInitial, type BrowseListing as MeritListing } from "@/lib/merit/search";
 import { SITE_URL } from "@/lib/merit/site";
 
 function subscribeToStorage(update: () => void) {
@@ -50,8 +50,9 @@ const TYPE_TAB: Record<TypeFilter, string> = {
 
 export default function CatalogBrowser({
   listings,
-  initial, topics = [], todayUTC,
+  initial, topics = [], todayUTC, pendingCount,
 }: {
+  pendingCount?: number;
   topics?: TopicOption[];
   todayUTC?: string;
   listings: MeritListing[];
@@ -62,6 +63,7 @@ export default function CatalogBrowser({
   const [month, setMonth] = useState(initial.month ?? "");
   const [days, setDays] = useState(initial.days ?? 0);
   const [material, setMaterial] = useState(initial.material ?? "");
+  const [renewable, setRenewable] = useState(initial.renewable ?? false);
   const [dated, setDated] = useState(initial.dated ?? false);
   const [how, setHow] = useState(initial.how ?? "");
   const [size, setSize] = useState(initial.size ?? 0);
@@ -73,7 +75,7 @@ export default function CatalogBrowser({
   const [sort, setSort] = useState<Sort>(initial.sort ?? "deadline");
   const [topic, setTopic] = useState(initial.topic ?? "");
   const [copy, setCopy] = useState<{ url: string; ok: boolean } | null>(null);
-  const sharedUrl = SITE_URL + searchPath({ dated, material, days, q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
+  const sharedUrl = SITE_URL + searchPath({ renewable, dated, material, days, q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
   async function copySearch() {
     try {
       await navigator.clipboard.writeText(sharedUrl);
@@ -82,16 +84,17 @@ export default function CatalogBrowser({
       setCopy({ url: sharedUrl, ok: false });
     }
   }
-  const PAGE = 50;
   const [expanded, setExpanded] = useState<{ rows: MeritListing[]; limit: number } | null>(null);
-  const today = useLocalDate(todayUTC ?? "");
+  const local = useLocalDate(todayUTC ?? "");
+  const pending = pendingCount !== undefined;
+  const today = pending ? todayUTC ?? local : local;
   const saved = useSyncExternalStore(subscribeToStorage, profileSnapshot, () => null);
   const storedProfile = useMemo<Profile | null>(() => saved ? JSON.parse(saved) : null, [saved]);
   // Keep edits in memory when browser storage is unavailable.
   const [editedProfile, setProfile] = useState<Profile | null>();
-  const profile = editedProfile === undefined ? storedProfile : editedProfile;
+  const profile = pending ? null : editedProfile === undefined ? storedProfile : editedProfile;
   const [editingOverride, setEditing] = useState<boolean>();
-  const editing = editingOverride ?? Boolean(initial.match && saved !== null && !profile);
+  const editing = !pending && (editingOverride ?? Boolean(initial.match && saved !== null && !profile));
   const [onlyMatches, setOnlyMatches] = useState(true);
 
   const verdicts = useMemo(() => {
@@ -110,43 +113,16 @@ export default function CatalogBrowser({
     if (month) keys.add(month);
     return Array.from(keys).sort();
   }, [listings, hideClosed, today, month]);
-  const index = useMemo(() => new Map(listings.map((l) => [l.id, searchText(l)])), [listings]);
-  const words = useMemo(() => searchWords(q), [q]);
+  const index = useMemo(() => browseIndex(listings), [listings]);
+  const wanted = MATERIAL_OPTIONS.find(option=>option.value===material);
+  const filteredListings = useMemo(() => filterRows(listings, index, {
+    q, type, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable,
+  }, today), [listings, index, q, type, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable, today]);
 
-  const wanted = MATERIAL_OPTIONS.find(option => option.value === material);
-  const filteredListings = useMemo(() => listings.filter((l) => {
-      if (dated && !exportableDate(l, today)) return false;
-      if (wanted?.value && !wanted.tags.some(tag => l.tags.includes(tag))) return false;
-      if (type !== "all" && l.type !== type) return false;
-      if (!includeNeed && l.status === "mixed-need") return false;
-      if (topic && !l.topics?.includes(topic)) return false;
-      if (size && (l.tier ?? 1) < size) return false;
-      if (how && !l.tags.includes(how)) return false;
-      if (elig && !l.tags.includes(elig)) return false;
-      if (state && !stateTags(l).includes(state)) return false;
-      if (days) {
-        if (!l.deadlineDate || !today) return false;
-        const left = daysUntil(l.deadlineDate, today);
-        if (left < 0 || left >= days) return false;
-      }
-      if (month && !(l.deadlineDate ?? "").startsWith(month)) return false;
-      if (hideClosed && today && l.deadlineDate && !hasUpcomingListedDate(l, today)) return false;
-      return words.every((word) => index.get(l.id)?.includes(word));
-    }), [listings, wanted, dated, type, size, includeNeed, how, elig, state, month, days, hideClosed, today, topic, index, words]);
-
-  const results = useMemo(() => {
-    const out = filteredListings.filter((l) =>
-      !(profile && onlyMatches && verdicts.get(l.id)?.verdict === "no"),
-    );
-    return out.sort((a, b) => {
-      if (sort === "name") return a.name.localeCompare(b.name);
-      const earlierA = today && a.deadlineDate && a.deadlineDate < today ? 1 : 0;
-      const earlierB = today && b.deadlineDate && b.deadlineDate < today ? 1 : 0;
-      const ad = a.deadlineDate ?? "9999";
-      const bd = b.deadlineDate ?? "9999";
-      return earlierA - earlierB || ad.localeCompare(bd) || a.name.localeCompare(b.name);
-    });
-  }, [filteredListings, sort, profile, onlyMatches, verdicts, today]);
+  const results = useMemo(() => sortResults(filteredListings.filter(l =>
+    !(profile && onlyMatches && verdicts.get(l.id)?.verdict === "no")
+  ), today, sort), [filteredListings, sort, profile, onlyMatches, verdicts, today]);
+  const count = pendingCount ?? results.length;
 
   // Start from the first page whenever the result set changes.
   const limit = expanded?.rows === results ? expanded.limit : PAGE;
@@ -164,6 +140,7 @@ export default function CatalogBrowser({
     setMonth("");
     setDays(0);
     setDated(false);
+    setRenewable(false);
     setMaterial("");
     setHow("");
     setSize(0);
@@ -182,6 +159,7 @@ export default function CatalogBrowser({
     { label: how && HOW_OPTIONS.find(o => o.value === how)?.label, clear: () => setHow("") },
     { label: elig && ELIG_OPTIONS.find(o => o.value === elig)?.label, clear: () => setElig("") },
     { label: state && STATES.find(([code]) => state === code)?.[1], clear: () => setState("") },
+    { label: renewable && "Renewable awards", clear: () => setRenewable(false) },
     { label: dated && "Confirmed upcoming dates", clear: () => setDated(false) },
     { label: wanted?.value && wanted.label, clear: () => setMaterial("") },
     { label: includeNeed && "Including merit + need", clear: () => setIncludeNeed(false) },
@@ -189,7 +167,7 @@ export default function CatalogBrowser({
   ].filter(item => item.label);
 
   return (
-    <AwardComparisonProvider listings={listings}>
+    <AwardComparisonProvider listings={listings} pending={pending}>
     <div className="m-browse">
       <aside className="m-filters" aria-label="Filters">
         <div className="m-filter-group">
@@ -336,6 +314,10 @@ export default function CatalogBrowser({
             <span>Confirmed upcoming dates only<small>Source checked within 90 days</small></span>
           </label>
           <label className="m-toggle">
+            <input type="checkbox" checked={renewable} onChange={e=>setRenewable(e.target.checked)} />
+            <span>Renewable awards<small>Review the renewal terms with the provider</small></span>
+          </label>
+          <label className="m-toggle">
             <input type="checkbox" disabled={dated || !!days} checked={dated || !!days || hideClosed} onChange={(e) => setHideClosed(e.target.checked)} />
             <span>Hide awards whose listed dates have passed</span>
           </label>
@@ -416,7 +398,7 @@ export default function CatalogBrowser({
         </div>}
         <div className="m-results-bar">
           <span role="status" aria-atomic="true">
-            {results.length === 1 ? "1 listing" : `${results.length} listings`}
+            {count === 1 ? "1 listing" : `${count} listings`}
             {month && (
               <>
                 {" "}
@@ -447,7 +429,8 @@ export default function CatalogBrowser({
           </span>
           {copy?.url === sharedUrl && !copy.ok && <input className="m-input" readOnly aria-label="Search link" value={sharedUrl} onFocus={(e) => e.target.select()} />}
         </div>
-        {results.length > 0 && <CalendarDownload rows={results} today={today} />}
+        {pending && <p className="m-fine">Loading all awards and filters…</p>}
+        {!pending && results.length > 0 && <CalendarDownload rows={results} today={today} />}
         <AwardComparisonTray />
 
         {results.length === 0 ? (

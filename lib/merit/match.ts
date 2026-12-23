@@ -62,7 +62,7 @@ const CHECK_TAGS: Record<string, string> = {
   "womens-college": "The college's admission policy (women's college)",
   "license-required": "A license",
   athletics: "Playing a sport",
-  "region-restricted": "Living in specific counties or cities",
+  "region-restricted": "Local residence, school or service-area requirements",
   "acceptance-required": "A college acceptance before applying",
   "age-18": "Being 18 or older",
   "college-restricted": "Enrollment at an eligible college or program",
