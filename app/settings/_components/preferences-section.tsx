@@ -93,7 +93,7 @@ export function PreferencesSection({ data, showToast, onSaved, onDirty }: Props)
       <div className="space-y-1">
         <label className="text-sm font-medium text-gray-700">Minimum award amount ($)</label>
         <div className="relative max-w-xs">
-          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400 text-sm">$</span>
+          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-600 text-sm">$</span>
           <input
             type="number"
             min={0}
@@ -178,7 +178,7 @@ export function PreferencesSection({ data, showToast, onSaved, onDirty }: Props)
         >
           {isPending ? "Saving…" : "Save preferences"}
         </button>
-        <p className="text-xs text-gray-400">
+        <p className="text-[13px] text-gray-600">
           Your preferences are saved to your account.
         </p>
       </div>
