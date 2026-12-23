@@ -143,7 +143,7 @@ export function ProfileSection({ data, showToast, onSaved, onDirty }: Props) {
           readOnly
           className={inputCls(false) + " bg-gray-50 text-gray-500 cursor-not-allowed"}
         />
-        <p className="mt-1 text-xs text-gray-400">
+        <p className="mt-1 text-[13px] text-gray-600">
           You can change your email in your sign-in settings.
         </p>
       </Field>
@@ -223,7 +223,7 @@ function Field({
     <div className="space-y-1">
       <label className="text-sm font-medium text-gray-700">{label}</label>
       {children}
-      {error && <p className="text-xs text-red-500">{error}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
     </div>
   );
 }

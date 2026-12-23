@@ -43,7 +43,7 @@ export default async function NotificationsSettingsPage() {
       <p className="text-sm text-gray-500 mb-1">
         Choose which emails you’d like to receive.
       </p>
-      <p className="text-xs text-gray-400 mb-8">
+      <p className="text-[13px] text-gray-600 mb-8">
         Last updated: {formatUpdatedAt(updatedAt)}
       </p>
 
