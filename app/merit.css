@@ -662,6 +662,7 @@
   .m-dl-row .m-panel-date { font-size: 13px; font-weight: 600; color: var(--m-ink); }
 }
 @media (max-width: 380px) {
+  .m-page main .cl-card { padding-inline: 20px; }
   .m-tabs-row { justify-content: space-between; }
   .m-tab { font-size: 13px; padding-inline: 3px; }
 }
