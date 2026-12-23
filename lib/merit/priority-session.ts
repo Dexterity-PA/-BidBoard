@@ -32,6 +32,10 @@ export function restorePlan(raw:string|null, hash:string, available: ReadonlySet
       }));
       p={
         ...(data.revision===revision && Object.keys(byAward).length?{byAward}:{}),
+        ...(saved.finishMore===true?{finishMore:true}:{}),
+        ...(saved.useHistory===true?{useHistory:true}:{}),
+        ...(saved.avoidFees===true?{avoidFees:true}:{}),
+        ...(saved.avoidLetters===true?{avoidLetters:true}:{}),
         scope:typeof saved.scope==="string" && Object.hasOwn(SCOPES,saved.scope)?saved.scope:DEFAULTS.scope,
         goal:typeof saved.goal==="string" && Object.hasOwn(GOALS,saved.goal)?saved.goal:DEFAULTS.goal,
         stage:typeof saved.stage==="string" && Object.hasOwn(STAGES,saved.stage)?saved.stage:DEFAULTS.stage,

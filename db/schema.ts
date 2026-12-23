@@ -11,6 +11,8 @@ import {
   uniqueIndex,
   index,
   customType,
+  primaryKey,
+  check,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
@@ -370,3 +372,27 @@ export * from "./newsletter-schema";
 export * from "./analytics-schema";
 
 export * from "./operational-schema";
+
+// Only explicit account contributions go here. A tracker status or a local
+// timer does not create a report. Corrections replace the same contribution.
+export const scholarshipOutcomes = pgTable("scholarship_outcomes", {
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  awardId: text("award_id").notNull(),
+  baselineMinutes: integer("baseline_minutes"),
+  baselineKind: text("baseline_kind").$type<"estimate" | "logged" | "timed">().notNull(),
+  seconds: integer("seconds").notNull(),
+  method: text("method").$type<"timer" | "manual" | "mixed">().notNull(),
+  status: text("status").$type<"submitted" | "won" | "lost">().notNull(),
+  amount: integer("amount"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  primaryKey({ columns: [t.userId, t.awardId] }),
+  check("outcome_award", sql`${t.awardId} ~ '^[A-Z][0-9]{1,9}[A-Z]?$'`),
+  check("outcome_seconds", sql`${t.seconds} BETWEEN 0 AND 360000`),
+  check("outcome_baseline", sql`${t.baselineMinutes} IS NULL OR (${t.seconds} > 0 AND ${t.baselineMinutes} BETWEEN 1 AND 6000)`),
+  check("outcome_kind", sql`${t.baselineKind} IN ('estimate', 'logged', 'timed')`),
+  check("outcome_method", sql`${t.method} IN ('timer', 'manual', 'mixed')`),
+  check("outcome_status", sql`${t.status} IN ('submitted', 'won', 'lost')`),
+  check("outcome_amount", sql`${t.amount} IS NULL OR (${t.status} = 'won' AND ${t.amount} BETWEEN 1 AND 1000000)`),
+]);

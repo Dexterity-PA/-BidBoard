@@ -668,5 +668,1664 @@
       "O1600"
     ],
     "check": "Are you an Arlington Public Schools senior in Virginia or an Arlington resident with a diploma or GED?"
+  },
+  {
+    "ids": [
+      "P016"
+    ],
+    "check": "Are you at least 14, a legal U.S. state or D.C. resident and on track to enroll by fall 2031?"
+  },
+  {
+    "ids": [
+      "P015"
+    ],
+    "check": "Can you fit all ten reasons into 250 words total in a single unpublished entry?"
+  },
+  {
+    "ids": [
+      "P020"
+    ],
+    "check": "Is your response about a meaningful gift unpublished and ready for a single 250-word submission?"
+  },
+  {
+    "ids": [
+      "P099"
+    ],
+    "check": "Do you meet the age and U.S. residency rules, and can you tell your funny story in 250 words or fewer?"
+  },
+  {
+    "ids": [
+      "P098"
+    ],
+    "check": "Can you explain your ice cream choice in 250 English words and meet the age and residency rules?"
+  },
+  {
+    "ids": [
+      "O1068"
+    ],
+    "check": "Would you study humanities at the University of Mary? The tuition prize applies there."
+  },
+  {
+    "ids": [
+      "O1050"
+    ],
+    "check": "Can you combine up to two poems in one file and supply the required school and instructor details?"
+  },
+  {
+    "ids": [
+      "O1055"
+    ],
+    "check": "Have you entered the Stossel essay contest this cycle? The sponsor allows only one of these two contests."
+  },
+  {
+    "ids": [
+      "O1052"
+    ],
+    "check": "Can you annotate at least five sources for your poem from a front-line soldier’s perspective?"
+  },
+  {
+    "ids": [
+      "P172"
+    ],
+    "check": "Can you make your own 16-by-20-inch poster, including any mat, without AI-generated artwork?"
+  },
+  {
+    "ids": [
+      "O1064"
+    ],
+    "check": "Is your entry unpublished and new to the affiliated contests? Digital art and photography are excluded."
+  },
+  {
+    "ids": [
+      "O1424"
+    ],
+    "check": "Can you deliver a vertical 11-by-17-inch, 300 dpi CMYK PDF with the required logo and QR code?"
+  },
+  {
+    "ids": [
+      "O757"
+    ],
+    "check": "Is your photo from the past two years, new to this contest and cleared by everyone identifiable in it?"
+  },
+  {
+    "ids": [
+      "O830"
+    ],
+    "check": "Can you present one energy project to judges with a three-minute talk and a poster up to three by four feet?"
+  },
+  {
+    "ids": [
+      "P108"
+    ],
+    "check": "Can an adult sponsor your original 2026–27 work on environmental disinformation before you start college?"
+  },
+  {
+    "ids": [
+      "O756"
+    ],
+    "check": "Will you still be in high school on January 31, 2027, and can you provide an academic referee’s email?"
+  },
+  {
+    "ids": [
+      "P081"
+    ],
+    "check": "Can you cover the $10 fee? Previous national winners and international students cannot enter."
+  },
+  {
+    "ids": [
+      "P109"
+    ],
+    "check": "Can a teacher sponsor you, and can you take two progress photos as you make the artwork by hand?"
+  },
+  {
+    "ids": [
+      "O745"
+    ],
+    "check": "Can you connect Ford’s example to your own service in 500–750 words and list your teacher on the title page?"
+  },
+  {
+    "ids": [
+      "O835"
+    ],
+    "check": "Can a faculty sponsor sign your manufacturing design submission while you’re enrolled full time through spring 2027?"
+  },
+  {
+    "ids": [
+      "O1416"
+    ],
+    "check": "Can you anonymize your essay and fit the text and notes within 30 double-spaced pages?"
+  },
+  {
+    "ids": [
+      "O828"
+    ],
+    "check": "Do you have adult support and U.S. citizenship, and did you place outside the top three or skip the fall event?"
+  },
+  {
+    "ids": [
+      "P149"
+    ],
+    "check": "Does everyone on your team qualify by age and location and have permission from a parent or guardian?"
+  },
+  {
+    "ids": [
+      "O836"
+    ],
+    "check": "Does your design put a community in orbit? Check whether you need a waiver for the $15 fee."
+  },
+  {
+    "ids": [
+      "P451"
+    ],
+    "check": "Do you have art created this school year and time to get a parent or guardian’s signature?"
+  },
+  {
+    "ids": [
+      "O1051"
+    ],
+    "check": "Is this your own unpublished essay, written without AI and never submitted for publication elsewhere?"
+  },
+  {
+    "ids": [
+      "O1054"
+    ],
+    "check": "Can an adult advise you as you use the center’s testimony and map plus at least three other sources?"
+  },
+  {
+    "ids": [
+      "O1069"
+    ],
+    "check": "Can you support a 750–1,000 word English essay about genocide or human rights with academic research?"
+  },
+  {
+    "ids": [
+      "O743"
+    ],
+    "check": "Did you choose someone from the approved directory and take photos of your work in progress?"
+  },
+  {
+    "ids": [
+      "P092"
+    ],
+    "check": "Are you 14–19 at entry and eligible to win in this category under the repeat-winner limit?"
+  },
+  {
+    "ids": [
+      "P150"
+    ],
+    "check": "Have you entered the Stossel AI Challenge this cycle? That rules out the essay contest for 2026–27."
+  },
+  {
+    "ids": [
+      "O1067"
+    ],
+    "check": "Can you attend Montreat’s April 26 festival? Only participating high school juniors and seniors qualify."
+  },
+  {
+    "ids": [
+      "O1053"
+    ],
+    "check": "Can your essay cover at least two continents and two centuries within 1,000–1,500 words?"
+  },
+  {
+    "ids": [
+      "O1062"
+    ],
+    "check": "Will you be enrolled in a college degree program when you submit your research on live oral storytelling?"
+  },
+  {
+    "ids": [
+      "O748"
+    ],
+    "check": "Can a teacher submit your original 2026–27 career skills video and required forms?"
+  },
+  {
+    "ids": [
+      "O824"
+    ],
+    "check": "Do you have a research project you can explain to a general audience with just one static slide?"
+  },
+  {
+    "ids": [
+      "O826"
+    ],
+    "check": "Does your software startup meet the formation date and funding rules, and do all founders meet enrollment requirements?"
+  },
+  {
+    "ids": [
+      "O1056"
+    ],
+    "check": "If you worked with classmates, who will be the named entrant? Only that student can receive the prize."
+  },
+  {
+    "ids": [
+      "O1057"
+    ],
+    "check": "Do you attend a Mercy school or participate in an affiliated ministry, and have consent if under 18?"
+  },
+  {
+    "ids": [
+      "O1060"
+    ],
+    "check": "Could you present in person at UVM on April 13, 2027, if selected? Tuition funding requires admission."
+  },
+  {
+    "ids": [
+      "O823"
+    ],
+    "check": "Are you in grades 9–11 this year and able to cover the nonrefundable $25 fee?"
+  },
+  {
+    "ids": [
+      "O834"
+    ],
+    "check": "Are you in the final two years of an accredited engineering bachelor’s program during 2026–27?"
+  },
+  {
+    "ids": [
+      "P402"
+    ],
+    "check": "Are you 19 or younger on January 1, 2027, and can you cover the $150 fee? Check the judges’ student exclusions."
+  },
+  {
+    "ids": [
+      "O1418"
+    ],
+    "check": "Are you still in high school when applying, with your video, repertoire list and $50 fee ready?"
+  },
+  {
+    "ids": [
+      "O1425"
+    ],
+    "check": "Can your teacher include your individual design in their ten entries for Massachusetts?"
+  },
+  {
+    "ids": [
+      "O1402"
+    ],
+    "check": "Do you live in Montgomery County, Maryland, or in D.C. ZIP code 20015 or 20016? School location alone is insufficient."
+  },
+  {
+    "ids": [
+      "O1400"
+    ],
+    "check": "Do you attend an eligible Georgia or Alabama school or Columbus State, and can you remove identifying details?"
+  },
+  {
+    "ids": [
+      "O1066"
+    ],
+    "check": "Do you qualify through a Louisiana high school or GED program? Seniors must start college in fall 2027."
+  },
+  {
+    "ids": [
+      "O1422"
+    ],
+    "check": "Is your college on an eligible membership or survey list, and can you travel to Austin for the presentation?"
+  },
+  {
+    "ids": [
+      "O1403"
+    ],
+    "check": "Do you live or study in D.C. or Montgomery County, Maryland, and have an unpublished poem of 21 lines or fewer?"
+  },
+  {
+    "ids": [
+      "O1401"
+    ],
+    "check": "Do you live or study in D.C. or Montgomery County, Maryland, with an original essay written without AI help?"
+  },
+  {
+    "ids": [
+      "P029"
+    ],
+    "check": "Can a nominating teacher review your anonymous essay, and do you have at least five sources?"
+  },
+  {
+    "ids": [
+      "P144"
+    ],
+    "check": "Can a coach aged 21 or older register and submit for a team of two to four eligible students?"
+  },
+  {
+    "ids": [
+      "O827"
+    ],
+    "check": "Can your whole team travel to Sacramento on March 19, 2027, and name a parent, teacher or mentor as advisor?"
+  },
+  {
+    "ids": [
+      "O1423"
+    ],
+    "check": "Can both you and the college employee you write about attend the Austin conference?"
+  },
+  {
+    "ids": [
+      "O1063"
+    ],
+    "check": "Will you be enrolled at Arizona State, Northern Arizona or the University of Arizona when you submit?"
+  },
+  {
+    "ids": [
+      "P087"
+    ],
+    "check": "Did you carry out the service project during the qualifying period and document the work and permissions?"
+  },
+  {
+    "ids": [
+      "O820"
+    ],
+    "check": "Can you assemble three or four students from the same eligible group and find an affiliated coach?"
+  },
+  {
+    "ids": [
+      "O821"
+    ],
+    "check": "Can four eligible teammates take a supervised 35-minute test together after coach approval?"
+  },
+  {
+    "ids": [
+      "O822"
+    ],
+    "check": "Can your institution’s advisor register the team and arrange payment of the nonrefundable $100 fee?"
+  },
+  {
+    "ids": [
+      "O1059"
+    ],
+    "check": "Are you in grades 10–12 in Connecticut, and did you choose a work on the museum’s approved list?"
+  },
+  {
+    "ids": [
+      "O1419"
+    ],
+    "check": "Do you live within 50 miles of D.C. and have a memorized program that fits the repertoire rules?"
+  },
+  {
+    "ids": [
+      "P330"
+    ],
+    "check": "Can you document NFMC Junior membership and submit a separate unlisted performance link for each piece?"
+  },
+  {
+    "ids": [
+      "P334"
+    ],
+    "check": "Are you 12–18 by the deadline and ready to play viola works from at least two contrasting periods?"
+  },
+  {
+    "ids": [
+      "P336"
+    ],
+    "check": "Can you record 10–15 minutes of memorized solo piano from contrasting periods including an American work?"
+  },
+  {
+    "ids": [
+      "O837"
+    ],
+    "check": "Does your team of four or five include at least two first- or second-year undergraduates? Ask about matching if needed."
+  },
+  {
+    "ids": [
+      "O746"
+    ],
+    "check": "Has your school already selected its one essay? Check before writing the full 1,000–2,500 words."
+  },
+  {
+    "ids": [
+      "P332"
+    ],
+    "check": "Can you mail the signed form with the original manuscript and six legible copies by the postmark cutoff?"
+  },
+  {
+    "ids": [
+      "O832"
+    ],
+    "check": "Does your student-owned venture meet the sales and funding caps, and have you identified a faculty mentor?"
+  },
+  {
+    "ids": [
+      "P030"
+    ],
+    "check": "Can you include relevant C-SPAN clips and contrasting viewpoints in a five- to six-minute documentary?"
+  },
+  {
+    "ids": [
+      "O1421"
+    ],
+    "check": "Do you live in Montgomery County, Maryland, and can your group fit the required hotline details into 50–60 seconds?"
+  },
+  {
+    "ids": [
+      "O1058"
+    ],
+    "check": "Are you a Virginia resident in grades 9–12 with a safety video under two minutes and the required permissions?"
+  },
+  {
+    "ids": [
+      "P148"
+    ],
+    "check": "Can you form a team of two to four high school students aged 14–18 with an advisor aged 21 or older?"
+  },
+  {
+    "ids": [
+      "P130"
+    ],
+    "check": "Can everyone register and complete the Blue Ocean Mini-Course before submitting the pitch video?"
+  },
+  {
+    "ids": [
+      "O744"
+    ],
+    "check": "Will you be 14–22 on February 28, 2027, with a U.S. connection through school or residence?"
+  },
+  {
+    "ids": [
+      "O1061"
+    ],
+    "check": "Does your county qualify, and can your team of up to three record a two- to three-minute funding pitch?"
+  },
+  {
+    "ids": [
+      "O1420"
+    ],
+    "check": "Do you study with a private music teacher and live or study music in one of the five eligible states?"
+  },
+  {
+    "ids": [
+      "O831"
+    ],
+    "check": "Can three to five undergraduates document current SAME membership and an eligible technical project?"
+  },
+  {
+    "ids": [
+      "O833"
+    ],
+    "check": "Is the combined total of lifetime sales, funding, grants and awards below $2 million?"
+  },
+  {
+    "ids": [
+      "P335"
+    ],
+    "check": "Can you arrange live piano accompaniment for an unedited vocal performance from memory?"
+  },
+  {
+    "ids": [
+      "P086"
+    ],
+    "check": "Are you 19 or younger and attending high school in one of the 48 contiguous states or D.C.?"
+  },
+  {
+    "ids": [
+      "P337"
+    ],
+    "check": "Do you have music school acceptance, two recommendations and a recording with orchestra or second piano?"
+  },
+  {
+    "ids": [
+      "P333"
+    ],
+    "check": "Can your teacher recommend you and help verify the 10- to 15-minute cello or bass performance?"
+  },
+  {
+    "ids": [
+      "O747"
+    ],
+    "check": "Can you submit one unpublished poem of 10–50 lines when entries open? The contest closes at 1,000 poems."
+  },
+  {
+    "ids": [
+      "O825"
+    ],
+    "check": "Can you show qualifying enrollment and submit your original Swift app offline within the 500 MB zip limit?"
+  },
+  {
+    "ids": [
+      "O1065"
+    ],
+    "check": "Do you both live and attend school in Mississippi? Mailed entries also need a signed parent or guardian form."
+  },
+  {
+    "ids": [
+      "O1417"
+    ],
+    "check": "Is your home in one of the Ninth Circuit’s listed states or territories, and do you meet the court family rules?"
+  },
+  {
+    "ids": [
+      "P014",
+      "P021",
+      "P096"
+    ],
+    "check": "Are you in grades 10–12, in college or starting within a year, with plans for an accredited U.S. program?"
+  },
+  {
+    "ids": [
+      "P651"
+    ],
+    "check": "Are you a U.S. citizen in grade 11, grade 12 or college with at least a 2.5 GPA?"
+  },
+  {
+    "ids": [
+      "P127"
+    ],
+    "check": "Are you enrolled at an accredited U.S. university or a senior who already has university acceptance?"
+  },
+  {
+    "ids": [
+      "P648",
+      "P649"
+    ],
+    "check": "Do you attend or plan to enter an accredited U.S. college or university, and can you answer in one paragraph?"
+  },
+  {
+    "ids": [
+      "P447"
+    ],
+    "check": "Will you graduate in winter 2026 or spring 2027 and start full-time study at an accredited four-year school?"
+  },
+  {
+    "ids": [
+      "P019"
+    ],
+    "check": "Can you meet the 2.5 GPA requirement and explain a specific act of kindness in 150 words or fewer?"
+  },
+  {
+    "ids": [
+      "P091"
+    ],
+    "check": "Can you describe your service in 150 words and provide a transcript and enrollment proof if selected?"
+  },
+  {
+    "ids": [
+      "O2583"
+    ],
+    "check": "Can you put your essay in the email body and attach only your résumé as a PDF?"
+  },
+  {
+    "ids": [
+      "P093"
+    ],
+    "check": "Are you a high school junior or senior or already registered at an accredited postsecondary institution?"
+  },
+  {
+    "ids": [
+      "O2572"
+    ],
+    "check": "Will you graduate in 2027 and start college or career training that fall? Pick a project from the past two years."
+  },
+  {
+    "ids": [
+      "O2569"
+    ],
+    "check": "Do you meet the U.S. citizenship or permanent residence rule and have a Scholarships360 account for Quick Apply?"
+  },
+  {
+    "ids": [
+      "O2570"
+    ],
+    "check": "Are you a U.S. citizen or permanent resident with an original creative piece of 250 words or fewer?"
+  },
+  {
+    "ids": [
+      "O2560"
+    ],
+    "check": "Do you have the signed form, unofficial transcript and résumé ready as PDFs for one email?"
+  },
+  {
+    "ids": [
+      "O2566"
+    ],
+    "check": "Do you have 2027–28 admission or enrollment and a 3.0 GPA? Incoming freshmen use high school grades."
+  },
+  {
+    "ids": [
+      "O2565"
+    ],
+    "check": "Can you identify a local road hazard to improve and include a parent or guardian contact if under 18?"
+  },
+  {
+    "ids": [
+      "O2563"
+    ],
+    "check": "Do you have a recent unofficial transcript and PDF résumé for the email with your 800–1,000 word essay?"
+  },
+  {
+    "ids": [
+      "O791"
+    ],
+    "check": "Can you get at least one recommendation and show a 3.0 unweighted GPA for the 2027 graduating class?"
+  },
+  {
+    "ids": [
+      "O2528"
+    ],
+    "check": "Have you completed a semester in a vertical flight field? Undergraduates need a term remaining after May 2027."
+  },
+  {
+    "ids": [
+      "O2005"
+    ],
+    "check": "Are you a firefighter’s child or spouse, with their department and service information available?"
+  },
+  {
+    "ids": [
+      "O1902"
+    ],
+    "check": "Does your parent’s Riley County Police Department employment qualify, and will you take at least 12 credits?"
+  },
+  {
+    "ids": [
+      "P125"
+    ],
+    "check": "Do you have university enrollment or acceptance and a design or craftsmanship example for the 300-word essay?"
+  },
+  {
+    "ids": [
+      "P126"
+    ],
+    "check": "Can you connect your own experience or career plans to supporting people with medical hair loss?"
+  },
+  {
+    "ids": [
+      "O1202"
+    ],
+    "check": "Were you, or will you be, a ward of Arizona or in tribal foster care there on your 18th birthday?"
+  },
+  {
+    "ids": [
+      "O2575"
+    ],
+    "check": "Will you study an eligible subject full time and be able to provide the required redacted tax pages?"
+  },
+  {
+    "ids": [
+      "O2573"
+    ],
+    "check": "Are you a U.S. citizen or permanent resident attending community college or planning to start after senior year?"
+  },
+  {
+    "ids": [
+      "O1150"
+    ],
+    "check": "Can you document local conservation work and arrange two recommendations while meeting the age range of 17–20?"
+  },
+  {
+    "ids": [
+      "O797"
+    ],
+    "check": "Are you or a parent an NCGA member? Previous recipients cannot reapply."
+  },
+  {
+    "ids": [
+      "P128"
+    ],
+    "check": "Are you at least 17 and able to explain how a significant challenge affected your education?"
+  },
+  {
+    "ids": [
+      "O1256"
+    ],
+    "check": "Do you qualify through veteran or spouse status, or through the membership route with 2027 dues paid?"
+  },
+  {
+    "ids": [
+      "O1151"
+    ],
+    "check": "Can you document animal protection work and ask someone outside your family who knows your efforts to recommend you?"
+  },
+  {
+    "ids": [
+      "O1209"
+    ],
+    "check": "Can your physician sign the required verification form before your application is due?"
+  },
+  {
+    "ids": [
+      "O2590"
+    ],
+    "check": "Can you submit your résumé, essay and transcript together? Seniors can substitute college acceptance proof."
+  },
+  {
+    "ids": [
+      "O2543"
+    ],
+    "check": "Can you show financial need and connect your fall STEM plans to an interest in aerospace?"
+  },
+  {
+    "ids": [
+      "O2571"
+    ],
+    "check": "Do you meet the sponsor’s eligibility rules for Black students with U.S. citizenship or permanent residence?"
+  },
+  {
+    "ids": [
+      "O2555"
+    ],
+    "check": "Is your unrounded GPA at least 3.75 at a school with an active Phi Kappa Phi chapter?"
+  },
+  {
+    "ids": [
+      "O916"
+    ],
+    "check": "Are you an SRT customer with seven semesters of transcripts and a recommendation from a nonrelative?"
+  },
+  {
+    "ids": [
+      "P642"
+    ],
+    "check": "Is your chemistry major eligible, and can you get your FAFSA Submission Summary and a recommendation?"
+  },
+  {
+    "ids": [
+      "O2593"
+    ],
+    "check": "Can you document qualifying enrollment and write about the effects of injury on individuals and families?"
+  },
+  {
+    "ids": [
+      "O1909"
+    ],
+    "check": "Will you enter your junior or senior year in a BSN program with a 3.0 college GPA and two recommendations?"
+  },
+  {
+    "ids": [
+      "O1411"
+    ],
+    "check": "Can you provide journalism samples and write a distinct essay on the perspective you would bring to reporting?"
+  },
+  {
+    "ids": [
+      "O1412"
+    ],
+    "check": "Can reviewers open your work samples, and does your essay explain how you chose journalism?"
+  },
+  {
+    "ids": [
+      "O2559"
+    ],
+    "check": "Are you in grades 9–11 and able to give a concrete example of initiative or analytical thinking?"
+  },
+  {
+    "ids": [
+      "O1529"
+    ],
+    "check": "Does your program or connection to the automotive aftermarket qualify under the full-time study rules?"
+  },
+  {
+    "ids": [
+      "O1533"
+    ],
+    "check": "Will you study an eligible automotive field full time, with transcripts and a reference letter ready?"
+  },
+  {
+    "ids": [
+      "P094"
+    ],
+    "check": "Can you explain how playing a sport affected you in a 500–1,000 word essay written without generative AI?"
+  },
+  {
+    "ids": [
+      "O2584"
+    ],
+    "check": "Are you at least 18 with a law school plan and enrollment or acceptance evidence for an eligible school?"
+  },
+  {
+    "ids": [
+      "O900"
+    ],
+    "check": "Do you have an eligible maintenance training or business aviation role and a signed recommendation?"
+  },
+  {
+    "ids": [
+      "P319"
+    ],
+    "check": "Does your planned atmospheric, oceanic or hydrologic science program qualify? Marine biology is excluded."
+  },
+  {
+    "ids": [
+      "O1917"
+    ],
+    "check": "Are you a Botkins High School senior on the track or cross country team?"
+  },
+  {
+    "ids": [
+      "O1426"
+    ],
+    "check": "Will you study textile design or a related field as a U.S. undergraduate with at least a 3.0 GPA?"
+  },
+  {
+    "ids": [
+      "O1519"
+    ],
+    "check": "Can you document enrollment in an eligible trade and request two letters plus an official transcript?"
+  },
+  {
+    "ids": [
+      "O1531"
+    ],
+    "check": "Are you enrolled full time in collision repair training, with an instructor willing to provide a reference?"
+  },
+  {
+    "ids": [
+      "O1527"
+    ],
+    "check": "Does your full-time college or automotive technician program meet the accreditation rules?"
+  },
+  {
+    "ids": [
+      "O1532"
+    ],
+    "check": "Are you already enrolled full time at an eligible school and planning an automotive aftermarket career?"
+  },
+  {
+    "ids": [
+      "O1534"
+    ],
+    "check": "Does your college or certified technician training qualify for the automotive aftermarket career route?"
+  },
+  {
+    "ids": [
+      "O2587"
+    ],
+    "check": "Are you enrolled in a qualifying program and free of employee, family or household conflicts with the firm?"
+  },
+  {
+    "ids": [
+      "O1906"
+    ],
+    "check": "Are you graduating from Allen Village School in Kansas City, Missouri, with a cumulative 3.0 GPA?"
+  },
+  {
+    "ids": [
+      "O1213"
+    ],
+    "check": "Which one of the OAR applications fits your fall and spring program and enrollment plans?"
+  },
+  {
+    "ids": [
+      "O2586"
+    ],
+    "check": "Can you show spring 2027 enrollment at an eligible school and at least a 3.0 cumulative GPA?"
+  },
+  {
+    "ids": [
+      "O2567"
+    ],
+    "check": "Do you have the required program acceptance letter and time to request a certified transcript?"
+  },
+  {
+    "ids": [
+      "O2589"
+    ],
+    "check": "Can you describe a disability rights effort involving you or a loved one and what you learned?"
+  },
+  {
+    "ids": [
+      "O2561"
+    ],
+    "check": "Will you be enrolled for fall 2027 and taking at least 12 credit hours when awards are issued?"
+  },
+  {
+    "ids": [
+      "O2585"
+    ],
+    "check": "Can you support a 750–1,000 word essay on a long-term goal with your résumé and current transcript?"
+  },
+  {
+    "ids": [
+      "O1251"
+    ],
+    "check": "Will you have stopped serving or drilling by July 2027 and have proof of honorable service?"
+  },
+  {
+    "ids": [
+      "O2574"
+    ],
+    "check": "Are you pursuing your first associate or bachelor’s degree and planning full-time study throughout 2027–28?"
+  },
+  {
+    "ids": [
+      "O1208"
+    ],
+    "check": "Will you meet the age, documented learning difference and nonprofit school requirements in 2027–28?"
+  },
+  {
+    "ids": [
+      "O1206"
+    ],
+    "check": "Do you meet the first-generation rule and enter your first or final undergraduate year in fall 2027?"
+  },
+  {
+    "ids": [
+      "O1914"
+    ],
+    "check": "Are you a Shelby County, Ohio senior pursuing an ABET-accredited engineering bachelor’s degree?"
+  },
+  {
+    "ids": [
+      "O1912"
+    ],
+    "check": "Did you graduate from a Greater Kansas City high school, and will you continue studying your instrument?"
+  },
+  {
+    "ids": [
+      "P046"
+    ],
+    "check": "Will you graduate in spring 2027 with a record of promoting veganism at school or in your community?"
+  },
+  {
+    "ids": [
+      "O2580"
+    ],
+    "check": "Are you a rising junior, and do you or a parent you depend on work full time in promotional products?"
+  },
+  {
+    "ids": [
+      "O1904"
+    ],
+    "check": "Are you a public school senior in one of the four Missouri counties with an unweighted GPA of at least 3.7?"
+  },
+  {
+    "ids": [
+      "O2568"
+    ],
+    "check": "Do you meet the nontraditional student criteria and have a cumulative GPA of at least 3.5?"
+  },
+  {
+    "ids": [
+      "O1907"
+    ],
+    "check": "Do your high school county and personal or family circumstances meet the Kilgore requirements?"
+  },
+  {
+    "ids": [
+      "O1526"
+    ],
+    "check": "Is your collision repair training full time at an eligible college or ASE-accredited technician program?"
+  },
+  {
+    "ids": [
+      "O1908"
+    ],
+    "check": "Are you a senior track and field athlete at one of the five eligible Olathe high schools?"
+  },
+  {
+    "ids": [
+      "O1700"
+    ],
+    "check": "Can you meet the 3.0 GPA threshold and qualify through healthcare studies or the personal challenge route?"
+  },
+  {
+    "ids": [
+      "O2592"
+    ],
+    "check": "Can you give two or three examples of abilities your education developed that tests and grades miss?"
+  },
+  {
+    "ids": [
+      "O2591"
+    ],
+    "check": "Can you document enrollment and give specific examples of how your hometown brings people together?"
+  },
+  {
+    "ids": [
+      "O1153"
+    ],
+    "check": "Does your year in an accredited forestry or wood science program qualify for one award or both?"
+  },
+  {
+    "ids": [
+      "O1903"
+    ],
+    "check": "Did you wrestle or run cross country or track at Manhattan High School in Kansas?"
+  },
+  {
+    "ids": [
+      "O1913"
+    ],
+    "check": "Are you a legal dependent of an Auto-Owners Insurance Group employee? Affiliate employees are excluded."
+  },
+  {
+    "ids": [
+      "O1517"
+    ],
+    "check": "Will you be 16–28 in January 2027 and training in an eligible trade at a trade school or community college?"
+  },
+  {
+    "ids": [
+      "O1415"
+    ],
+    "check": "Will you be a college junior or senior next year with sports reporting samples and a career plan in sports writing?"
+  },
+  {
+    "ids": [
+      "O1413"
+    ],
+    "check": "Are you attending or applying to a broadcast journalism program at an accredited U.S. university or community college?"
+  },
+  {
+    "ids": [
+      "P545"
+    ],
+    "check": "Does your accredited program lead to an AMT-certified field, and can you get two letters of reference?"
+  },
+  {
+    "ids": [
+      "O792"
+    ],
+    "check": "Is your trade, technical or apprenticeship program accredited, state-approved or recognized by industry?"
+  },
+  {
+    "ids": [
+      "O2594"
+    ],
+    "check": "Do you meet the family circumstances and enrollment rules, with a 3.0 GPA and a current transcript?"
+  },
+  {
+    "ids": [
+      "O2527"
+    ],
+    "check": "Can you document tribal enrollment or descent and meet the credit requirement for your degree level?"
+  },
+  {
+    "ids": [
+      "O1905"
+    ],
+    "check": "Is your school eligible? The Excelsior Springs recipient must plan to major in music."
+  },
+  {
+    "ids": [
+      "O2012"
+    ],
+    "check": "Do you qualify through veteran service or family ties, and can an Ohio Auxiliary unit sponsor you?"
+  },
+  {
+    "ids": [
+      "O1404"
+    ],
+    "check": "Will you graduate in 2028 and be free to attend the entire June 20–25, 2027 journalism conference in person?"
+  },
+  {
+    "ids": [
+      "O1414"
+    ],
+    "check": "Do you meet the requirements for college students of color aged 18 or older in their third or fourth year?"
+  },
+  {
+    "ids": [
+      "O1253"
+    ],
+    "check": "Does your parent or guardian’s active first responder role qualify, and do you have college acceptance?"
+  },
+  {
+    "ids": [
+      "O2003"
+    ],
+    "check": "Which Illinois State Police award route fits your family or career plans? Check its dependency rules first."
+  },
+  {
+    "ids": [
+      "P338"
+    ],
+    "check": "Can your teacher select you as their one applicant, and do both prior exam scores reach the 75th percentile?"
+  },
+  {
+    "ids": [
+      "O1530"
+    ],
+    "check": "Can a NACAT instructor nominate you for your automotive technology or repair studies?"
+  },
+  {
+    "ids": [
+      "C950"
+    ],
+    "check": "Can you use your York admission login to submit the Honors research proposal and discuss it with a reviewer?"
+  },
+  {
+    "ids": [
+      "C014"
+    ],
+    "check": "Are you admitted to Georgia Southern and applying separately to Honors by its January 15 priority date?"
+  },
+  {
+    "ids": [
+      "C1625"
+    ],
+    "check": "Do you have the Dean’s Transfer Scholarship and at least 30 credits, with an associate degree due before enrollment?"
+  },
+  {
+    "ids": [
+      "C728"
+    ],
+    "check": "Will you enter as a first-year student and be able to interview in person if selected? Ask about travel help."
+  },
+  {
+    "ids": [
+      "C1704"
+    ],
+    "check": "Can you live on campus throughout your degree? The GPA threshold rises to 3.75 for test-optional applicants."
+  },
+  {
+    "ids": [
+      "C332"
+    ],
+    "check": "Have you applied for admission to the relevant Bucknell college? That application covers the scholarship review."
+  },
+  {
+    "ids": [
+      "C2021"
+    ],
+    "check": "Is Environmental and Sustainability Studies or Climate Science already your declared major at UNC?"
+  },
+  {
+    "ids": [
+      "C956"
+    ],
+    "check": "Can you complete Drexel admission by January 15 for Regular Decision and the FIRST supplement by February 1?"
+  },
+  {
+    "ids": [
+      "C1705"
+    ],
+    "check": "Are you an admitted first-year student from Ohio with a qualifying science, computing or health major?"
+  },
+  {
+    "ids": [
+      "C1609"
+    ],
+    "check": "Will you take at least 12 undergraduate credits per semester at Saint Mary’s in Indiana?"
+  },
+  {
+    "ids": [
+      "C686"
+    ],
+    "check": "Are you a nonresident National Merit Finalist who can designate FIU as first choice by May 1?"
+  },
+  {
+    "ids": [
+      "C732"
+    ],
+    "check": "Can you file FIRST before your admission cutoff? Early Decision II uses January 1 and Regular Decision uses January 15."
+  },
+  {
+    "ids": [
+      "C1071",
+      "C1072",
+      "C1073"
+    ],
+    "check": "Can you complete both TWU scholarship forms and attend the February 5–6 interviews in Denton if invited?"
+  },
+  {
+    "ids": [
+      "C1628"
+    ],
+    "check": "Is your home within 60 miles of campus, and do you plan to pursue one of the four listed majors?"
+  },
+  {
+    "ids": [
+      "C2001"
+    ],
+    "check": "Does UCCS list electrical engineering as your major, with a GPA of at least 3.0?"
+  },
+  {
+    "ids": [
+      "C2009"
+    ],
+    "check": "Does your declared engineering college major match one of the five UCCS programs listed for this award?"
+  },
+  {
+    "ids": [
+      "C1725"
+    ],
+    "check": "Does your high school GPA meet 93 on Nazareth’s 100-point scale? Check the March 20 enrollment deposit deadline."
+  },
+  {
+    "ids": [
+      "C2160"
+    ],
+    "check": "Do you already hold a Caver-funded award? Henderson State limits you to one."
+  },
+  {
+    "ids": [
+      "C1717"
+    ],
+    "check": "Did you apply to UAlbany Early Action by November 15 and attend high school in a qualifying county?"
+  },
+  {
+    "ids": [
+      "C2197"
+    ],
+    "check": "Are you a full-time political science major in WKU’s Potter College of Arts and Letters?"
+  },
+  {
+    "ids": [
+      "C1004"
+    ],
+    "check": "Were you fully admitted to UW–Stout by December 1, 2026, with a cumulative GPA of at least 3.9?"
+  },
+  {
+    "ids": [
+      "C1606"
+    ],
+    "check": "Can you secure admission by January 15 at the nonresident tuition rate? Pennsylvania has a separate award."
+  },
+  {
+    "ids": [
+      "C1607"
+    ],
+    "check": "Do you live in Pennsylvania and qualify for out-of-state tuition at Kent’s main campus?"
+  },
+  {
+    "ids": [
+      "C731"
+    ],
+    "check": "Will you receive National Technical Institute for the Deaf support? RIT uses separate guidelines for that group."
+  },
+  {
+    "ids": [
+      "C733"
+    ],
+    "check": "Does your admission file identify at least two completed Project Lead the Way courses?"
+  },
+  {
+    "ids": [
+      "C734"
+    ],
+    "check": "Can your adviser confirm that you graduated from the Hillside Work-Scholarship Connection program?"
+  },
+  {
+    "ids": [
+      "C952"
+    ],
+    "check": "Does your home county qualify, and do you plan to study nursing, public health or health science?"
+  },
+  {
+    "ids": [
+      "C1633"
+    ],
+    "check": "Can you take the Honors curriculum full time and complete both admission and program applications?"
+  },
+  {
+    "ids": [
+      "C2207"
+    ],
+    "check": "Do you have a service record, a 3.0 GPA and a PirateID for the ECUAWard general application?"
+  },
+  {
+    "ids": [
+      "C2210",
+      "C2202",
+      "C2203",
+      "C2208",
+      "C2211"
+    ],
+    "check": "Have you signed the ECUAWard general application and finished the separate College of Business conditional form?"
+  },
+  {
+    "ids": [
+      "C2003"
+    ],
+    "check": "Is your declared major on the UCCS list, and will you be available for an April interview?"
+  },
+  {
+    "ids": [
+      "C2005"
+    ],
+    "check": "Are you a UCCS electrical engineering student with a 3.2 GPA and time for an April interview?"
+  },
+  {
+    "ids": [
+      "C2014"
+    ],
+    "check": "Do you plan to teach high school chemistry in the U.S. or a U.S. territory after your degree?"
+  },
+  {
+    "ids": [
+      "C2089"
+    ],
+    "check": "Are you an undergraduate in the Department of Bacteriology with access to the Wisconsin Scholarship Hub?"
+  },
+  {
+    "ids": [
+      "C2158"
+    ],
+    "check": "Have you completed MSU’s general application and both fraternity questions in the Barnes supplement?"
+  },
+  {
+    "ids": [
+      "C2194"
+    ],
+    "check": "Do you have two semesters of work with Community Education and a record of volunteer service?"
+  },
+  {
+    "ids": [
+      "C2195"
+    ],
+    "check": "Are you studying full time in WKU’s Gordon Ford College of Business with a GPA of at least 2.75?"
+  },
+  {
+    "ids": [
+      "C727"
+    ],
+    "check": "Can you apply to Ursinus by December 31, then submit the separate Abele application by January 15?"
+  },
+  {
+    "ids": [
+      "C1612"
+    ],
+    "check": "Did you meet a qualifying academic threshold by December 1? The later admission deadline still requires that earlier step."
+  },
+  {
+    "ids": [
+      "C2193"
+    ],
+    "check": "Can you document a Chi Omega leadership role and service both to the sorority and to WKU?"
+  },
+  {
+    "ids": [
+      "C904"
+    ],
+    "check": "Are you a New Mexico resident with a 3.0 GPA or at least 165 in each of the four GED subjects?"
+  },
+  {
+    "ids": [
+      "C338"
+    ],
+    "check": "Can you arrange a virtual or campus visit to Wabash by January 29 after the January 3 Lilly deadline?"
+  },
+  {
+    "ids": [
+      "C1632"
+    ],
+    "check": "Can you submit a screening recording or claim Coe’s All-State exception? Full funding requires campus housing."
+  },
+  {
+    "ids": [
+      "C045"
+    ],
+    "check": "Have you applied for UB admission early enough to get a login for the separate January 4 application?"
+  },
+  {
+    "ids": [
+      "C048B"
+    ],
+    "check": "Will you mark your interest in Vilas on the admission application by January 4, even for Regular Decision?"
+  },
+  {
+    "ids": [
+      "C1630"
+    ],
+    "check": "Can your teachers send letters by January 4? Carroll also lists January 6, so confirm the earlier date with admission."
+  },
+  {
+    "ids": [
+      "C951"
+    ],
+    "check": "Are you in an eligible grade at William Penn or New Oxford, with teacher contacts and parent or guardian permission?"
+  },
+  {
+    "ids": [
+      "C1418"
+    ],
+    "check": "Do you qualify for WUE by residence, with a 3.20 GPA and plans for full-time study on CSU’s main campus?"
+  },
+  {
+    "ids": [
+      "C1605"
+    ],
+    "check": "Can you establish Ohio tuition residency and secure Kent Campus admission by January 15?"
+  },
+  {
+    "ids": [
+      "C735"
+    ],
+    "check": "Have you received recognition from the Rochester Urban League for RIT to consider?"
+  },
+  {
+    "ids": [
+      "C957"
+    ],
+    "check": "Do you have a Philadelphia home address and time to file the CSS Profile, FAFSA and Liberty supplement?"
+  },
+  {
+    "ids": [
+      "C1433"
+    ],
+    "check": "Are you a UAA undergraduate planning a research project for spring, summer or fall 2027?"
+  },
+  {
+    "ids": [
+      "C1408"
+    ],
+    "check": "Are you seeking Faith for the Future? Its unweighted GPA and involvement criteria differ from general merit review."
+  },
+  {
+    "ids": [
+      "C1410"
+    ],
+    "check": "Are you entering Hilltop nursing? USF uses a separate scholarship process for that program."
+  },
+  {
+    "ids": [
+      "C2241"
+    ],
+    "check": "Will you graduate from a Florida Title I high school with a 3.7 GPA and qualify for a Pell Grant?"
+  },
+  {
+    "ids": [
+      "C522"
+    ],
+    "check": "Did you select a Fowler undergraduate engineering major in your Chapman admission application?"
+  },
+  {
+    "ids": [
+      "O1155"
+    ],
+    "check": "Do you live in an eligible county and have two qualifying recommendations dated September 18, 2026, or later?"
+  },
+  {
+    "ids": [
+      "O913"
+    ],
+    "check": "Can your recommender meet the three-business-day window after the January 5 application deadline?"
+  },
+  {
+    "ids": [
+      "O1000"
+    ],
+    "check": "Can you show community involvement in Scottsdale alongside full-time Arizona residency?"
+  },
+  {
+    "ids": [
+      "O2347"
+    ],
+    "check": "Can you study an environmental field full time in California and get both reference questionnaires in by February 5?"
+  },
+  {
+    "ids": [
+      "O1001"
+    ],
+    "check": "Are you a Riverside County resident and U.S. citizen with financial need and full-time study plans?"
+  },
+  {
+    "ids": [
+      "O2014"
+    ],
+    "check": "As a Colorado resident, can you show sustained volunteer work and explain how it improved your community?"
+  },
+  {
+    "ids": [
+      "O1018"
+    ],
+    "check": "Are you a dependent student in Highlands Ranch with first-term senior grades and both school and community references?"
+  },
+  {
+    "ids": [
+      "O1528"
+    ],
+    "check": "Can two people outside your family recommend you? At most one letter can come from a church or minister."
+  },
+  {
+    "ids": [
+      "O1910"
+    ],
+    "check": "Do you come from Kansas or a listed Missouri county and plan to pursue nursing, CNA training or biomedical engineering?"
+  },
+  {
+    "ids": [
+      "O2473"
+    ],
+    "check": "Is your primary home in Buncombe or Madison County, and does your high school meet the public or specialty school rules?"
+  },
+  {
+    "ids": [
+      "O2490"
+    ],
+    "check": "Is your primary home in Buncombe County, and do you attend a qualifying school or home school?"
+  },
+  {
+    "ids": [
+      "O2484"
+    ],
+    "check": "Are you an Avery County resident ranked below the 95th percentile and planning four-year engineering or technical study?"
+  },
+  {
+    "ids": [
+      "O2464"
+    ],
+    "check": "Are you a Mitchell High School senior with U.S. citizenship and legal residence in Mitchell County, North Carolina?"
+  },
+  {
+    "ids": [
+      "O2460"
+    ],
+    "check": "Do you live in the eligible western North Carolina region and plan a career in funeral service?"
+  },
+  {
+    "ids": [
+      "O2278"
+    ],
+    "check": "Are you from one of the eight listed counties with acceptance to an accredited lineworker certificate program?"
+  },
+  {
+    "ids": [
+      "O2254"
+    ],
+    "check": "Are you a Vermont senior pursuing a culinary arts certificate or degree in the U.S. or Canada?"
+  },
+  {
+    "ids": [
+      "O2280"
+    ],
+    "check": "Have you lived in Vermont since birth, and do you meet the first-generation and full-time study rules?"
+  },
+  {
+    "ids": [
+      "O1015"
+    ],
+    "check": "Do you live in Arlington, Virginia, and have a record of contributing to your Arlington high school’s athletics program?"
+  },
+  {
+    "ids": [
+      "O1014"
+    ],
+    "check": "Does your housing meet Arlington County’s definition of committed affordable housing?"
+  },
+  {
+    "ids": [
+      "O2321"
+    ],
+    "check": "Will you attend an accredited college or university and meet the eight hours per month activity requirement?"
+  },
+  {
+    "ids": [
+      "O2322"
+    ],
+    "check": "Are you heading to an accredited trade school with at least eight hours per month of work, volunteering or activities?"
+  },
+  {
+    "ids": [
+      "O2328"
+    ],
+    "check": "Can you document at least eight hours per month of activities and explain your community impact in 500 words?"
+  },
+  {
+    "ids": [
+      "O2326"
+    ],
+    "check": "Is your planned training for a trade at an accredited vocational, technical or career school?"
+  },
+  {
+    "ids": [
+      "O2323"
+    ],
+    "check": "Are you pursuing a career in music, such as performance, music education, history or therapy?"
+  },
+  {
+    "ids": [
+      "O2342"
+    ],
+    "check": "Can you show a 2.75 unweighted GPA and an agriculture major at a four-year college through a Ventura County route?"
+  },
+  {
+    "ids": [
+      "O909"
+    ],
+    "check": "Is your infrastructure or civil engineering program on the approved list at one of the five Colorado universities?"
+  },
+  {
+    "ids": [
+      "O1916"
+    ],
+    "check": "Do you live in the Southeastern High School district in Ohio, with a GPA within the 2.5–3.8 range?"
+  },
+  {
+    "ids": [
+      "O2354"
+    ],
+    "check": "Are you graduating from Botkins High School and pursuing one of the listed technical, agricultural or engineering fields?"
+  },
+  {
+    "ids": [
+      "O2350"
+    ],
+    "check": "Are you an Anna High School senior in Ohio with a 3.5 GPA and plans for an accredited engineering degree?"
+  },
+  {
+    "ids": [
+      "O2293"
+    ],
+    "check": "Are you from Cambria County with financial need and plans for culinary arts training?"
+  },
+  {
+    "ids": [
+      "O2274"
+    ],
+    "check": "Did you actively participate in Vermont Green Up Day and serve your school or community?"
+  },
+  {
+    "ids": [
+      "O2267"
+    ],
+    "check": "Are you a Windham County resident pursuing an undergraduate degree at a school eligible for federal aid?"
+  },
+  {
+    "ids": [
+      "O1016"
+    ],
+    "check": "Can you show leadership in your school and community as well as Arlington residency and financial need?"
+  },
+  {
+    "ids": [
+      "O1201"
+    ],
+    "check": "Does your placement meet the foundation’s rules, and can you obtain your most recent official court order?"
+  },
+  {
+    "ids": [
+      "O1019"
+    ],
+    "check": "Is your permanent address in Island, Kitsap, Jefferson or Thurston County, Washington?"
   }
 ]

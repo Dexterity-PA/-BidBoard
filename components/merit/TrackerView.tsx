@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { type MouseEvent, useId, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Timer } from "lucide-react";
 import {
   deleteApplication,
   updateApplicationChecklist,
@@ -10,8 +11,10 @@ import {
 } from "@/app/actions/tracker";
 import { DateBlock } from "@/components/merit/CatalogBrowser";
 import { formatISODate } from "@/lib/merit/listing";
+import { forgetTrackerStatus, outcomePath, rememberTrackerStatus, validId } from "@/lib/merit/outcomes";
 import { useLocalDate } from "./useLocalDate";
 import PriorityHandoff from "./PriorityHandoff";
+import styles from "./TrackerView.module.css";
 
 export type TrackedAward = {
   id: number;
@@ -50,11 +53,87 @@ const VIEWS: { key: string; label: string; match: (s: string) => boolean }[] = [
   { key: "all", label: "All", match: () => true },
 ];
 
+function sameTab(event: MouseEvent<HTMLAnchorElement>) {
+  return !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey;
+}
+
+function logLinkProps({ catalogTracked, inactive, catalogId, status }: TrackedAward) {
+  if (!catalogTracked || inactive || !validId(catalogId)) return null;
+  // Keep private results out of URLs and prefetches, even when a student copies the link.
+  return {
+    href: outcomePath(catalogId),
+    prefetch: false,
+    onClick(event: MouseEvent<HTMLAnchorElement>) {
+      if (!sameTab(event)) return;
+      if (status === "submitted" || status === "won" || status === "lost") rememberTrackerStatus(catalogId, status);
+      else forgetTrackerStatus();
+    },
+  };
+}
+
+function ResultsSummary({ awards, instructions }: { awards: TrackedAward[]; instructions: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const panel = useId();
+  const groups = [
+    { label: "Won", rows: awards.filter(a => a.status === "won") },
+    { label: "Awaiting decisions", rows: awards.filter(a => a.status === "submitted") },
+    { label: "Not selected", rows: awards.filter(a => a.status === "lost") },
+  ];
+  const populated = groups.filter(g => g.rows.length);
+  if (!populated.length) return null;
+  return (
+    <section className={styles.progress} aria-label="Your application results">
+      <button type="button" aria-expanded={expanded} aria-controls={panel} onClick={() => setExpanded(!expanded)}>
+        <span className={styles.totals} aria-live="polite">
+          {groups.map(({ label, rows }) => (
+            <span key={label}><strong>{rows.length}</strong> {label.toLowerCase()}</span>
+          ))}
+        </span>
+        <ChevronDown size={17} aria-hidden="true" />
+      </button>
+      <div className={styles.breakdown} id={panel} hidden={!expanded}>
+        {expanded && populated.map(({ label, rows }) => (
+          <div key={label}>
+            <h2>{label}</h2>
+            <ul>
+              {rows.map(a => {
+                const link = logLinkProps(a);
+                return (
+                  <li key={a.id}>
+                    {link ? (
+                      <Link {...link} aria-describedby={instructions}
+                        aria-label={`Review ${a.name} in the time and results log`}>
+                        {a.name} <ArrowUpRight size={14} aria-hidden="true" />
+                      </Link>
+                    ) : a.name}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
   const [awards, setAwards] = useState(initial);
   const [view, setView] = useState("active");
   const [open, setOpen] = useState<number | null>(null);
   const today = useLocalDate("") || null;
+  const instructions = useId();
+  const logLink = (
+    <Link href={outcomePath()} prefetch={false} aria-describedby={instructions} className="m-btn m-btn-ghost m-btn-sm"
+      onClick={event => { if (sameTab(event)) forgetTrackerStatus(); }}>
+      <Timer size={16} aria-hidden="true" /> Time and results log
+    </Link>
+  );
+  const logNote = (
+    <p id={instructions} className={styles.hint}>
+      Review and save each result separately in your log. Entries stay in this browser unless you share them.
+    </p>
+  );
 
   const counts = useMemo(
     () => Object.fromEntries(VIEWS.map((v) => [v.key, awards.filter((a) => v.match(a.status)).length])),
@@ -86,10 +165,12 @@ export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
           <Link href="/scholarships" className="m-btn m-btn-ghost">
             Browse all awards
           </Link>
+          {logLink}
           <Link href="/settings/notifications" className="m-btn m-btn-ghost">
             Email reminder settings
           </Link>
         </div>
+        {logNote}
       </div>
     );
   }
@@ -98,14 +179,19 @@ export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
     <div className="m-tracker">
       <div className="m-tracker-head">
         <h1 className="m-h2">Your tracker</h1>
-        <Link href="/scholarships" className="m-btn m-btn-ghost m-btn-sm">
-          Find more awards
-        </Link>
+        <div className={styles.actions}>
+          {logLink}
+          <Link href="/scholarships" className="m-btn m-btn-ghost m-btn-sm">
+            Find more awards
+          </Link>
+        </div>
       </div>
 
-      <p className="m-fine">
-        Want deadline reminders? <Link href="/settings/notifications" className="m-text-link">Set up email reminders</Link>.
-      </p>
+      <div className={styles.help}>
+        {logNote}
+        <Link href="/settings/notifications">Set up email reminders</Link>
+      </div>
+      <ResultsSummary awards={awards} instructions={instructions} />
       <div className="m-seg-row" role="tablist" aria-label="Filter by status">
         {VIEWS.map((v) => (
           <button
@@ -132,6 +218,7 @@ export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
             <li key={a.id} hidden={!currentView.match(a.status)}>
               <TrackedRow
                 a={a}
+                instructions={instructions}
                 today={today}
                 open={open === a.id}
                 onToggle={() => setOpen(open === a.id ? null : a.id)}
@@ -149,6 +236,7 @@ export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
 
 function TrackedRow({
   a,
+  instructions,
   today,
   open,
   onToggle,
@@ -156,6 +244,7 @@ function TrackedRow({
   onRemove,
 }: {
   a: TrackedAward;
+  instructions: string;
   today: string | null;
   open: boolean;
   onToggle: () => void;
@@ -168,6 +257,9 @@ function TrackedRow({
   const inFlight = useRef(false);
   const done = a.requirements.filter((r) => a.checklist[r]).length;
   const next = today ? a.steps.find((s) => s.iso && s.iso >= today) : undefined;
+  const link = logLinkProps(a);
+  const logAction = a.status === "won" ? "Review win" : a.status === "lost" ? "Review result"
+    : a.status === "submitted" ? "Review submission" : "Log time";
 
   async function save(
     operation: string,
@@ -224,6 +316,12 @@ function TrackedRow({
             <span className="m-track-next">
               Next: {next.label}, {next.date}
             </span>
+          )}
+          {link && pending !== "status" && pending !== "remove" && (
+            <Link {...link} aria-label={`${logAction} for ${a.name}`}
+              aria-describedby={instructions} className={styles.log}>
+              <Timer size={14} aria-hidden="true" /> {logAction}
+            </Link>
           )}
         </div>
         <div className="m-track-side">

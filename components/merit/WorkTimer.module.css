@@ -1,0 +1,57 @@
+.timer {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid #c5dcd0;
+  border-radius: 13px;
+  background: #f1f7f2;
+  color: #123f2d;
+  overflow-wrap: anywhere;
+}
+.top, .actions, .top strong, .timer button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.top, .actions { flex-wrap: wrap }
+.top { justify-content: space-between }
+.top strong { font-size: 15px; font-weight: 600 }
+.clock {
+  font-size: clamp(23px, 3vw, 29px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+.timer p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0;
+  color: #415d4f;
+}
+.timer p[role="alert"] { color: #7d3f0e; font-weight: 550 }
+.actions { margin-top: 13px }
+.timer .actions button {
+  justify-content: center;
+  padding: 9px 13px;
+  min-height: 42px;
+  color: #143f2f;
+  background: #fff;
+  border: 1px solid #b6cbbd;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.timer .actions .primary { background: #0c593b; border-color: #0c593b; color: white }
+.timer .actions .remove { color: #8c3720; background: transparent; border-color: transparent }
+.timer .actions button:hover:enabled { box-shadow: inset 0 0 0 1px currentColor }
+.timer .actions button:focus-visible { outline: 3px solid #986017; outline-offset: 2px }
+.timer .actions button:disabled { cursor: not-allowed; opacity: .56 }
+@media (max-width: 480px) {
+  .timer .actions button { flex: 1 1 auto; min-height: 44px }
+}
+@media print {
+  .timer { display: none }
+}

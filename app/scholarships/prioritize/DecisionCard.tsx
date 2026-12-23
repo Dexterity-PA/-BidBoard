@@ -8,11 +8,14 @@ import { formatISODate } from "@/lib/merit/listing";
 import { officialComparisonSource } from "@/lib/merit/comparison";
 import { materialChoices, sessionSteps, GOALS, type Preferences, type Decision, type Block } from "@/lib/merit/priorities";
 import { effortRange, formatMinutes, validMinutes, isIndividual, PRIORITY_LIMIT, priorityPath } from "@/lib/merit/priority-path";
+import { STATUS, duration, outcomePath } from "@/lib/merit/outcomes";
+import type { workloadHistory } from "@/lib/merit/priority-history";
 import styles from "./plan.module.css";
 
 type Props={
   d:Decision;
   p:Preferences;
+  history?:ReturnType<typeof workloadHistory>;
   number?:number;
   block?:Block;
   group?:{provider:string;ids:string[];mode:string;step:string;source:string};
@@ -70,6 +73,7 @@ export default function DecisionCard(props:Props) {
   const stage=d.skipped?"You set this aside.":d.conflict || d.hold;
   const firstCheck=d.questions[0];
   const primary = d.confirmed ? "Rules checked" : d.lane ==="start" ? "Review eligibility" : "";
+  const previous=props.history?.(d);
   const shared = group && group.ids.filter(id=>p.ids.includes(id));
   const groupVisible=group && d.lane==="start" && (block || (shared && shared.length>1));
   const steps=block?sessionSteps(block):[];
@@ -102,9 +106,15 @@ export default function DecisionCard(props:Props) {
         <strong>{group.mode==="single"?"One application":"Shared form"} · {group.ids.length} listings</strong>
         <p>{group.step}</p>
         <div><a href={group.source} target="_blank" rel="noopener noreferrer">Provider instructions ↗</a>
-          <a href={priorityPath(group.ids)}>Compare this group</a></div>
+          <a href={priorityPath([r.id,...(shared??[]),...group.ids])}>{group.ids.length>PRIORITY_LIMIT?"Compare "+PRIORITY_LIMIT+" including this award":"Compare this group"}</a></div>
       </div>}
-      {block&&d.lane==="start"&&<Materials {...props}/>}
+      {previous?.entry && <p className={styles.next}>My time log · {STATUS[previous.entry.status]} · {duration(previous.entry.seconds)} logged{previous.entry.status==="in_progress" && " · Adjust the remaining minutes below to reflect progress."}</p>}
+      {previous?.minutes && <div className={styles.common}>
+        <strong>My pace · {formatMinutes(previous.minutes)}</strong>
+        <p>Median logged time across {previous.count} completed applications with similar tasks. Check for differences in materials or prompts before using it.</p>
+        <button className={styles.text} onClick={()=>props.update({estimates:{...p.estimates,[r.id]:previous.minutes!}})}>Use my pace for this award</button>
+      </div>}
+      {((block&&d.lane==="start") || (d.needsLetter && !d.skipped && !d.gate.conflicts.length && !d.hold))&&<Materials {...props}/>}
       <details className={styles.detail}>
         <summary>{stage?"See rules and evidence":"Why this order? See tasks or adjust time"}</summary>
         {!stage&&<>
@@ -137,6 +147,7 @@ export default function DecisionCard(props:Props) {
         {source&&<a href={source} target="_blank" rel="noopener noreferrer">Official rules <ArrowUpRight size={15} aria-hidden/></a>}
         {primary&&!stage&&<button type="button" className={styles.primary} onClick={()=>decide(r.id,confirmed?"undo":"confirm",r.name)}>
           {confirmed?"Undo confirmation":"I meet the rules and can apply"}</button>}
+        {individual && <Link href={outcomePath(r.id)} prefetch={false}><Clock3 size={14} aria-hidden/> Log time or result</Link>}
         {d.skipped?<button onClick={()=>decide(r.id,"restore",r.name)}>Restore</button>:
           !d.conflict&&<button onClick={()=>decide(r.id,"skip",r.name)}>Set aside</button>}
         {individual&&(inList||p.ids.length<PRIORITY_LIMIT)&&

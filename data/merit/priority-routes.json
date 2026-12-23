@@ -407,5 +407,210 @@
       "younger"
     ],
     "worldwide": true
+  },
+  {
+    "id": "O1050",
+    "reason": "Students in U.S. grades 9–12 can enter original poetry, including homeschoolers.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O1051",
+    "reason": "Students in grades 4–12 across U.S. states and territories can write about a meaningful object.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O1052",
+    "reason": "Students in U.S. grades 7–12 can submit poetry. Check the separate GED and overseas rules.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O1054",
+    "reason": "Grades 8–12 in U.S. states and territories can enter with a teacher or adult advisor.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O745",
+    "reason": "Students in grades 9–12 in the U.S. can enter an essay about service.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O1056",
+    "reason": "Grades 5–12 and undergraduates in the U.S., Canada or at a U.S. military address can enter.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P150",
+    "reason": "The high school division covers grades 9–12 in the U.S., Canada or at a U.S. military address.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P172",
+    "reason": "Grades 9–12 in the U.S. can submit a handmade or digital poster.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O1064",
+    "reason": "Grades 2–12 can submit original writing or artwork directly or through a teacher.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O828",
+    "reason": "U.S. citizens in grades 9–12 living in the U.S. or its territories can pitch a business idea.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2590",
+    "reason": "Seniors through graduate students in any major can apply with a 3.0 GPA and eligible U.S. residency.",
+    "stages": [
+      "senior",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2585",
+    "reason": "Enrolled trade and college students can describe a long-term goal. Check the U.S. residence rule.",
+    "stages": [
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2592",
+    "reason": "Students enrolled in vocational or two- or four-year programs need a 3.0 GPA and U.S. residency.",
+    "stages": [
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2591",
+    "reason": "U.S. residents in a qualifying program can write about their hometown with a 3.0 GPA.",
+    "stages": [
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2587",
+    "reason": "Vocational and college students with a 3.0 GPA can propose an outdoor recreation policy change.",
+    "stages": [
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2593",
+    "reason": "Vocational and college students can write about injury and family support. Check the U.S. residence rule.",
+    "stages": [
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2573",
+    "reason": "U.S. citizens and permanent residents can apply for current or planned community college study.",
+    "stages": [
+      "senior",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P128",
+    "reason": "U.S. high school juniors, seniors and undergraduates aged 17 or older can discuss a major challenge.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2574",
+    "reason": "Undergraduates pursuing a first degree can apply with a 3.0 GPA and financial need.",
+    "stages": [
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O1060",
+    "reason": "Grades 10–12 worldwide can pitch for free. UVM tuition funding requires separate admission.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "P030",
+    "reason": "Students outside the U.S. in the equivalent of grades 6–12 may enter through age 18.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "P149",
+    "reason": "Ages 4–18 may enter with guardian permission. Check the country exclusions before forming a team.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
   }
 ]

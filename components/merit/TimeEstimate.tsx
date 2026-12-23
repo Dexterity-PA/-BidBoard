@@ -1,3 +1,4 @@
+import { outcomePath } from "@/lib/merit/outcomes";
 import Link from "next/link";
 import { ArrowRight, Clock3 } from "lucide-react";
 import type { listedDeadlineState } from "@/lib/merit/deadline-status";
@@ -67,6 +68,7 @@ export default function TimeEstimate({ listing, deadlineState }: Props) {
         <Link className={styles.compare} prefetch={false} href={priorityPath([listing.id])}>
           Compare application time <ArrowRight size={15} aria-hidden />
         </Link>
+        <Link className={styles.compare} prefetch={false} href={outcomePath(listing.id)}>Log time or result</Link>
       </div>
     </section>
   );

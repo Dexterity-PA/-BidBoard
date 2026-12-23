@@ -1,0 +1,67 @@
+.actions, .help, .totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.actions { gap: 8px; }
+.help { justify-content: space-between; }
+.hint, .help {
+  margin: 0;
+  font-size: 13px;
+  color: var(--m-muted);
+  line-height: 1.5;
+}
+.help a, .progress a, a.log {
+  color: var(--m-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.help a:hover, .progress a:hover, a.log:hover { text-decoration-thickness: 2px; }
+.progress {
+  border-block: 1px solid var(--m-rule);
+  font-size: 14px;
+}
+.progress button {
+  width: 100%;
+  padding: 11px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  color: var(--m-muted);
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+.progress button:hover { color: var(--m-green); }
+.progress button svg { flex: none; }
+.progress button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.totals strong { color: var(--m-ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.totals span:first-child, .totals span:first-child strong { color: var(--m-green-ink); }
+.breakdown:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+  padding: 6px 0 16px;
+}
+.breakdown h2 { font-size: 14px; font-weight: 600; margin: 0 0 5px; }
+.breakdown ul { margin: 0; padding: 0; list-style: none; }
+.breakdown li { padding: 4px 0; overflow-wrap: anywhere; }
+.breakdown svg { display: inline; vertical-align: middle; }
+a.log {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  font-size: 13px;
+  font-weight: 550;
+}
+@media (max-width: 640px) {
+  .actions a, a.log { min-height: 40px; }
+  .breakdown li { padding-block: 8px; }
+  .totals { gap: 4px 12px; }
+}

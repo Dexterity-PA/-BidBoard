@@ -1,0 +1,88 @@
+.page{--quiet:#4f665c;--ink:#183e30;--link:#0a593b;--border:#d8e3dc;--paper:#f4f8f4}
+.intro{padding:29px 0 25px}
+.intro h1{font-size:clamp(33px,4.5vw,51px);font-weight:600;letter-spacing:-.046em;line-height:1.07}
+.intro p{font-size:clamp(16px,1.7vw,19px);color:var(--quiet);margin-top:12px;line-height:1.48}
+.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:24px 0;border-radius:16px;background:#10472f;color:white}
+.totals>div{min-width:0;padding:0 clamp(15px,1.8vw,26px);display:flex;flex-direction:column;gap:5px}
+.totals>div+div{border-left:1px solid #52836d}
+.totals strong{font-size:clamp(22px,2.25vw,30px);line-height:1.2;letter-spacing:-.04em;overflow-wrap:anywhere;font-weight:550}
+.totals span,.totals small{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.4;color:#e0f1e4}
+.totals small{font-size:13px}
+.note,.line,.links,.formLine,.ribbon,.comparison{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.note{justify-content:space-between;margin:13px 0 24px;color:var(--quiet);font-size:14px;line-height:1.45}
+.note a,.grid a,.method a{font-weight:550;color:var(--link);text-underline-offset:4px;text-decoration:none}
+.note a:hover,.grid a:hover,.method a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:minmax(270px,31%) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:18px 26px;color:var(--ink)}
+.grid>*{min-width:0}
+.picker{grid-row:1;grid-column:1}
+.workspace{grid-row:1/span 2;grid-column:2;outline:none;scroll-margin-top:90px}
+.history{grid-row:2;grid-column:1}
+.grid .card,.sharing{border:1px solid var(--border);border-radius:15px;padding:clamp(16px,2vw,25px);background:white;overflow-wrap:anywhere}
+.history .card,.picker .card,.sharing{background:var(--paper);padding:19px}
+.grid h2,.method h2{line-height:1.22;letter-spacing:-.035em;font-weight:600;font-size:clamp(22px,2.3vw,28px)}
+.history h2,.sharing h2,.grid h3{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.026em}
+.history h2{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.history h2 span{color:var(--quiet);font-size:15px}
+.card p,.sharing p,.method p,.empty li{line-height:1.55;margin:9px 0;color:var(--quiet);font-size:15px}
+.card small,.help,.sharing p,.card .manual p,.card .result p,.card .setup p{font-size:14px;line-height:1.5;color:var(--quiet)}
+.help{margin-top:9px}
+.card label{font-weight:550;font-size:14px;line-height:1.45;min-width:0}
+.card .title{display:flex;align-items:center;gap:7px;font-size:17px;letter-spacing:-.02em}
+.formLine{align-items:flex-end;margin:10px 0}
+.formLine label{flex:1 1 155px}
+.formLine label:first-child{flex:1.4 1 201px}
+.card input,.card select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:15px;font-weight:400;color:var(--ink);background:#fff;border:1px solid #bfcec5;padding:9px 10px;min-height:43px;border-radius:8px;margin-top:6px}
+.card input[type=search]{margin-top:10px}
+.line button,.formLine button,.report button,.grid button.subtle,.remove button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:550;line-height:1.35;background:white;color:var(--link);border:1px solid #bfcec5;border-radius:8px;min-height:43px;padding:9px 12px;cursor:pointer}
+.grid button.primary{color:white;background:#106140;border-color:#106140}
+.grid button.subtle{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
+.grid button:disabled{opacity:.55;cursor:not-allowed}
+.grid button:not(:disabled):hover{box-shadow:0 0 0 1px #186643}
+.grid :is(select,input,button,summary,a):focus-visible{outline:3px solid #a86c16;outline-offset:3px}
+.grid summary{font-size:15px;color:var(--ink);cursor:pointer;font-weight:600}
+.grid details[open] summary{margin-bottom:9px}
+.list{max-height:500px;overflow:auto}
+.list button{display:block;font:inherit;font-weight:550;font-size:15px;text-align:left;line-height:1.4;overflow-wrap:anywhere;color:var(--ink);cursor:pointer;padding:12px;width:100%;margin-top:4px;border-radius:8px}
+.list button[aria-pressed=true],.list button:hover{background:#dfeee1}
+.list button small{display:block;font-weight:400;margin-top:4px;font-size:13px}
+.list:not(:empty){margin:8px 0 13px}
+.list button:focus-visible{outline-offset:-3px!important}
+.empty .kicker,.awardHead .kicker{display:block;font-size:13px;line-height:1.5;color:var(--quiet);font-weight:550;margin-bottom:7px}
+.awardHead h2 a{color:#142a21}
+.links{font-size:14px;margin-top:13px;gap:12px 22px}
+.links a{display:inline-flex;align-items:center;gap:5px}
+.ribbon{padding:12px 14px;background:#e8f3eb;border-radius:10px;font-size:14px;margin:17px 0;color:#185438}
+.ribbon strong{font-weight:620}
+.ribbon>*+*{border-left:1px solid #c0d6c9;padding-left:10px}
+.comparison,.setup{margin:10px 0 15px}
+.comparison{font-size:15px;gap:5px 13px}
+.setup{border:1px solid var(--border);padding:14px 15px;border-radius:11px}
+.manual{padding-top:6px}
+.result,.report,.remove{border-top:1px solid var(--border);margin-top:18px;padding-top:18px}
+.remove p,.grid p[role=alert],.warning{color:#823609}
+.feedback:not(:empty){padding:10px 12px;color:#10472f;font-weight:550;background:#edf6ed;font-size:14px;border-radius:8px;margin-top:12px}
+.sharing{margin-top:18px;font-size:14px;line-height:1.5}
+.sharing details{margin-top:15px}
+.report{margin-bottom:12px}
+.empty ol{list-style:decimal;padding:3px 0 8px 20px}
+.empty li{padding-left:5px}
+.empty .line{margin-top:9px;gap:20px;font-size:14px}
+.method{border-top:1px solid var(--border);margin:35px 0 25px;padding:27px 0}
+.method p{max-width:830px}
+@media(max-width:900px){
+ .grid{gap:15px}
+ .totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0;padding:18px 0}
+ .totals>div:nth-child(3){border-left:0}
+ .card input,.card select{font-size:16px}
+}
+@media(max-width:800px){
+ .grid{display:flex;flex-direction:column;gap:14px}
+ .grid>*{width:100%}
+ .grid .card,.sharing{padding:16px}
+ .intro{padding:20px 0}
+ .note{font-size:13px;margin-bottom:13px;gap:5px}
+ .totals small{font-size:12px}
+ .totals span{font-size:13px}
+ .totals strong{font-size:21px}
+ .empty .line{gap:12px}
+}

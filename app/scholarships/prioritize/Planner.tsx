@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock3, ListChecks, Printer, RotateCcw } from "lucide-react";
 import { useLocalDate } from "@/components/merit/useLocalDate";
+import Tradeoffs from "@/components/merit/Tradeoffs";
+import { OUTCOME_KEY, OUTCOME_PATH, parseRecords, type RecordsById } from "@/lib/merit/outcomes";
+import { workloadHistory } from "@/lib/merit/priority-history";
 import PriorityPicker from "@/components/merit/PriorityPicker";
 import { DEFAULTS, GOALS, LANES, SCOPES, priorities, sessionPlan, type Preferences } from "@/lib/merit/priorities";
 import { cleanProfile, restorePlan, SESSION_KEY } from "@/lib/merit/priority-session";
@@ -84,6 +87,10 @@ function Settings({p,update,rows,reset}:{p:Preferences;update:Change;rows:Browse
     <fieldset>
       <legend>Your priorities</legend>
       <select aria-label="Ranking goal" value={p.goal} onChange={e=>update({goal:e.target.value as Preferences["goal"]})}>{options(GOALS)}</select>
+      <label className={styles.box}><input type="checkbox" checked={!!p.finishMore} onChange={e=>update({finishMore:e.target.checked})}/> Finish more applications</label>
+      <p>Fit up to three complete work blocks into your time. Confirm eligibility below first.</p>
+      <label className={styles.box}><input type="checkbox" checked={!!p.useHistory} onChange={e=>update({useHistory:e.target.checked})}/> Use my time log</label>
+      <p>Set aside submissions, decisions and skips. Compare your pace for similar work. <Link href={OUTCOME_PATH} className={styles.text}>Open time log →</Link></p>
       <label>Education stage<select value={p.stage} onChange={e=>update({stage:e.target.value as Preferences["stage"],confirmed:[]})}>{options(STAGES)}</select></label>
       <label>Home state<select value={p.profile.state} onChange={e=>profile({state:e.target.value})}>
         <option value="">Any location</option>{STATES.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
@@ -98,6 +105,12 @@ function Settings({p,update,rows,reset}:{p:Preferences;update:Change;rows:Browse
         <label>Citizenship<select value={p.profile.citizenship} onChange={e=>profile({citizenship:e.target.value as Profile["citizenship"]})}><option value="">Prefer not to say</option>{options(CITIZENSHIP_LABEL)}</select></label>
         {saved&&<button className={styles.text} onClick={()=>{const next=cleanProfile(saved);profile(next);setGpa(next.gpa===null?"":String(next.gpa));}}>Use saved matching profile</button>}
       </details>
+    </fieldset>
+    <fieldset>
+      <legend>Work to avoid</legend>
+      <label className={styles.box}><input type="checkbox" checked={!!p.avoidFees} onChange={e=>update({avoidFees:e.target.checked})}/> Awards with listed fees</label>
+      <label className={styles.box}><input type="checkbox" checked={!!p.avoidLetters} onChange={e=>update({avoidLetters:e.target.checked})}/> New recommendations</label>
+      <p>Based on known requirements. Check the form for extra steps.</p>
     </fieldset>
     <fieldset>
       <legend>What’s already ready?</legend>
@@ -163,8 +176,27 @@ function Workspace({rows,revision}:{rows:BrowseListing[];revision:string}){
     } catch {queueMicrotask(()=>setStorageOff(true));}
   },[p,today,revision]);
 
-  const results=useMemo(()=>priorities(rows,p,today),[rows,p,today]);
-  const plan=sessionPlan(results,p.minutes,sharedMap);
+  const [log,setLog]=useState<RecordsById>({});
+  const [unavailable,setUnavailable]=useState(false);
+  useEffect(()=>{
+    if(!p.useHistory)return;
+    let live=true;
+    function refresh(){
+      if(!live)return;
+      try {setLog(parseRecords(localStorage.getItem(OUTCOME_KEY)));setUnavailable(false);}
+      catch {setLog({});setUnavailable(true);}
+    }
+    queueMicrotask(refresh);
+    window.addEventListener("storage",refresh);
+    window.addEventListener("focus",refresh);
+    return ()=>{live=false;window.removeEventListener("storage",refresh);window.removeEventListener("focus",refresh);};
+  },[p.useHistory]);
+  const pace=useMemo(()=>workloadHistory(rows,p.useHistory?log:{}),[rows,p.useHistory,log]);
+  const results=useMemo(()=>priorities(rows,p,today,log),[rows,p,today,log]);
+  const plan=sessionPlan(results,p.minutes,sharedMap,p.finishMore);
+  const first=plan.blocks[0]?.decision;
+  const ranked=first && first!==results.start[0] ? [first,...results.start.filter(d=>d!==first)] : results.start;
+  const full=plan.blocks.filter(b=>b.kind==="work" && !b.decision.extraWork).length;
   const ids=plan.blocks.map(b=>b.decision.row.id);
   const visible=results[lane].filter(d=>!ids.includes(d.row.id));
   const update:Change=patch=>{
@@ -206,6 +238,8 @@ function Workspace({rows,revision}:{rows:BrowseListing[];revision:string}){
           <span>{spent} min planned · {plan.remaining} min free</span>
           <span>{SCOPES[p.scope]} · {(results.start.length+results.check.length+results.later.length).toLocaleString("en-US")}</span>
         </div>
+        {p.finishMore&&<p>Finish more · {full} {full===1?"application fits":"applications fit"} in full from your confirmed choices.</p>}
+        {p.useHistory&&<p>{unavailable?"Your time log is unavailable.":!Object.keys(log).length?"No time entries on this device.":"Using your local time log. Completed and skipped awards are set aside."}</p>}
         {plan.blocks.length>0&&<p>{!next.length?"Start with a quick eligibility check. Confirm a fit below to budget time for the application.":
           plan.remaining?"Time left is a buffer for extra questions and uploads.":"The plan uses your full budget. Save time for any extra steps on the form."}</p>}
       </header>
@@ -218,9 +252,10 @@ function Workspace({rows,revision}:{rows:BrowseListing[];revision:string}){
             <span>{d.reward.label}</span>
           </a>)}
       </nav>}
+      <Tradeoffs ranked={ranked} minutes={p.minutes} goal={p.goal} finishMore={p.finishMore}/>
       <div role="status" className={styles.notice}>{notice}</div>
       {storageOff&&<p role="alert">Tab storage is off. Print your plan before leaving this page.</p>}
-      {plan.blocks.map((b,index)=><DecisionCard key={b.decision.row.id} d={b.decision} block={b} number={index+1} p={p} decide={decide} update={update} group={groupMap.get(b.decision.row.id)}/>)}
+      {plan.blocks.map((b,index)=><DecisionCard key={b.decision.row.id} d={b.decision} block={b} number={index+1} p={p} decide={decide} update={update} history={pace} group={groupMap.get(b.decision.row.id)}/>)}
       {!plan.blocks.length&&<div className={styles.blank}>
         <h3>{shortlist&&!p.ids.length?"Add an award to get started":"No application to schedule yet"}</h3>
         <p>{shortlist&&!p.ids.length?"Search for an award in plan settings, or start with the full catalogue.":
@@ -229,6 +264,7 @@ function Workspace({rows,revision}:{rows:BrowseListing[];revision:string}){
       </div>}
       <div className={styles.planTools}>
         {ids.length>0&&<Link prefetch={false} href={kitPath(ids)}><ListChecks size={17} aria-hidden/> Build a checklist for these {ids.length===1?"steps":ids.length+" awards"}</Link>}
+        <Link href={OUTCOME_PATH} prefetch={false}>My time and results</Link>
         <a href="#method">How it works</a>
       </div>
       <section className={styles.alternatives}>
@@ -238,7 +274,7 @@ function Workspace({rows,revision}:{rows:BrowseListing[];revision:string}){
         <p>{lane==="check"?"The provider needs to clarify a date or other detail before we can schedule work.":
           lane==="later"?"Review an apparent conflict or restore something you skipped. Check exceptions with the provider.":
           "Review another option to change your plan. Confirmed choices come first."}</p>
-        {visible.slice(0,limit).map(d=><DecisionCard key={d.row.id} d={d} p={p} decide={decide} update={update} group={groupMap.get(d.row.id)}/>)}
+        {visible.slice(0,limit).map(d=><DecisionCard key={d.row.id} d={d} p={p} decide={decide} update={update} history={pace} group={groupMap.get(d.row.id)}/>)}
         {!visible.length&&<p>No other awards in this group.</p>}
         {limit<visible.length&&<button className={styles.text} onClick={()=>setLimit(n=>n+10)}>Show {Math.min(10,visible.length-limit)} more</button>}
       </section>
