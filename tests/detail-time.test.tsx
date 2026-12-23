@@ -56,6 +56,7 @@ describe("application work on scholarship detail pages", () => {
     expect(within(panel).getByText("Longest task").nextElementSibling?.textContent).toMatch(/essay/i);
     expect(within(panel).getByText(effort.dependencies[0]).closest("details")).toBeNull();
     const link = within(panel).getByRole("link", { name: "Compare application time" });
+    expect(within(panel).getByRole("link",{name:"Log time or result"}).getAttribute("href")).toBe("/scholarships/outcomes#award=C765");
     expect(link.getAttribute("href")).toBe("/scholarships/prioritize#awards=C765");
     const summary = within(panel).getByText("Task breakdown");
     const details = panel.querySelector("details")!;
@@ -85,7 +86,7 @@ describe("application work on scholarship detail pages", () => {
   it("keeps a past award comparable without presenting a new application window", async () => {
     await show({ deadline: "January 1, 2027", deadlineDate: "2027-01-01" });
     expect(estimate().textContent).toContain("The listed deadline has passed");
-    expect(within(estimate()).getByRole("link").getAttribute("href")).toContain("#awards=C765");
+    expect(within(estimate()).getByRole("link", {name:"Compare application time"}).getAttribute("href")).toContain("#awards=C765");
   });
 
   it("does not treat a later round as open to new applicants", async () => {

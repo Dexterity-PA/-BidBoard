@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run check:release && node scripts/migrate-newsletter.mjs && node scripts/migrate-analytics.mjs && node scripts/migrate-account-health.mjs && next build && node scripts/sync-catalog-audit.mjs",
+    "build": "npm run check:release && node scripts/migrate-newsletter.mjs && node scripts/migrate-analytics.mjs && node scripts/migrate-account-health.mjs && node scripts/migrate-outcomes.mjs && next build && node scripts/sync-catalog-audit.mjs",
     "start": "next start",
     "lint": "eslint .",
     "db:generate": "drizzle-kit generate",

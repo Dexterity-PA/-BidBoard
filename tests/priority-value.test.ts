@@ -71,6 +71,59 @@ describe("individual scholarship value for application priorities", () => {
       .toMatchObject({ band: 3, label: "From $40,000 per year" });
   });
 
+  it.each([
+    ["$5,000 for two students each year.", "Check your share"],
+    ["$10,000 split between two students.", "Check your share"],
+    ["$20,000 in combined university and government gift aid.", "Combined aid"],
+    ["$15,000 application fee.", "Check what’s covered"],
+    ["$2,000 art supplies gift card.", "Check what’s covered"],
+    ["$5,000 CAD.", "Check currency"],
+    ["$750 monthly stipend.", "Check individual value"],
+    ["$5,000 annual award cap.", "Maximum only"],
+    ["$5,000 subject to available funds.", "Check current value"],
+    ["$2,000. The final amount depends on funding.", "Check current value"],
+    ["$10,000 over four consecutive years.", "Check payment schedule"],
+    ["$20,000 total, paid in four installments of up to $5,000.", "Check individual value"],
+    ["$2,000 first, $1,000 second, $500 third.", "Prize by placement"],
+    ["$2,000 per year for one category and $5,000 per year for another.", "Check your tier"],
+    ["Half of tuition each year.", "Tuition reduction"],
+  ])("explains why %s cannot establish a comparable payment", (value, label) => {
+    expect(rewardSignal(listing(value), true)).toMatchObject({ band: 0, label });
+  });
+
+  it.each([
+    ["At least $10,000.", 2, "From $10,000"],
+    ["Starting at $30,000 annually for four years.", 3, "From $30,000 per year"],
+    ["$500 or more.", 1, "From $500"],
+    ["$5,000 or $8,000 per academic year.", 2, "From $5,000 per year"],
+    ["One payment of $500 to $2,000.", 1, "From $500"],
+    ["Up to six awards of $1,000 each. Prior recipients may apply again.", 1, "$1,000"],
+    ["Two $3,000 awards. The number of recipients varies.", 1, "$3,000"],
+    ["$6,000 each for two students.", 2, "$6,000"],
+    ["$6,000 a year for four years, plus an optional $20,000 housing award.", 2, "$6,000 per year"],
+    ["$6,250 each fall and spring for four semesters, up to $25,000.", 2, "$6,250 per semester"],
+    ["$1,500 per semester, or $3,000 per academic year.", 1, "$1,500 per semester"],
+    ["$3,000 per year or $1,500 per semester.", 1, "$1,500 per semester"],
+    ["$250 per academic quarter.", 1, "$250 per quarter"],
+  ] as const)("uses only explicit benefits in %s", (value, band, label) => {
+    expect(rewardSignal(listing(value), true)).toMatchObject({ band, label });
+  });
+
+  it("uses explicit installment amounts and separates conditional benefits on real awards", () => {
+    const byId = (id: string) => rewardSignal(LISTINGS.find(row => row.id === id)!, true);
+    expect(byId("S109")).toMatchObject({ band: 1, label: "$2,500 per year" });
+    expect(byId("P331")).toMatchObject({ band: 1, label: "$2,500 per installment" });
+    expect(byId("O788")).toMatchObject({ band: 1, label: "$3,500 per installment" });
+    expect(byId("C1509")).toMatchObject({ band: 1, label: "$1,000 per semester" });
+    expect(byId("C646")).toMatchObject({ band: 4, label: "In-state tuition" });
+    expect(byId("C659")).toMatchObject({ band: 2, label: "$7,500 per year" });
+    expect(byId("C659").reason).toContain("Extra benefits are excluded");
+    expect(byId("C1065").band).toBe(1);
+    for (const id of ["C1015", "O1425", "C2068", "C2077", "C2200", "P423", "O2310"]) {
+      expect(byId(id).band, id).toBe(0);
+    }
+  });
+
   it("checks real catalog examples without scoring any unchecked value", () => {
     for (const row of LISTINGS) expect(rewardSignal(row, false).band).toBe(0);
     const byId = (id: string) => rewardSignal(LISTINGS.find(row => row.id === id)!, true);

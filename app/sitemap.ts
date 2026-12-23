@@ -17,7 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl, lastModified: homeUpdated, changeFrequency: "weekly", priority: 1.0 },
     { url: `${siteUrl}/scholarships`, lastModified: priorityUpdated, changeFrequency: "daily", priority: 0.9 },
-    { url: siteUrl + PRIORITY_PATH, lastModified: priorityUpdated },
+    { url: siteUrl + PRIORITY_PATH, lastModified: BLOG_UPDATED_AT },
+    { url: siteUrl + "/scholarships/outcomes", lastModified: "2026-12-23T15:30:00Z" },
     { url: `${siteUrl}/scholarships/directory`, lastModified: latestCatalogChange, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/scholarships/providers`, lastModified: latestCatalogChange },
     { url: `${siteUrl}/scholarships/application-kit`, lastModified: PRIORITY_PUBLISHED },

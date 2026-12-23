@@ -150,6 +150,7 @@ export default async function AnalyticsPage({
           ))}
         </nav>
         <div className={styles.actions}>
+          <Link href="/admin/outcomes" prefetch={false}>Student outcomes</Link>
           <Link href={link(days, !includeInternal)}>
             {includeInternal
               ? "Exclude internal tests"

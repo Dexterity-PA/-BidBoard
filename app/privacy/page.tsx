@@ -276,6 +276,20 @@ export default function PrivacyPage() {
               Opening an award or checklist requests that page and its selected award IDs.
               Account tools that use embeddings are separate from this local comparison.
             </p>
+            <p style={subHeading}>Time and results</p>
+            <p style={prose()}>
+              Your time log and results stay in this browser until you remove them or clear browser data.
+              Anyone with access to this browser profile may see the log. Timer state and temporary tracker
+              suggestions use tab storage. The planner can use your local history when you enable that option.
+              Export or clear local entries in My time and results.
+            </p>
+            <p style={prose()}>
+              If you choose to contribute an individual report, we store its award ID, outcome, optional
+              award amount, time and comparison fields with your account and timestamps. We use these
+              reports for group statistics. Local changes do not update shared copies. You can update or
+              withdraw a shared report in My time and results. Account deletion removes shared reports
+              but does not clear the log on your device.
+            </p>
 
             <p style={subHeading}>Essay Engine</p>
             <p style={prose()}>

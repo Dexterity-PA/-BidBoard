@@ -60,6 +60,7 @@ export function SiteFooter() {
           <Link href="/scholarships/providers" prefetch={false}>Providers A–Z</Link>
           <Link href="/scholarships/updates" prefetch={false}>Recently checked</Link>
           <Link href={PRIORITY_PATH} prefetch={false}>Prioritize scholarships</Link>
+          <Link href="/scholarships/outcomes" prefetch={false}>My time and results</Link>
           <Link href="/scholarships/application-kit" prefetch={false}>Application kit</Link>
           <Link href="/scholarships/application-planner" prefetch={false}>Application planner</Link>
           <Link href="/scholarships/by-state">Scholarships by state</Link>

@@ -35,6 +35,27 @@
     "source": "https://www.gocivilairpatrol.com/programs/cadets/cadetinvest/application-procedures"
   },
   {
+    "provider": "Colorado State University",
+    "ids": ["C1416", "C1417", "C1418"],
+    "mode": "single",
+    "step": "Complete the Colorado State freshman admission file by January 15 for fall review. Check which residency rules apply. CSU uses your school record to consider you for Green and Gold or the nonresident programs.",
+    "source": "https://admissions.colostate.edu/apply/freshmen/"
+  },
+  {
+    "provider": "University of North Florida",
+    "ids": ["C2234", "C2241", "C2243"],
+    "mode": "shared",
+    "step": "For freshman review, send your transcript and test scores early enough for admission by January 15. File the FAFSA for Osprey Access. Florida residency determines which awards to check. UNF does not stack these awards.",
+    "source": "https://www.unf.edu/scholarships/programs.html"
+  },
+  {
+    "provider": "University of Maryland, Baltimore County",
+    "ids": ["C2136", "C2137", "C2138"],
+    "mode": "shared",
+    "step": "Start UMBC’s General Application in Scholarship Retriever. Finish Meyerhoff and its recommendations by January 15. Geest matches automatically by January 23. Submit Burkman’s statement, résumé and reference by February 5.",
+    "source": "https://umbc.academicworks.com/"
+  },
+  {
     "provider": "Texas Woman’s University",
     "ids": ["C1071", "C1072", "C1073", "C2156"],
     "mode": "shared",
@@ -47,6 +68,13 @@
     "mode": "shared",
     "step": "Submit the general form and PDF transcript, then open Other Opportunities and finish each fund’s essay by January 29. Request two references early, including a teacher or counselor. Their questionnaires are due February 5.",
     "source": "https://vccf.org/scholarships/students/student-applicants/"
+  },
+  {
+    "provider": "National Corn Growers Association",
+    "ids": ["O797", "O798", "O1163", "O1800", "O1801", "O1802", "O1803"],
+    "mode": "shared",
+    "step": "Choose the national and state awards you qualify for on NCGA’s consolidated form. Iowa closes January 29. The other listed awards close February 2. Check state membership, transcript and essay requirements before submitting.",
+    "source": "https://ncga.formstack.com/forms/ncgascholarship2027"
   },
   {
     "provider": "Southeastern Oklahoma State University",
@@ -98,6 +126,13 @@
     "source": "https://unco.academicworks.com/opportunities"
   },
   {
+    "provider": "University of Louisiana at Lafayette",
+    "ids": ["C430", "C2179", "C2180", "C2181"],
+    "mode": "shared",
+    "step": "Apply for admission and meet all scholarship requirements by February 1. Confirm your test scores. Leadership needs a recruiter recommendation. Valedictorians should ask the scholarship office how to verify their standing.",
+    "source": "https://louisiana.edu/scholarship/prospective-students/freshman-scholarships"
+  },
+  {
     "provider": "South Dakota FFA Foundation",
     "ids": ["O2422", "O2423", "O2424", "O2425", "O2426"],
     "mode": "shared",
@@ -105,10 +140,17 @@
     "source": "https://sdffafoundation.org/opportunities/foundation-scholarships/"
   },
   {
+    "provider": "Arlington Community Foundation",
+    "ids": ["O1013", "O1014", "O1015", "O1016"],
+    "mode": "single",
+    "step": "For these college awards, submit the Arlington foundation application with your current high school transcript by February 8. A recommendation is optional. The career and technical education awards have a different deadline.",
+    "source": "https://www.arlcf.org/scholarships/"
+  },
+  {
     "provider": "Vermont Student Assistance Corporation",
-    "ids": ["O1710", "O1713", "O2251", "O2253", "O2255", "O2256", "O2257", "O2261", "O2262", "O2263", "O2267", "O2268", "O2269", "O2273", "O2275", "O2279", "O2281", "O2286", "O2287", "O2288", "O2289"],
+    "ids": ["O1706", "O1707", "O1708", "O1709", "O1710", "O1711", "O1712", "O1713", "O1714", "O2250", "O2251", "O2252", "O2253", "O2254", "O2255", "O2256", "O2257", "O2258", "O2259", "O2260", "O2261", "O2262", "O2263", "O2264", "O2265", "O2266", "O2267", "O2268", "O2269", "O2270", "O2271", "O2272", "O2273", "O2274", "O2275", "O2276", "O2277", "O2278", "O2279", "O2280", "O2281", "O2282", "O2283", "O2284", "O2285", "O2286", "O2287", "O2288", "O2289", "O2290"],
     "mode": "shared",
-    "step": "Enter each eligible award’s code on the MyVSAC Unified Scholarship Application. Check Required Documents for essays, transcripts and letters. Submit the form online and upload or postmark all materials by February 10.",
+    "step": "Enter each fund’s code on the MyVSAC Unified Scholarship Application and write one general essay. Check for extra documents or essays. Submit online and upload or postmark all materials by February 10.",
     "source": "https://www.vsac.org/pay/student-aid-options/scholarships/vsac-assisted-scholarships"
   },
   {
@@ -168,11 +210,25 @@
     "source": "https://alvincollege.academicworks.com/"
   },
   {
+    "provider": "Greater Kansas City Community Foundation",
+    "ids": ["O1904", "O1905", "O1906", "O1907", "O1908", "O1909", "O1910", "O1911", "O1912"],
+    "mode": "shared",
+    "step": "Complete the General Application and matching questions, then submit supplements. Pratt and DiPardo close February 15. DiPardo needs a solo video. Other dates are March 15, March 31, April 4, April 15, May 20 and June 1.",
+    "source": "https://gkccf.academicworks.com/opportunities"
+  },
+  {
     "provider": "University of Massachusetts Amherst",
     "ids": ["C2108", "C2109", "C2110", "C2111", "C2112", "C2113", "C2114", "C2115", "C2116", "C2117"],
     "mode": "shared",
     "step": "Complete the general form, then any college questions. Check each award for extra writing or a recommendation. Deadlines are February 21 and March 3. Confirm each application shows Submitted on your dashboard.",
     "source": "https://umass.academicworks.com/"
+  },
+  {
+    "provider": "Triangle Community Foundation",
+    "ids": ["O1602", "O1603", "O1604", "O1605", "O1606", "O1607", "O1608"],
+    "mode": "shared",
+    "step": "Start with Triangle’s eligibility quiz. Submit the universal form and each matched award’s individual questions by February 25. Check the county and school rules for each match.",
+    "source": "https://trianglecf.org/apply/scholarships-for-students/"
   },
   {
     "provider": "Monroe County Community College",
@@ -196,10 +252,101 @@
     "source": "https://communityfound.org/grants-scholarships/scholarships/scholarship-programs/"
   },
   {
+    "provider": "University of Nebraska at Kearney",
+    "ids": ["C654", "C655", "C656", "C657"],
+    "mode": "shared",
+    "step": "After admission, submit the incoming freshman scholarship form in MyBLUE by March 1. Declare your intended major and check the award criteria. Lahaye requires a short essay on why you want to study nursing.",
+    "source": "https://www.unk.edu/first-time-freshmen-scholarships.php"
+  },
+  {
+    "provider": "New Mexico Tech",
+    "ids": ["C900", "C901", "C902", "C903"],
+    "mode": "single",
+    "step": "Use New Mexico Tech’s combined admission and scholarship application. Get accepted before March 1 for freshman review. Check residency and test score rules for tuition discounts alongside merit awards.",
+    "source": "https://www.nmt.edu/finaid/scholarships.php"
+  },
+  {
+    "provider": "Mississippi State University",
+    "ids": ["C2157", "C2158", "C2159"],
+    "mode": "shared",
+    "step": "Submit the Mississippi State general form, then complete each supplement by March 1. Adtran needs employment verification, Barnes asks about fraternity membership and Kennedy requires disability documentation.",
+    "source": "https://msstate.academicworks.com/"
+  },
+  {
     "provider": "California State University, Sacramento",
     "ids": ["C2038", "C2039", "C2040", "C2041", "C2042", "C2043", "C2044"],
     "mode": "shared",
     "step": "Submit the MySacState general form first. Check each award for extras by March 2. Academic and Creative Excellence needs a portfolio and reflection, Golub needs a faculty letter and Bania needs a transcript.",
     "source": "https://csus.academicworks.com/opportunities"
+  },
+  {
+    "provider": "Community Foundation for the Alleghenies",
+    "ids": ["O2291", "O2292", "O2293", "O2294", "O2295", "O2296", "O2297"],
+    "mode": "shared",
+    "step": "Submit the 2027 Easy Apply form with your latest transcript. Use the confirmation page to find matches and finish each supplement by March 5. Check essay prompts before reusing your answers.",
+    "source": "https://www.cfalleghenies.org/scholarships/"
+  },
+  {
+    "provider": "Greater Northwest Kansas Community Foundation",
+    "ids": ["O2403", "O2404", "O2405", "O2406", "O2407", "O2408", "O2409", "O2410"],
+    "mode": "shared",
+    "step": "Submit the Greater Northwest Kansas intake form once. Complete and submit each matched set of questions by March 15. Edits to shared answers carry over. Check that every required reference has arrived.",
+    "source": "https://gnwkcf.org/wp-content/uploads/2026/10/GNWKCF-UA-Application-FAQ-2026-1029.pdf"
+  },
+  {
+    "provider": "Promotional Products Education Foundation",
+    "ids": ["O2579", "O2580", "O2581"],
+    "mode": "single",
+    "step": "Submit the general PPEF form by March 15 at 11:59 p.m. Central. Provide the qualifying employer and check FAFSA documentation for need-based awards. The form can match several awards, but you can receive only one.",
+    "source": "https://apply.mykaleidoscope.com/program/PPEFGeneral2027"
+  },
+  {
+    "provider": "Brainerd Public Schools Foundation",
+    "ids": ["O2427", "O2428", "O2429", "O2430", "O2431", "O2432", "O2433", "O2434", "O2435", "O2436"],
+    "mode": "single",
+    "step": "Submit Brainerd’s General Scholarship Application in Academic Works by March 16. Use a personal email instead of your ISD 181 address. Describe coursework and activities that qualify you for individual funds.",
+    "source": "https://bpsf.org/scholarships"
+  },
+  {
+    "provider": "Pike Township Educational Foundation",
+    "ids": ["O2394", "O2395", "O2396", "O2397"],
+    "mode": "shared",
+    "step": "Gather your résumé, transcript and essays before submitting the Pike form by March 21. Check for award-specific attachments. Grissom-Wilkins requires a teacher’s letter and Taylor M. Owens needs one to three references.",
+    "source": "https://pike-ef.org/scholarships/"
+  },
+  {
+    "provider": "University of the Aftermarket Foundation",
+    "ids": ["O911", "O1524", "O1525", "O1526", "O1527", "O1528", "O1529", "O1530", "O1531", "O1532", "O1533", "O1534"],
+    "mode": "shared",
+    "step": "Use the Automotive Scholarships form by March 31. Gather transcripts, a career story and at least one reference. Check extra letter and nomination rules. Pronto requires naming The Pronto Network and a separate vetting form.",
+    "source": "https://automotivescholarships.com/apply-online"
+  },
+  {
+    "provider": "Keokuk Area Community Foundation",
+    "ids": ["O2411", "O2412", "O2413", "O2414", "O2415", "O2416", "O2417", "O2418"],
+    "mode": "shared",
+    "step": "Prepare your transcript and essays before starting the Keokuk and North Lee form. It cannot save drafts. Dickey requires at least 1,000 words. Submit by April 12. Returning recipients should check the renewal form.",
+    "source": "https://www.keokukfoundation.org/scholarshipfaqs"
+  },
+  {
+    "provider": "Winthrop University",
+    "ids": ["C1105", "C1106", "C1107"],
+    "mode": "single",
+    "step": "Complete your Winthrop transfer admission file by June 1 for priority review. Send official transcripts from every college attended. Check whether Admissions can verify Phi Theta Kappa or Bridge participation.",
+    "source": "https://www.winthrop.edu/finaid/academic-scholarships.aspx"
+  },
+  {
+    "provider": "Virginia Peninsula Community College",
+    "ids": ["C2235", "C2236", "C2237", "C2238", "C2239", "C2240"],
+    "mode": "shared",
+    "step": "Apply for admission and file the FAFSA. Use myVPCC to submit the foundation form between April 1 and July 1. Check Recommended Opportunities for extra steps. High school applicants should submit early for priority.",
+    "source": "https://www.vpcc.edu/educational-foundation/scholarships/scholarship-faqs/"
+  },
+  {
+    "provider": "University of Arkansas at Little Rock",
+    "ids": ["C1503", "C1504", "C1505"],
+    "mode": "single",
+    "step": "Apply for transfer admission to UA Little Rock by August 2. Check which courses transfer, your GPA across all colleges and any residency rules. Academic All Star requires designation at an Arkansas two-year college.",
+    "source": "https://ualr.edu/scholarships/transfer/"
   }
 ]

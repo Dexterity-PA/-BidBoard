@@ -1,3 +1,5 @@
+import type { RecordsById } from "./outcomes";
+import { incompatible, finishFirst } from "./priority-portfolio";
 import { exportableDate } from "./award-calendar";
 import { daysUntil, stateTags } from "./listing";
 import { READY_LABELS, estimateEffort, type ReadyItem } from "./effort";
@@ -14,6 +16,7 @@ export const SCOPES = { explore:"Scholarships and contests", scholarship: "Outsi
 export type Preferences = {
   profile: Profile; stage: Stage; ready: ReadyItem[]; minutes: number;
   scope: keyof typeof SCOPES; goal: keyof typeof GOALS; ids: string[];
+  finishMore?:boolean; useHistory?:boolean; avoidFees?:boolean; avoidLetters?:boolean;
   byAward?: Record<string, Partial<Record<ReadyItem,boolean>>>;
   confirmed: string[]; skipped: string[]; estimates: Record<string, number>;
 };
@@ -53,7 +56,7 @@ export function materialChoices(row:BrowseListing,p:Preferences){
   }).sort((a,b)=>b.minutes-a.minutes);
 }
 
-export function evaluate(row: BrowseListing, p: Preferences, today:string) {
+export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:RecordsById) {
   const { profile, stage, minutes } = p;
   const ready=readyFor(row.id,p);
   const gate = priorityGates(row, profile, stage, today);
@@ -64,7 +67,14 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string) {
   const override = validMinutes(p.estimates[row.id]) ? p.estimates[row.id] : null;
   const cost = override ?? effort.high;
   const skipped = p.skipped.includes(row.id);
-  const conflict = stop || gate.conflicts[0];
+  const historyBlock = p.useHistory && log?.[row.id] && log[row.id].status!=="in_progress" ? "Submitted, decided or skipped in your time log. Turn off Use my time log to review again." :
+    p.useHistory && log && (row.id==="P150" || row.id==="O1055") && Object.values(log).some(r=>incompatible(row.id,r.id) && !["skipped","in_progress"].includes(r.status)) ?
+      "Your time log includes a conflicting contest entry. You may enter only one." : undefined;
+  const needsLetter = p.avoidLetters && !ready.includes("letter") && effort.tasks.some(t=>/recommend/i.test(t.label));
+  const preferenceBlock = p.avoidFees && row.tags.includes("fee") ? "You chose to avoid listed fees." :
+    needsLetter ?
+      "You chose to avoid new recommendations. Mark the letter ready or change your preferences." : undefined;
+  const conflict = stop || gate.conflicts[0] || historyBlock || preferenceBlock;
   const confirmed = !conflict && !hold && p.confirmed.includes(row.id);
   const originalWork=row.type==="competition" && !row.tags.some(t=>["essay","short-essay","essays"].includes(t));
   const questions = [...new Set([
@@ -82,6 +92,7 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string) {
   const mismatch = place.length > 0 && !!profile.state && !nearby;
   const remaining = left ?? Infinity;
   const urgency = remaining <= 7 ? 4 : remaining <= 21 ? 3 : remaining <= 45 ? 2 : remaining <= 90 ? 1 : 0;
+  const extraWork = originalWork && !override && !ready.includes("portfolio");
   const fits = cost <= minutes;
   const effortWeight = cost <= 45 ? 3 : cost <= 90 ? 2 : cost <= 180 ? 1 : 0;
   const hasMaterial = effort.tasks.some(t=>t.prepared) && !override;
@@ -96,15 +107,15 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string) {
   );
   const fit = (fieldMatch?4:0) + (nearby ? 4 : mismatch ? -6 : 0) + Math.min(3,aligned) + (hasMaterial ? 1 : 0);
   const benefit = reward.band * 2;
-  const risk = confirmed ? 0 : Math.min(4,questions.length) + Math.min(2,effort.dependencies.length);
+  const risk = confirmed ? 0 : Math.min(4,questions.length - (specific.has(row.id)?1:0)) + Math.min(2,effort.dependencies.length);
   const factors = [
-    { label:"Fits the full time budget", points: fits?5:0 },
+    { label:"Fits the full time budget", points: fits&&!extraWork?5:0 },
     { label:"Shorter application", points:effortWeight },
     { label:"Approaching date", points:urgency },
     { label:"Published award band", points:benefit },
     { label:"Profile and prepared materials", points:fit },
     { label:"Checks and dependencies", points:-risk },
-    { label:"Extra project work", points:originalWork && !override ? -4 : 0 },
+    { label:"Extra project work", points:extraWork ? -4 : 0 },
     { label:"Fee", points:row.tags.includes("fee") ? -3 : 0 },
   ].filter(f=>f.points!==0);
   const score = factors.reduce((acc,f)=>acc+f.points,0);
@@ -128,7 +139,7 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string) {
     mismatch || (route && !listedStage) ? 3 : special ? 2 : 1;
   const order = [
     skipped ? -1 : 0, conflict ? 1 : 0, hold ? 1 : 0, confirmed ? 0 : 1, reach,
-    ...(p.goal==="quick"?[cost]:p.goal==="value"?[-benefit]:p.goal==="soon"?[remaining]:[]),
+    ...(p.goal==="quick"?[extraWork?1:0,cost]:p.goal==="value"?[-benefit]:p.goal==="soon"?[remaining]:[]),
     -score, remaining, cost, -benefit,
   ];
   const sortNote = confirmed ? "You confirmed eligibility and timing." : p.scope==="list" ? "You selected this award." :
@@ -153,7 +164,7 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string) {
     ...(urgency >= 3 && remaining >= 0 ? [remaining === 0 ? "Check today’s cutoff." : "Only " + remaining + (remaining === 1 ? " day" : " days") + " to the listed date."] : []),
     timeReason,
   ];
-  return {row,gate,effort,reward,factors,sortNote,override,cost,confirmed,skipped,conflict,hold,questions,lane,order,why,fits,left};
+  return {row,gate,effort,reward,factors,sortNote,override,cost,confirmed,skipped,conflict,hold,questions,lane,reach,extraWork,needsLetter,order,why,fits,left};
 }
 
 export type Decision = ReturnType<typeof evaluate>;
@@ -164,10 +175,10 @@ export function compareDecisions(a: Decision, b: Decision) {
   return a.row.id.localeCompare(b.row.id,"en");
 }
 
-export function priorities(rows: BrowseListing[], p: Preferences, today:string) {
+export function priorities(rows: BrowseListing[], p: Preferences, today:string, log?:RecordsById) {
   const ids = new Set(p.ids);
   const results = rows.filter(row=>p.scope==="list" ? ids.has(row.id) : p.scope==="all" || (p.scope==="explore" && row.type!=="college-program") || p.scope===row.type)
-    .map(row=>evaluate(row,p,today)).sort(compareDecisions);
+    .map(row=>evaluate(row,p,today,log)).sort(compareDecisions);
   return {
     start: results.filter(r=>r.lane==="start"),
     check: results.filter(r=>r.lane==="check"),
@@ -203,17 +214,17 @@ export function sessionSteps(block:Block) {
   });
 }
 
-export function sessionPlan(groups:ReturnType<typeof priorities>, minutes:number, shared:ReadonlyMap<string,string> = new Map()) {
+export function sessionPlan(groups:ReturnType<typeof priorities>, minutes:number, shared:ReadonlyMap<string,string> = new Map(), finishMore=false) {
   const blocks:Block[]=[];
   const used = new Set<string>();
   let remaining = minutes;
   // Count a shared application only once. Never reserve writing time for an
   // unconfirmed applicant. They can unlock that block by checking the rules.
-  const ordered = groups.start;
+  const ordered = finishMore ? finishFirst(groups.start,minutes,shared) : groups.start;
   for (const d of ordered) {
     if (remaining < 5 || blocks.length === 3) break;
     const key = shared.get(d.row.id) ?? (pinnedProvider(d));
-    if (used.has(key) || d.hold || d.conflict || d.skipped) continue;
+    if (used.has(key) || d.hold || d.conflict || d.skipped || blocks.some(b=>incompatible(d.row.id,b.decision.row.id))) continue;
     const work = d.confirmed;
     const kind = !work ? "review" : d.cost > remaining ? "begin" : "work";
     // Keep the first pass useful even if the full application needs several sessions.
