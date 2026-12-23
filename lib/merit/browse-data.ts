@@ -10,6 +10,7 @@ export const browseListings = LISTINGS.map((listing) => {
     review?.sourceUrls.includes(listing.sources[0]) && ["supported", "corrected"].includes(review.checks?.deadline ?? "");
   return {
     ...(checked && review ? { dateChecked: review.checkedAt } : {}),
+    verified: review?.outcome === "verified",
     ...listing, notes: "", sources: listing.sources.slice(0, 1),
     topics: SCHOLARSHIP_TOPICS.filter((topic) => topic.includes(listing)).map((topic) => topic.slug),
     tier: awardTier(listing), hint: coverageHint(listing),

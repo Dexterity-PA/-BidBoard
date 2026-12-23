@@ -1,0 +1,411 @@
+[
+  {
+    "id": "P014",
+    "reason": "Students in grades 10 to 12 or college can apply without a GPA cutoff.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P015",
+    "reason": "U.S. residents age 14 and up can enter with college or trade school plans.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P016",
+    "reason": "U.S. residents age 14 and up have until fall 2031 to start an eligible program.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P019",
+    "reason": "High school juniors through graduate students can apply with a 2.5 GPA.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P020",
+    "reason": "U.S. residents age 14 and up can write about a gift in up to 250 words.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P021",
+    "reason": "High school sophomores through college students may write on any topic.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P091",
+    "reason": "Part-time and full-time students can apply with a 2.5 GPA and a short essay.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P093",
+    "reason": "High school juniors, seniors and current postsecondary students may apply.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P096",
+    "reason": "Grades and test scores do not affect selection for this short personal essay.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P098",
+    "reason": "U.S. residents age 14 and up have until fall 2032 to start an eligible program.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P099",
+    "reason": "U.S. residents age 14 and up may submit a real or fictional funny story.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P101",
+    "reason": "Students ages 16 to 26 can submit a video or an essay with photos.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P127",
+    "reason": "Admitted seniors and university undergraduates can write about travel.",
+    "stages": [
+      "senior",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P447",
+    "reason": "U.S. citizens with a 3.0 GPA and four-year college plans can apply across incomes.",
+    "stages": [
+      "senior"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P648",
+    "reason": "Students in grades 9 to 12, college or graduate school can submit one paragraph.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P649",
+    "reason": "A one-paragraph response is open to high school, college and graduate students.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P651",
+    "reason": "U.S. citizens in grades 11 or 12 or college can enter with a 2.5 GPA.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O791",
+    "reason": "All majors and citizenships qualify for 2027 seniors with a 3.0 unweighted GPA.",
+    "stages": [
+      "senior"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2560",
+    "reason": "The 2.0 GPA cutoff applies to admitted seniors through graduate students.",
+    "stages": [
+      "senior",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2562",
+    "reason": "Students 18 or older at college enrollment can submit an essay or video.",
+    "stages": [
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2563",
+    "reason": "The 2.0 GPA cutoff covers community college through professional school.",
+    "stages": [
+      "senior",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2565",
+    "reason": "College, trade and graduate students can apply without a GPA minimum.",
+    "stages": [
+      "senior",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2566",
+    "reason": "Any major qualifies for part-time or full-time students with a 3.0 GPA.",
+    "stages": [
+      "senior",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2569",
+    "reason": "U.S. citizens and permanent residents can pursue certificates or degrees.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2570",
+    "reason": "High school, college and graduate students can choose from three writing prompts.",
+    "stages": [
+      "senior",
+      "younger",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2572",
+    "reason": "The class of 2027 can pursue career training or a two-year or four-year degree.",
+    "stages": [
+      "senior"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "O2583",
+    "reason": "Graduating seniors and students in trade, college or graduate programs can enter.",
+    "stages": [
+      "senior",
+      "college",
+      "transfer",
+      "graduate"
+    ],
+    "worldwide": false
+  },
+  {
+    "id": "P148",
+    "reason": "High school teams ages 14 to 18 need an advisor. The final takes place in person.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O822",
+    "reason": "Teams of one to three from one school need an advisor and a $100 entry fee.",
+    "stages": [
+      "college",
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O747",
+    "reason": "Grades 9 to 12 can submit a poem for free. Entries close early at 1,000 poems.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O756",
+    "reason": "High school students can enter an English essay on international affairs for free.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O824",
+    "reason": "Present high school research in three minutes. Winners outside the U.S. need PayPal.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O2528",
+    "reason": "Full-time engineering students need one term of study related to vertical flight.",
+    "stages": [
+      "college",
+      "graduate"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O836",
+    "reason": "Students through grade 12 can enter. The scholarship requires a conference talk.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "P130",
+    "reason": "High school students take a free course and pitch in English in under five minutes.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "P109",
+    "reason": "Students ages 11 to 19 need a teacher sponsor for their handmade artwork.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O917",
+    "reason": "Cybersecurity students need work authorization in their region without sponsorship.",
+    "stages": [
+      "college"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O1053",
+    "reason": "Grades 7 to 12 can enter an English essay spanning two continents and two centuries.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "O743",
+    "reason": "Grades 6 to 12 need adult confirmation. Winners must send their original artwork.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  },
+  {
+    "id": "P108",
+    "reason": "Ages 11 to 18 can enter with an adult sponsor before starting college.",
+    "stages": [
+      "senior",
+      "younger"
+    ],
+    "worldwide": true
+  }
+]

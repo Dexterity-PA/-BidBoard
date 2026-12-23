@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, memo, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { formatISODate, requirements, TYPE_LABEL, type MeritListing } from "@/lib/merit/listing";
 import { COMPARISON_STORAGE_KEY, MAX_COMPARISON_AWARDS, officialComparisonSource, parseComparisonIds, toggleComparisonId } from "@/lib/merit/comparison";
 import { kitPath } from "@/lib/merit/kit";
+import { EFFORT_NOTE, estimateEffort } from "@/lib/merit/effort";
+import { effortRange, isIndividual, priorityPath } from "@/lib/merit/priority-path";
 import CalendarDownload from "./CalendarDownload";
 import { useLocalDate } from "./useLocalDate";
 import styles from "./AwardComparison.module.css";
@@ -79,7 +81,7 @@ export function AwardComparisonProvider({ listings, children, pending = false }:
   return (
     <ComparisonContext.Provider value={{
       selected,
-      ready,
+      ready: ready && !pending,
       open,
       setOpen: (next) => setSelection((current) => ({ ...current, open: next && current.ids.length > 0 })),
       toggle: (id) => { if (validIds.has(id)) setSelection((current) => withSelectedIds(current, toggleComparisonId(current.ids, id))); },
@@ -109,8 +111,35 @@ export function CompareAwardButton({ listing }: { listing: MeritListing }) {
   );
 }
 
+export const AwardWork = memo(function AwardWork({ listing, detailed = false }: { listing: MeritListing; detailed?: boolean }) {
+  if (!isIndividual(listing)) return detailed ? <>Check each award’s requirements separately.</> : null;
+  const effort = estimateEffort(listing);
+  const mainTask = effort.tasks.reduce((largest, task) => task.high >= largest.high ? task : largest);
+  const range = effortRange(effort);
+  if (!detailed) {
+    let cue = mainTask.label;
+    if (effort.automatic && listing.type === "college-program") cue = "Assumes admission form is complete";
+    else if (listing.type === "competition") cue = "Entry steps only";
+    // A basic estimate covers eligibility, the form and a final submission check.
+    else if (!effort.automatic && effort.tasks.length === 3) cue = "Form and basic checks only";
+    return (
+      <span className={styles.work}>
+        <span className={styles.time}>Est. {range}</span>
+        <span>{cue}</span>
+      </span>
+    );
+  }
+  return <>
+    <strong className={styles.time}>{range}</strong>
+    <p>{mainTask.label}</p>
+    {effort.dependencies.map(dependency => <p key={dependency}>{dependency}</p>)}
+    {effort.warnings.map(warning => <p key={warning} className={styles.warning}>{warning}</p>)}
+  </>;
+});
+
 export function AwardComparisonTray() {
-  const { selected, remove, clear, open, setOpen } = useComparison();
+  const { selected, ready, remove, clear, open, setOpen } = useComparison();
+  const selectedIds = selected.map(listing => listing.id);
   const today = useLocalDate("");
   const regionId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -161,12 +190,17 @@ export function AwardComparisonTray() {
           <h2 ref={headingRef} tabIndex={-1}>Your award comparison</h2>
           <button type="button" className={styles.textButton} onClick={() => { setOpen(false); triggerRef.current?.focus(); }}>Close comparison</button>
         </div>
-        <p className={styles.note}>Compare the listed terms, then confirm current details with each provider. Award amounts may cover different time periods.</p>
-        <Link href={kitPath(selected.map(l=>l.id))} className="lp-inline-link" prefetch={false}>Build a shared materials checklist →</Link>
+        <p className={styles.note}>Award amounts may cover different time periods. Confirm the terms with each provider. {EFFORT_NOTE}</p>
+        <div className={styles.planningLinks}>
+          {ready && <Link href={priorityPath(selectedIds)} className="lp-inline-link" prefetch={false}>
+            Prioritize {selected.length} selected {selected.length === 1 ? "award" : "awards"} →
+          </Link>}
+          <Link href={kitPath(selectedIds)} className="lp-inline-link" prefetch={false}>Build a shared materials checklist →</Link>
+        </div>
         <CalendarDownload rows={selected} today={today} comparison />
         <div className={styles.scroll} tabIndex={0} role="region" aria-label="Award comparison table; scroll horizontally to see all awards">
           <table className={styles.table}>
-            <caption className={styles.srOnly}>Award amounts, deadlines, application requirements and eligibility for selected awards</caption>
+            <caption className={styles.srOnly}>Award amounts, deadlines, estimated work, application requirements and eligibility for selected awards</caption>
             <thead><tr><th scope="col">Award details</th>{selected.map((listing) => <th scope="col" key={listing.id}>
               <span className={styles.provider}>{listing.provider}</span>
               <Link href={`/scholarships/${listing.slug}`} className={styles.awardLink}>{listing.name}</Link>
@@ -178,6 +212,10 @@ export function AwardComparisonTray() {
                 {listing.deadlineDate ? <time dateTime={listing.deadlineDate} className={styles.date}>{formatISODate(listing.deadlineDate)}</time> : <strong className={styles.date}>Exact date not confirmed</strong>}
                 {listing.deadline.trim() && <p>{listing.deadline}</p>}
               </td>)}</tr>
+              <tr>
+                <th scope="row">Estimated work</th>
+                {selected.map(listing => <td key={listing.id}><AwardWork listing={listing} detailed /></td>)}
+              </tr>
               <tr><th scope="row">How to apply</th>{selected.map((listing) => <td key={listing.id}>{listing.apply.trim() || "Application instructions not listed"}</td>)}</tr>
               <tr><th scope="row">Requirements</th>{selected.map((listing) => <td key={listing.id}>
                 {requirements(listing).length > 0 ? <ul className={styles.requirements}>{requirements(listing).map((requirement) => <li key={requirement}>{requirement}</li>)}</ul> : "No separate checklist listed. Check the application instructions."}

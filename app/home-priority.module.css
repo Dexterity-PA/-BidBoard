@@ -1,0 +1,176 @@
+.intro {
+  min-width: 0;
+}
+
+.intro .summary {
+  max-width: 48ch;
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+
+.budget {
+  margin-top: 24px;
+}
+
+.budget h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.budget h2 svg {
+  flex: none;
+  color: var(--m-green);
+}
+
+.durations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  color: white;
+}
+
+.durations a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 52px;
+  padding: 12px clamp(14px, 1.5vw, 20px);
+  background: var(--m-green);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  transition: background .15s;
+}
+
+.durations a svg {
+  flex: none;
+  color: #bde5ce;
+  transition: transform .15s;
+}
+
+.durations a:is(:hover, :focus-visible) {
+  background: var(--m-green-hover);
+}
+
+.durations a:is(:hover, :focus-visible) svg {
+  transform: translateX(2px);
+  color: white;
+}
+
+.search {
+  margin-top: 22px;
+  border-top: 1px solid #dbe6dc;
+  padding-top: 22px;
+}
+
+.search :global(.lp-search) {
+  margin-top: 0;
+}
+
+.search :global(.lp-search-btn) {
+  color: var(--m-green-ink) !important;
+  background: var(--m-green-soft);
+}
+
+.search :global(.lp-search-btn:hover) {
+  background: #d5e9dc;
+}
+
+.search .actions {
+  margin-top: 8px;
+  justify-content: space-between;
+}
+
+.navigation {
+  min-width: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.navigation .prioritize {
+  font-weight: 600;
+  color: var(--m-green);
+}
+
+@media (max-width: 940px) {
+  .navigation .calculator {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .navigation .calendar {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .budget {
+    margin-top: 20px;
+  }
+
+  .budget h2 {
+    gap: 7px;
+    font-size: 16px;
+  }
+
+  .durations {
+    gap: 7px;
+    margin: 10px 0 8px;
+  }
+
+  .durations a {
+    min-height: 48px;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .search {
+    margin-top: 17px;
+    padding-top: 17px;
+  }
+
+  .search .actions {
+    gap: 4px 10px;
+    margin-top: 4px;
+  }
+
+  .search .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .navigation .guides {
+    display: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .navigation :global(.m-nav-link) {
+    padding-inline: 2px;
+  }
+
+  .durations a {
+    justify-content: center;
+  }
+
+  .durations a svg {
+    display: none;
+  }
+
+  .search .actions {
+    font-size: 13px;
+  }
+}

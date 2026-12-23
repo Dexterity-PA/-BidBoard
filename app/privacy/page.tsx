@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/merit/SiteChrome";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnalyticsPreference } from "@/components/merit/AnalyticsPreference";
 
 /* ─── Design tokens (mirrors app/page.tsx) ─────────────────────── */
@@ -81,7 +81,6 @@ const subHeading: React.CSSProperties = {
 /* ─── Privacy Page ──────────────────────────────────────────────── */
 export default function PrivacyPage() {
   const [activeId, setActiveId] = useState<string>(SECTIONS[0].id);
-  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -96,16 +95,12 @@ export default function PrivacyPage() {
     );
 
     SECTIONS.forEach(({ id }) => {
-      const el = sectionRefs.current[id];
+      const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
   }, []);
-
-  const setRef = (id: string) => (el: HTMLElement | null) => {
-    sectionRefs.current[id] = el;
-  };
 
   return (
     <div className="m-page">
@@ -189,7 +184,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p style={{ ...prose(14), color: C.textFaint }}>
-              Last updated: October 18, 2026
+              Last updated: December 23, 2026
             </p>
             <p style={{ ...prose(15), marginTop: 12 }}>
               Here’s what we collect, how we use it and the choices you have. Each section starts with a short summary.
@@ -199,7 +194,6 @@ export default function PrivacyPage() {
           {/* ── Section: What We Collect ── */}
           <section
             id="what-we-collect"
-            ref={setRef("what-we-collect")}
             style={{ marginBottom: 56 }}
           >
             <h2 style={sectionHeading}>What We Collect</h2>
@@ -263,7 +257,6 @@ export default function PrivacyPage() {
           {/* ── Section: How We Use It ── */}
           <section
             id="how-we-use-it"
-            ref={setRef("how-we-use-it")}
             style={{ marginBottom: 56 }}
           >
             <h2 style={sectionHeading}>How We Use It</h2>
@@ -277,16 +270,17 @@ export default function PrivacyPage() {
 
             <p style={subHeading}>Scholarship Matching</p>
             <p style={prose()}>
-              We use your profile data and OpenAI-generated embeddings to rank and surface
-              scholarships that best match your background and goals. This matching runs
-              entirely within Meritously's infrastructure. Your profile is not shared with
-              OpenAI beyond the embedding generation step.
+              Public scholarship search and prioritization compare your answers against the catalogue in your browser.
+              The optional matching profile stays in local storage until you clear it. The priority planner uses
+              tab storage for your selections, time estimates and answers. Reset the plan to clear these choices.
+              Opening an award or checklist requests that page and its selected award IDs.
+              Account tools that use embeddings are separate from this local comparison.
             </p>
 
             <p style={subHeading}>Essay Engine</p>
             <p style={prose()}>
-              When you use Meritously's essay tools, your profile and essay drafts may be
-              processed by OpenAI's API to generate suggestions. Only the data necessary
+              When you use Meritously&apos;s essay tools, your profile and essay drafts may be
+              processed by OpenAI&apos;s API to generate suggestions. Only the data necessary
               for a given request is sent. We do not send your entire profile
               indiscriminately.
             </p>
@@ -309,10 +303,9 @@ export default function PrivacyPage() {
           {/* ── Section: What We Don't Do ── */}
           <section
             id="what-we-dont-do"
-            ref={setRef("what-we-dont-do")}
             style={{ marginBottom: 56 }}
           >
-            <h2 style={sectionHeading}>What We Don't Do</h2>
+            <h2 style={sectionHeading}>What We Don&apos;t Do</h2>
 
             <div
               style={{
@@ -341,7 +334,7 @@ export default function PrivacyPage() {
                 gap: 8,
               }}
             >
-              <li>Share your personal information with scholarship providers or universities without your explicit action (e.g., you clicking "Apply").</li>
+              <li>Share your personal information with scholarship providers or universities without your explicit action (e.g., you clicking &quot;Apply&quot;).</li>
               <li>Use your essays or profile data to train AI models without your explicit, opt-in consent.</li>
               <li>Send marketing emails to third parties on behalf of sponsors or partners.</li>
               <li>Use third-party advertising networks or tracking pixels.</li>
@@ -352,7 +345,6 @@ export default function PrivacyPage() {
           {/* ── Section: Third-Party Services ── */}
           <section
             id="third-party"
-            ref={setRef("third-party")}
             style={{ marginBottom: 56 }}
           >
             <h2 style={sectionHeading}>Third-Party Services</h2>
@@ -406,7 +398,6 @@ export default function PrivacyPage() {
           {/* ── Section: Data Retention ── */}
           <section
             id="data-retention"
-            ref={setRef("data-retention")}
             style={{ marginBottom: 56 }}
           >
             <h2 style={sectionHeading}>Data Retention</h2>
@@ -444,7 +435,6 @@ export default function PrivacyPage() {
           {/* ── Section: Your Rights ── */}
           <section
             id="your-rights"
-            ref={setRef("your-rights")}
             style={{ marginBottom: 56 }}
           >
             <h2 style={sectionHeading}>Your Rights</h2>
@@ -509,7 +499,6 @@ export default function PrivacyPage() {
           {/* ── Section: Cookies ── */}
           <section
             id="cookies"
-            ref={setRef("cookies")}
             style={{ marginBottom: 56 }}
           >
             <h2 style={sectionHeading}>Cookies</h2>
@@ -523,7 +512,7 @@ export default function PrivacyPage() {
             <p style={subHeading}>Essential Cookies</p>
             <p style={prose()}>
               These cookies are required for Meritously to function. They include your
-              session token (managed by Clerk) and a cookie that remembers whether you've
+              session token (managed by Clerk) and a cookie that remembers whether you&apos;ve
               completed onboarding. You cannot opt out of essential cookies without also
               disabling your account session.
             </p>
@@ -543,7 +532,7 @@ export default function PrivacyPage() {
               have no regional or device information.
             </p>
 
-            <p style={subHeading}>What We Don't Use</p>
+            <p style={subHeading}>What We Don&apos;t Use</p>
             <p style={prose()}>
               Meritously does not use advertising cookies, retargeting pixels, or third-party
               tracking scripts (e.g., Google Ads, Meta Pixel, LinkedIn Insight Tag).
@@ -563,21 +552,20 @@ export default function PrivacyPage() {
           {/* ── Section: Children's Privacy ── */}
           <section
             id="childrens-privacy"
-            ref={setRef("childrens-privacy")}
             style={{ marginBottom: 56 }}
           >
-            <h2 style={sectionHeading}>Children's Privacy</h2>
+            <h2 style={sectionHeading}>Children&apos;s Privacy</h2>
 
             <div style={calloutBox}>
               <strong>Plain English:</strong> Meritously is not for children under 13. If
-              you're under 13, please don't create an account. If we discover we've
-              collected data from a child under 13, we'll delete it immediately.
+              you&apos;re under 13, please don&apos;t create an account. If we discover we&apos;ve
+              collected data from a child under 13, we&apos;ll delete it immediately.
             </div>
 
             <p style={prose()}>
               Meritously is not directed at children under the age of 13. We do not
               knowingly collect personal information from children under 13 in compliance
-              with the Children's Online Privacy Protection Act (COPPA).
+              with the Children&apos;s Online Privacy Protection Act (COPPA).
             </p>
             <p style={{ ...prose(), marginTop: 12 }}>
               If you are between 13 and 18, we recommend reviewing this Privacy Policy with
@@ -601,7 +589,6 @@ export default function PrivacyPage() {
           {/* ── Section: Policy Changes ── */}
           <section
             id="policy-changes"
-            ref={setRef("policy-changes")}
             style={{ marginBottom: 56 }}
           >
             <h2 style={sectionHeading}>Changes to This Policy</h2>
@@ -614,7 +601,7 @@ export default function PrivacyPage() {
               We may update this Privacy Policy from time to time. When we make a
               substantive change (one that affects your rights or how we use your data),
               we will notify you by email at least 14 days before the change takes
-              effect and update the "Last updated" date at the top of this page.
+              effect and update the &quot;Last updated&quot; date at the top of this page.
             </p>
             <p style={{ ...prose(), marginTop: 12 }}>
               Cosmetic or clarifying changes (e.g., fixing a typo, improving wording
@@ -634,7 +621,6 @@ export default function PrivacyPage() {
           {/* ── Section: Contact ── */}
           <section
             id="contact"
-            ref={setRef("contact")}
             style={{ marginBottom: 16 }}
           >
             <h2 style={sectionHeading}>Contact</h2>

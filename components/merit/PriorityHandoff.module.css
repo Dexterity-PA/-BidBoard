@@ -1,0 +1,35 @@
+.handoff {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  border-radius: var(--m-radius);
+  padding: 14px 16px;
+}
+.tracker { background: var(--m-green-soft); }
+.kit {
+  background: var(--m-surface);
+  border: 1px solid #d2dfd4;
+  margin: 16px 0;
+}
+.copy {
+  flex: 1 1 290px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.45;
+  color: var(--m-green-ink);
+}
+.copy span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--m-muted);
+}
+.handoff a { min-height: 38px; }
+@media (max-width: 480px) {
+  .handoff a { width: 100%; min-height: 42px; }
+}
+@media print {
+  .handoff { display: none; }
+}

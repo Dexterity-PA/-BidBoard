@@ -1,0 +1,22 @@
+.prioritize {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--m-green-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.prioritize[href] { color: var(--m-green-ink); }
+.prioritize:hover:not(:disabled) { background: #d7eade; }
+.prioritize:disabled { background: var(--m-paper); color: var(--m-muted); }
+
+@media (max-width: 580px) {
+  .prioritize { min-height: 38px; margin-block: 4px; }
+}

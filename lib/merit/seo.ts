@@ -2,9 +2,18 @@ import type { Metadata } from "next";
 import { getVerification, type MeritListing } from "./catalog";
 import { getScholarshipTopic, TOPIC_BY_TYPE, topicPath } from "./topics";
 import { deadlineLabel } from "./deadline-status";
+import { isIndividual } from "./priority-path";
 import { SITE_DESCRIPTION, SITE_URL } from "./site";
 
 export { SITE_URL };
+
+/** Publication of the time estimates changed individual award pages without rechecking their sources. */
+export const PRIORITY_PUBLISHED = "2026-12-23";
+
+export function listingModifiedDate(listing: MeritListing): string | undefined {
+  const reviewed = getVerification(listing)?.checkedAt;
+  return isIndividual(listing) && (!reviewed || reviewed < PRIORITY_PUBLISHED) ? PRIORITY_PUBLISHED : reviewed;
+}
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   return {
@@ -112,6 +121,7 @@ export function listingStructuredData(listing: MeritListing) {
         description: listingDescription(listing),
         inLanguage: "en-US", isAccessibleForFree: true,
         citation: listing.sources,
+        dateModified: listingModifiedDate(listing),
         ...(evidence?.outcome === "verified" || evidence?.outcome === "partial"
           ? { lastReviewed: evidence.checkedAt }
           : {}),

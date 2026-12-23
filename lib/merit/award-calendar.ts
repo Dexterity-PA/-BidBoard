@@ -10,7 +10,7 @@ export function exportableDate(row: BrowseListing, today: string) {
   if (!today || !row.dateChecked || !row.deadlineDate || row.deadlineDate < today ||
       !isCalendarDate(row.dateChecked) || !isCalendarDate(row.deadlineDate) ||
       row.status === "excluded" || row.tags.includes("needs-split") || !officialComparisonSource(row.sources)) return false;
-  const age = daysUntil(row.dateChecked, today);
+  const age = daysUntil(today, row.dateChecked);
   // An overnight local/UTC difference can make a check appear one day ahead.
   return age >= -1 && age < VERIFICATION_STALE_DAYS;
 }

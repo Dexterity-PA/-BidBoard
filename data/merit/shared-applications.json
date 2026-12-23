@@ -1,0 +1,205 @@
+[
+  {
+    "provider": "Western Kentucky University",
+    "ids": ["C2190", "C2191", "C2192", "C2193", "C2194", "C2195", "C2196", "C2197"],
+    "mode": "shared",
+    "step": "Use your WKU email to submit the TOPDollar general application by January 1. Check Recommended for the Alexis Swift reflection and the Ann Rose Baird Richards essay on Chi Omega’s six principles. Each has a 500-word limit.",
+    "source": "https://wku.academicworks.com/"
+  },
+  {
+    "provider": "American Society of Radiologic Technologists Foundation",
+    "ids": ["O2500", "O2501", "O2502", "O2503", "O2504", "O2505", "O2506", "O2507", "O2508", "O2509", "O2510", "O2511", "O2512", "O2513", "O2514", "O2515", "O2516", "O2517", "O2518", "O2519", "O2520", "O2521", "O2522", "O2523", "O2524", "O2525"],
+    "mode": "single",
+    "step": "Submit the ASRT general application once by January 11. Entry-level applicants need their program to verify GPA by that date. Check the training level for each award. ASRT awards at most one scholarship per year.",
+    "source": "https://www.asrt.org/foundation/programs/scholarship-faq"
+  },
+  {
+    "provider": "Community Foundation Serving Western Virginia",
+    "ids": ["O1609", "O1610", "O1611"],
+    "mode": "shared",
+    "step": "Submit the universal application with transcripts, a résumé and three essay answers by January 13 at 5 p.m. Check matches for extras. Students at schools in Roanoke Valley or Wythe or Smyth County need two letters.",
+    "source": "https://www.cfwesternva.org/student-online-application-instructions/"
+  },
+  {
+    "provider": "East Carolina University",
+    "ids": ["C2200", "C2201", "C2202", "C2203", "C2204", "C2205", "C2206", "C2207", "C2208", "C2209", "C2210", "C2211", "C2212"],
+    "mode": "shared",
+    "step": "Sign the ECUAWard general application by January 15. Business students must also complete the college form. Check Recommended Opportunities for supplements such as Alliance One’s employer letter.",
+    "source": "https://ecu.academicworks.com/"
+  },
+  {
+    "provider": "Civil Air Patrol",
+    "ids": ["P318", "O2538", "O2539", "O2540", "O2541", "O2542"],
+    "mode": "shared",
+    "step": "In Registration Zone, complete the survey, primary Scholarship event and at least one subevent before noon Central on January 15. Upload three PDFs, check for extra documents and confirm unit and wing approvals.",
+    "source": "https://www.gocivilairpatrol.com/programs/cadets/cadetinvest/application-procedures"
+  },
+  {
+    "provider": "Texas Woman’s University",
+    "ids": ["C1071", "C1072", "C1073", "C2156"],
+    "mode": "shared",
+    "step": "Apply to TWU and activate Pioneer Portal. Submit the General Scholarship Application, then the Distinguished Scholar Programs form by January 17. TWU invites selected finalists to interviews on February 5–6.",
+    "source": "https://twu.edu/scholar-programs/how-to-apply/"
+  },
+  {
+    "provider": "Ventura County Community Foundation",
+    "ids": ["O2338", "O2339", "O2340", "O2341", "O2342", "O2343", "O2344", "O2345", "O2346", "O2347"],
+    "mode": "shared",
+    "step": "Submit the general form and PDF transcript, then open Other Opportunities and finish each fund’s essay by January 29. Request two references early, including a teacher or counselor. Their questionnaires are due February 5.",
+    "source": "https://vccf.org/scholarships/students/student-applicants/"
+  },
+  {
+    "provider": "Southeastern Oklahoma State University",
+    "ids": ["C2150", "C2151", "C2152"],
+    "mode": "shared",
+    "step": "Apply for admission, then complete the general scholarship form and program supplements by January 31. John Massey requires a nomination. Honors and President’s Leadership Class require Scholarship Competition Weekend.",
+    "source": "https://se.academicworks.com/"
+  },
+  {
+    "provider": "San Francisco State University",
+    "ids": ["C2045", "C2046", "C2047"],
+    "mode": "shared",
+    "step": "Use your SF State ID for the general application. Irwin and the disability scholarship require supplements by January 31 and letters by February 5. The SEO fellowship needs its own form and two letters by February 12.",
+    "source": "https://sfsu.academicworks.com/opportunities"
+  },
+  {
+    "provider": "Lander University",
+    "ids": ["C2213", "C2214", "C2215", "C2216", "C2217", "C2218", "C2219", "C2220", "C2221", "C2222", "C2223", "C2224", "C2225", "C2226", "C2227", "C2228"],
+    "mode": "shared",
+    "step": "Submit Lander’s annual form by January 31 for priority. File the FAFSA for need-based awards. Check Recommended for extras such as the Rodgers response. The individual pages list an August 20 deadline.",
+    "source": "https://lander.academicworks.com/"
+  },
+  {
+    "provider": "Nebraska Methodist College",
+    "ids": ["C2092", "C2093", "C2094"],
+    "mode": "single",
+    "step": "Submit your admission application and one Academic and Leadership Scholarships form by February 1. Attach three responses of 300–350 words each. Your program and GPA determine which awards you can earn, up to two.",
+    "source": "https://www.methodistcollege.edu/academic-leadership-scholarship"
+  },
+  {
+    "provider": "Washington State Fair Foundation",
+    "ids": ["O2321", "O2322", "O2323", "O2324", "O2325", "O2326", "O2327", "O2328", "O2329", "O2330", "O2331", "O2332", "O2333", "O2334"],
+    "mode": "shared",
+    "step": "Use one Blue Ribbon form by February 1 for automatic matching. Check the letter requirements and extra prompts. Lightbody needs a nomination, Community Hero an essay and Anderson a cover letter.",
+    "source": "https://www.thefair.com/foundation/scholarships/"
+  },
+  {
+    "provider": "University of Colorado Colorado Springs",
+    "ids": ["C2000", "C2001", "C2002", "C2003", "C2004", "C2005", "C2006", "C2007", "C2008", "C2009", "C2010"],
+    "mode": "shared",
+    "step": "Submit the general form and check Recommended Opportunities. Finish supplements for Chancellor’s Leadership Class, Gielinski, Kane or Presidential Scholars by February 1. The general portal stays open later.",
+    "source": "https://uccs.academicworks.com/opportunities"
+  },
+  {
+    "provider": "University of Northern Colorado",
+    "ids": ["C2014", "C2015", "C2016", "C2017", "C2018", "C2019", "C2020", "C2021", "C2022", "C2023"],
+    "mode": "shared",
+    "step": "Submit the UNC Scholarship Application, then check Recommended for Hummel, Phelps and Feinstein supplements by February 1. Phelps needs a résumé and signed faculty endorsement. Check automatic matches under Ours.",
+    "source": "https://unco.academicworks.com/opportunities"
+  },
+  {
+    "provider": "South Dakota FFA Foundation",
+    "ids": ["O2422", "O2423", "O2424", "O2425", "O2426"],
+    "mode": "shared",
+    "step": "Graduating seniors submit one South Dakota FFA scholarship application by February 5. Hoffman and Thompson require essays. Thompson finalists also interview online. Each member can receive only one award from this group.",
+    "source": "https://sdffafoundation.org/opportunities/foundation-scholarships/"
+  },
+  {
+    "provider": "Vermont Student Assistance Corporation",
+    "ids": ["O1710", "O1713", "O2251", "O2253", "O2255", "O2256", "O2257", "O2261", "O2262", "O2263", "O2267", "O2268", "O2269", "O2273", "O2275", "O2279", "O2281", "O2286", "O2287", "O2288", "O2289"],
+    "mode": "shared",
+    "step": "Enter each eligible award’s code on the MyVSAC Unified Scholarship Application. Check Required Documents for essays, transcripts and letters. Submit the form online and upload or postmark all materials by February 10.",
+    "source": "https://www.vsac.org/pay/student-aid-options/scholarships/vsac-assisted-scholarships"
+  },
+  {
+    "provider": "Diablo Valley College",
+    "ids": ["C2030", "C2031", "C2032", "C2033", "C2034", "C2035", "C2036", "C2037"],
+    "mode": "single",
+    "step": "Use your InSite login to submit the DVC form, unofficial transcript and 500-word essay by February 11. Check References for both recommendations, including one from a DVC instructor or counselor. Matching is automatic.",
+    "source": "https://www.dvc.edu/financial-aid/types-of-aid/scholarships/dvc-scholarships"
+  },
+  {
+    "provider": "The Community Foundation of Shelby County",
+    "ids": ["O1914", "O1915", "O1916", "O1917", "O2350", "O2351", "O2352", "O2353", "O2354", "O2355", "O2356", "O2357", "O2358", "O2359", "O2360", "O2361", "O2362"],
+    "mode": "shared",
+    "step": "Choose Current High School Senior and request your transcript and references. Enter your FAFSA Student Aid Index for need-based awards. Answer extra questions and click Submit for each match by February 11.",
+    "source": "https://commfoun.com/scholarships/"
+  },
+  {
+    "provider": "Salisbury University",
+    "ids": ["C2118", "C2119", "C2120", "C2121", "C2122", "C2123", "C2124", "C2125", "C2126", "C2127", "C2128", "C2129", "C2130", "C2131", "C2132", "C2133", "C2134"],
+    "mode": "shared",
+    "step": "Submit the SU general form and any program questions. Check for February 14, March 1, March 14 or March 21 deadlines. For Biron, apply for first-year regular admission by January 15 and send audition or portfolio materials by March 14.",
+    "source": "https://salisbury.academicworks.com/"
+  },
+  {
+    "provider": "Peoria Public Schools Foundation",
+    "ids": ["O2374", "O2375", "O2376", "O2377", "O2378", "O2379", "O2380", "O2381", "O2382", "O2383", "O2384", "O2385"],
+    "mode": "shared",
+    "step": "Fill in the foundation’s Common Application once. Open each scholarship you want, answer its questions, attach any required essays, transcripts or letters and submit each form separately by February 14.",
+    "source": "https://ppsfoundation.org/scholarships/applications/"
+  },
+  {
+    "provider": "Valley City State University",
+    "ids": ["C2055", "C2056", "C2057", "C2058", "C2059", "C2060", "C2061", "C2062", "C2063", "C2064", "C2065"],
+    "mode": "single",
+    "step": "Sign in with your Campus Connection credentials and submit the General Application by February 15. These awards match automatically. Check your class year, declared major and any residency or high school restrictions.",
+    "source": "https://vcsu.academicworks.com/"
+  },
+  {
+    "provider": "SUNY Brockport",
+    "ids": ["C2140", "C2141", "C2142", "C2143", "C2144", "C2145", "C2146", "C2147"],
+    "mode": "shared",
+    "step": "Submit the General Application with résumé details and four writing responses. Complete any required department forms, including nursing, education or business if prompted. Drafts left on February 15 do not qualify.",
+    "source": "https://brockport.academicworks.com/"
+  },
+  {
+    "provider": "The Community Foundation of the Rappahannock River Region",
+    "ids": ["O2453", "O2454", "O2455", "O2456", "O2457"],
+    "mode": "shared",
+    "step": "Use the Universal Application to request a transcript from your counselor and a recommendation from a teacher. Check each match for extra questions or references. All materials are due February 15.",
+    "source": "https://www.cfrrr.org/apply/apply-for-a-scholarship/"
+  },
+  {
+    "provider": "Alvin College",
+    "ids": ["C2182", "C2183", "C2184", "C2185", "C2186", "C2187", "C2188", "C2189"],
+    "mode": "shared",
+    "step": "Submit the Scholarship Central general form by February 15 for the earlier awards. For Steve Wheeler Memorial, open Recommended and submit the science course list and written responses by March 1.",
+    "source": "https://alvincollege.academicworks.com/"
+  },
+  {
+    "provider": "University of Massachusetts Amherst",
+    "ids": ["C2108", "C2109", "C2110", "C2111", "C2112", "C2113", "C2114", "C2115", "C2116", "C2117"],
+    "mode": "shared",
+    "step": "Complete the general form, then any college questions. Check each award for extra writing or a recommendation. Deadlines are February 21 and March 3. Confirm each application shows Submitted on your dashboard.",
+    "source": "https://umass.academicworks.com/"
+  },
+  {
+    "provider": "Monroe County Community College",
+    "ids": ["C2068", "C2069", "C2070", "C2071", "C2072", "C2073", "C2074", "C2075", "C2076", "C2077"],
+    "mode": "shared",
+    "step": "Use your MCCC email to complete the general form and required essay. Check Apply-To entries and document lists by March 1. Nyitray needs a counselor letter. The Kirwen and Karau award accepts a teacher or counselor letter.",
+    "source": "https://monroeccc.academicworks.com/"
+  },
+  {
+    "provider": "Henderson State University",
+    "ids": ["C2160", "C2161", "C2162", "C2163", "C2164", "C2165", "C2166", "C2167", "C2168", "C2169", "C2170", "C2171"],
+    "mode": "single",
+    "step": "Sign in with MyHenderson and submit the Foundation general application by March 1. These awards match automatically. Check the criteria for your major and year, and include campus service or leadership where relevant.",
+    "source": "https://www.hsu.edu/henderson-foundation/foundation-scholarships/"
+  },
+  {
+    "provider": "Community Foundation of Mendocino County",
+    "ids": ["O2300", "O2301", "O2302", "O2303", "O2304", "O2305", "O2306", "O2307", "O2308", "O2309", "O2310", "O2311"],
+    "mode": "shared",
+    "step": "Answer the eligibility questions and submit the first matched scholarship. Your main answers and signature carry over. Complete each remaining award’s extra questions and click Submit for each one by March 1.",
+    "source": "https://communityfound.org/grants-scholarships/scholarships/scholarship-programs/"
+  },
+  {
+    "provider": "California State University, Sacramento",
+    "ids": ["C2038", "C2039", "C2040", "C2041", "C2042", "C2043", "C2044"],
+    "mode": "shared",
+    "step": "Submit the MySacState general form first. Check each award for extras by March 2. Academic and Creative Excellence needs a portfolio and reflection, Golub needs a faculty letter and Bania needs a transcript.",
+    "source": "https://csus.academicworks.com/opportunities"
+  }
+]

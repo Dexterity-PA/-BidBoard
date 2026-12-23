@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
 import { COUNSELOR_BLURB, COUNSELOR_DESCRIPTION, COUNSELOR_PATH, COUNSELOR_TITLE, STUDENT_PATHS } from "@/lib/merit/counselor-resources";
 import { GUIDES, guidePath } from "@/lib/merit/blog";
 import { LISTINGS } from "@/lib/merit/catalog";
+import { PRIORITY_PATH, priorityPath } from "@/lib/merit/priority-path";
 import { pageMetadata, serializeJsonLd, SITE_URL } from "@/lib/merit/seo";
 import { PLANNING_AWARDS, PLANNER_CHECKED_AT, PLANNER_PATH, planningDeadlineStatus } from "@/lib/merit/seasonal-planner";
 import plannerStyles from "./SeasonalPlanner.module.css";
@@ -25,9 +26,14 @@ export default function CounselorResourcesPage() {
       <header className="m-guide-index-head">
         <p className="m-eyebrow">For counselors, advisers and college-access organizations</p>
         <h1 className="m-guide-index-title">Scholarship resources you can share.</h1>
-        <p className="m-lede">A place to start a student conversation, a short activity for a group and practical tools families can use at home.</p>
+        <p className="m-lede">Help students choose which scholarship to start first. Compare the work each application needs with the time students have this week.</p>
         <p className="m-body">Explore {LISTINGS.length} scholarship and competition listings and {GUIDES.length} guides. Browsing, guides and downloads are free and don&apos;t require an account. Students can optionally create a free account to save awards and track application tasks.</p>
-        <div className="m-guide-categories"><Link href="/scholarships/directory" className="m-btn m-btn-primary">Browse the directory</Link><a href="#share" className="m-btn m-btn-ghost">Get sharing text</a><a href="/resources/scholarship-starter-kit.txt" download className="m-btn m-btn-ghost">Download student checklist</a></div>
+        <div className="m-guide-categories">
+          <Link href={PRIORITY_PATH} className="m-btn m-btn-primary" prefetch={false}>Prioritize scholarships</Link>
+          <Link href="/scholarships/directory" className="m-btn m-btn-ghost">Browse the directory</Link>
+          <a href="#share" className="m-btn m-btn-ghost">Get sharing text</a>
+          <a href="/resources/scholarship-starter-kit.txt" download className="m-btn m-btn-ghost">Download student checklist</a>
+        </div>
       </header>
       <section id="seasonal-planner" className={plannerStyles.section} aria-labelledby="seasonal-planner-title">
         <div className={plannerStyles.intro}>
@@ -60,8 +66,18 @@ export default function CounselorResourcesPage() {
         <ul className="m-guide-cards">{STUDENT_PATHS.map((path) => <li key={path.slug} className="m-guide-card"><h3 className="m-guide-card-title"><Link href={guidePath(path.slug)}>{path.title}</Link></h3><p className="m-body">{path.description}</p></li>)}</ul>
       </section>
       <section className="m-counselor-activity" aria-labelledby="activity-title">
-        <div><p className="m-eyebrow">A suggested 15-minute activity</p><h2 id="activity-title" className="m-h2">Leave with one useful next step</h2><p className="m-body">Students can use a fictional profile if they prefer not to share personal information in a group.</p></div>
-        <ol className="m-guide-list m-numbered-list"><li><strong>Pick an opportunity.</strong> Find an award relevant to the student&apos;s year, interests or college plans.</li><li><strong>Open the official source.</strong> Identify the current cycle, eligibility and application method. Mark anything unclear.</li><li><strong>Identify the work.</strong> List the essay, documents, recommendation or nomination needed.</li><li><strong>Choose the next action.</strong> Add one task and a target date to the tracker. If eligibility is uncertain, make the task a question for the provider.</li></ol>
+        <div>
+          <p className="m-eyebrow">A 15-minute classroom activity</p>
+          <h2 id="activity-title" className="m-h2">What would you do with one hour?</h2>
+          <p className="m-body">Imagine a student has an hour after school. One application needs a teacher’s letter. Another needs an essay the student has already drafted. Which task should come first?</p>
+          <p className="m-body">Use a fictional student for group discussions. <Link href={priorityPath([], 60)} className="m-guide-link" prefetch={false}>Start with a 60-minute plan</Link> without an account.</p>
+        </div>
+        <ol className="m-guide-list m-numbered-list">
+          <li><strong>Pick two awards.</strong> Check the provider’s rules, deadline and what the money covers. Set aside any award the student cannot use.</li>
+          <li><strong>Compare the work.</strong> Look at the estimated time for each application. Identify what the student has already finished and what depends on someone else.</li>
+          <li><strong>Decide what comes first.</strong> A teacher may need several days to write a letter. The student could send the request today, then spend the rest of the hour revising the essay.</li>
+          <li><strong>Set a target date.</strong> Write down one task and when to do it. If eligibility is unclear, start with a question for the provider.</li>
+        </ol>
       </section>
       <section className="m-guide-tools" aria-labelledby="downloads-title"><div><h2 id="downloads-title" className="m-h2">Free tools for students</h2><p className="m-body">The spreadsheets open in Excel, Google Sheets and other spreadsheet apps. The checklist is a plain text file.</p></div><ul className="m-guide-list"><li><a href="/resources/scholarship-tracker.csv" className="m-guide-link" download>Scholarship deadline tracker</a></li><li><a href="/resources/award-comparison.csv" className="m-guide-link" download>Award comparison worksheet</a></li><li><a href="/resources/scholarship-starter-kit.txt" className="m-guide-link" download>Student search checklist</a></li></ul></section>
       <section id="share" className="m-guide-category m-counselor-share" aria-labelledby="share-title"><h2 id="share-title" className="m-h2">Ready for a newsletter or school resource page</h2><p className="m-body">Use or adapt this text. It describes the resource without implying that your organization endorses it.</p><p className="m-share-blurb">{COUNSELOR_BLURB}</p><CopyText text={COUNSELOR_BLURB} label="Copy sharing text" fallback="Copy isn't available. Select the sharing text above and copy it manually." /><p className="m-body">Page link: <a href={`${SITE_URL}${COUNSELOR_PATH}`} className="m-guide-link">{SITE_URL}{COUNSELOR_PATH}</a></p><CopyText text={`${SITE_URL}${COUNSELOR_PATH}`} label="Copy page link" fallback="Copy isn't available. Select the page link above and copy it manually." /></section>

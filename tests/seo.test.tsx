@@ -11,6 +11,7 @@ vi.mock("@/app/actions/merit", () => ({ isMeritSaved: async () => false }));
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("Not found"); } }));
 
 import DirectoryPage from "@/app/scholarships/directory/page";
+import CounselorResourcesPage, { metadata as counselorMetadata } from "@/app/for-counselors/page";
 import ScholarshipTopicPage, { generateMetadata as topicMetadata } from "@/app/scholarships/topics/[topic]/page";
 import { generateMetadata } from "@/app/scholarships/[slug]/page";
 import sitemap from "@/app/sitemap";
@@ -21,6 +22,8 @@ import { SITE_URL, listingTitle, listingStructuredData, serializeJsonLd, siteStr
 import { SCHOLARSHIP_TOPICS, TOPIC_BY_TYPE, topicPath, topicListings } from "@/lib/merit/topics";
 import { GUIDES, getTopicGuides, guideModifiedAt, guidePath } from "@/lib/merit/blog";
 import { TOPIC_GUIDE_PICKS } from "@/lib/merit/blog-discovery";
+import { SITE_DESCRIPTION } from "@/lib/merit/site";
+import { PRIORITY_PATH, readPriorityLink } from "@/lib/merit/priority-path";
 
 it("links every public award from server-rendered HTML and excludes retired awards", () => {
   const html = renderToStaticMarkup(<DirectoryPage />);
@@ -36,12 +39,32 @@ it("includes exactly the public catalog and directory in the production sitemap"
   expect(new Set(urls)).toEqual(new Set([
     SITE_URL, `${SITE_URL}/scholarships`, `${SITE_URL}/scholarships/directory`,
     `${SITE_URL}/scholarships/application-kit`, `${SITE_URL}/scholarships/updates`, `${SITE_URL}/scholarships/providers`, `${SITE_URL}/scholarships/application-planner`,
+    `${SITE_URL}/scholarships/prioritize`,
     `${SITE_URL}/scholarships/by-state`, `${SITE_URL}/scholarships/calendar`, `${SITE_URL}/scholarships/offer-calculator`,
     `${SITE_URL}/blog`, `${SITE_URL}/for-counselors`, ...GUIDES.map((guide) => `${SITE_URL}${guidePath(guide.slug)}`),
     ...STATE_GUIDES.map(g => SITE_URL + g.path),
     ...SCHOLARSHIP_TOPICS.map((topic) => `${SITE_URL}${topicPath(topic.slug)}`),
     ...LISTINGS.map((listing) => `${SITE_URL}/scholarships/${listing.slug}`),
   ]));
+});
+
+it("connects the home page and counselor activity to time-based planning without indexing personal selections", () => {
+  expect(SITE_DESCRIPTION).toMatch(/schedule|time/i);
+  expect(siteStructuredData["@graph"][1].description).toBe(SITE_DESCRIPTION);
+  expect(counselorMetadata.description).toContain("prioritize");
+  const html = renderToStaticMarkup(<CounselorResourcesPage />);
+  expect(html).toContain(`href="${PRIORITY_PATH}"`);
+  const exercise = html.match(/href="(\/scholarships\/prioritize#[^"]+)"/)?.[1];
+  expect(exercise).toBeDefined();
+  const url = new URL(exercise!, SITE_URL);
+  expect(url.search).toBe("");
+  expect(readPriorityLink(url.hash, new Set())).toMatchObject({ minutes: 60, ids: [] });
+  const pages = sitemap();
+  expect(pages.filter(({ url }) => url.startsWith(SITE_URL + PRIORITY_PATH)).map(({ url }) => url)).toEqual([SITE_URL + PRIORITY_PATH]);
+  for (const path of ["", "/scholarships", PRIORITY_PATH, "/scholarships/application-kit", "/for-counselors"]) {
+    const lastModified = pages.find(({ url }) => url === SITE_URL + path)?.lastModified;
+    expect(Date.parse(String(lastModified))).toBeGreaterThanOrEqual(Date.parse("2026-12-23"));
+  }
 });
 
 it("offers a blog-only sitemap with the same canonical URLs and editorial dates as the main sitemap", () => {

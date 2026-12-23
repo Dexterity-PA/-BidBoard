@@ -1,6 +1,7 @@
 import AwardFinder from "@/components/merit/AwardFinder";
 import Link from "next/link";
-import { Folders, ArrowRight, ChevronRight, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette, MapPinned, CalendarDays, Calculator, Landmark, ListChecks } from "lucide-react";
+import { Folders, ArrowRight, ChevronRight, Clock3, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette, MapPinned, CalendarDays, Calculator, Landmark, ListChecks } from "lucide-react";
+import styles from "./home-priority.module.css";
 import Campus from "@/components/merit/Campus";
 import { featuredDeadlineGuide } from "@/lib/merit/blog-discovery";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
@@ -8,6 +9,7 @@ import DeadlineBoard, { type BoardRow } from "@/components/merit/DeadlineBoard";
 import NewsletterForm from "@/components/merit/NewsletterForm";
 import ScholarshipTopics from "@/components/merit/ScholarshipTopics";
 import { TOPIC_BY_TYPE, topicPath } from "@/lib/merit/topics";
+import { priorityPath } from "@/lib/merit/priority-path";
 import { serializeJsonLd, siteStructuredData } from "@/lib/merit/seo";
 import { GUIDES, guidePath } from "@/lib/merit/blog";
 import { LISTINGS, awardTier, coverageHint, maxDollars, type MeritListing } from "@/lib/merit/catalog";
@@ -92,17 +94,35 @@ export default function HomePage() {
       <main className="m-main">
         <section className="lp-hero">
           <div className="m-wrap lp-hero-grid">
-            <div className="lp-hero-copy">
-              <h1 className="lp-title">Find your next <em>merit scholarship.</em></h1>
-              <p className="lp-sub">
-                Search {total.toLocaleString("en-US")} college awards, outside scholarships and competitions. Compare deadlines, eligibility and what each award covers.
+            <div className={`lp-hero-copy ${styles.intro}`}>
+              <h1 className="lp-title">Scholarships <em>worth your time.</em></h1>
+              <p className={`lp-sub ${styles.summary}`}>
+                See what to apply for first based on eligibility, deadlines and estimated application time.
               </p>
-              <AwardFinder />
-              <div className="lp-actions">
-                <Link href="/scholarships?match=1" className="lp-match">Find my matches <ArrowRight aria-hidden="true" size={17} /></Link>
-                <Link href="/scholarships" className="lp-inline-link">Browse all awards</Link>
+              <section className={styles.budget} aria-labelledby="time-budget">
+                <h2 id="time-budget"><Clock3 aria-hidden="true" size={20} />How much time do you have today?</h2>
+                <div className={styles.durations}>
+                  {[30, 60, 120].map((minutes) => (
+                    <Link
+                      key={minutes}
+                      href={priorityPath([], minutes)}
+                      prefetch={false}
+                      aria-label={`Prioritize scholarships for ${minutes} minutes`}
+                    >
+                      <span>{minutes} min</span>
+                      <ArrowRight size={17} aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+                <p className="lp-caption">Free to use on this device. No sign-in required.</p>
+              </section>
+              <div className={styles.search}>
+                <AwardFinder />
+                <div className={`lp-actions ${styles.actions}`}>
+                  <Link href="/scholarships?match=1" className="lp-match">Find my matches <ArrowRight aria-hidden="true" size={17} /></Link>
+                  <Link href="/scholarships" className="lp-inline-link">Browse all {total.toLocaleString("en-US")} awards</Link>
+                </div>
               </div>
-              <p className="lp-caption">Free to search and match. No account needed.</p>
             </div>
             <section className="lp-preview" aria-labelledby="lp-preview-title">
               <Campus />
@@ -223,12 +243,10 @@ export default function HomePage() {
           <div className="m-wrap lp-about-grid">
             <div>
               <h2 id="lp-about-title" className="lp-section-title">About Meritously</h2>
-              <p>
-                Find scholarships worth applying for, then keep your deadlines and applications in one place.
-              </p>
+              <p>Compare college merit awards, outside scholarships and competitions. Use the time you have to decide what to tackle next.</p>
               <ol className="lp-how-steps">
                 <li><h3>Find a few that fit</h3><p>Browse by award, deadline or interest. Answer four optional questions for a more focused list.</p></li>
-                <li><h3>Get the details</h3><p>See what each award offers, who can apply and what you need to submit.</p></li>
+                <li><h3>Choose where to start</h3><p>Use time estimates to plan your work. Check each provider’s official terms for eligibility, deadlines and required materials.</p></li>
                 <li><h3>Keep track</h3><p>Save awards to your tracker, add notes and check off tasks as you go.</p></li>
               </ol>
               <p>

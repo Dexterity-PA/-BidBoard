@@ -49,17 +49,7 @@ export type SimilarScholarship = {
   amountMin: number | null;
   amountMax: number | null;
   deadline: string | null;
-  category: string | null;
-  evScore: string | null;
 };
-
-export type MatchData = {
-  evScore: string | null;
-  evPerHour: string | null;
-  estimatedHours: string | null;
-  matchScore: string | null;
-  isSaved: boolean;
-} | null;
 
 export type ScholarshipRow = NonNullable<
   Awaited<ReturnType<typeof db.query.scholarships.findFirst>>
@@ -113,17 +103,10 @@ export default async function ScholarshipDetailPage({
     redirect(`/scholarships/${scholarship.slug}`);
   }
 
-  // Fetch user's match data if logged in
-  let matchData: MatchData = null;
+  let isSaved = false;
   if (userId) {
     const rows = await db
-      .select({
-        evScore:        scholarshipMatches.evScore,
-        evPerHour:      scholarshipMatches.evPerHour,
-        estimatedHours: scholarshipMatches.estimatedHours,
-        matchScore:     scholarshipMatches.matchScore,
-        isSaved:        scholarshipMatches.isSaved,
-      })
+      .select({ isSaved: scholarshipMatches.isSaved })
       .from(scholarshipMatches)
       .where(
         and(
@@ -132,7 +115,7 @@ export default async function ScholarshipDetailPage({
         )
       )
       .limit(1);
-    if (rows[0]) matchData = { ...rows[0], isSaved: rows[0].isSaved ?? false };
+    isSaved = rows[0]?.isSaved ?? false;
   }
 
   // Fetch up to 4 similar scholarships by category (or localityLevel as fallback)
@@ -144,8 +127,6 @@ export default async function ScholarshipDetailPage({
       amountMin: scholarships.amountMin,
       amountMax: scholarships.amountMax,
       deadline:  scholarships.deadline,
-      category:  scholarships.category,
-      evScore:   scholarships.competitivenessScore,
     })
     .from(scholarships)
     .where(
@@ -162,7 +143,7 @@ export default async function ScholarshipDetailPage({
   return (
     <ScholarshipDetailView
       scholarship={scholarship}
-      matchData={matchData}
+      isSaved={isSaved}
       similarScholarships={similarRaw}
       isLoggedIn={!!userId}
     />
@@ -173,14 +154,14 @@ export default async function ScholarshipDetailPage({
 
 interface DetailViewProps {
   scholarship: ScholarshipRow;
-  matchData: MatchData;
+  isSaved: boolean;
   similarScholarships: SimilarScholarship[];
   isLoggedIn: boolean;
 }
 
 function ScholarshipDetailView({
   scholarship,
-  matchData,
+  isSaved,
   similarScholarships,
   isLoggedIn,
 }: DetailViewProps) {
@@ -254,7 +235,7 @@ function ScholarshipDetailView({
           <aside className="w-full shrink-0 lg:w-80 lg:sticky lg:top-20 lg:self-start space-y-4">
             <SidebarCard
               scholarship={scholarship}
-              matchData={matchData}
+              isSaved={isSaved}
               isLoggedIn={isLoggedIn}
             />
           </aside>
@@ -324,7 +305,7 @@ function HeaderBlock({ scholarship }: { scholarship: ScholarshipRow }) {
   const days = daysUntil(scholarship.deadline);
   const deadlinePill =
     days === null
-      ? { label: "No deadline", bg: "bg-gray-100", text: "text-gray-500", dot: "bg-gray-400" }
+      ? { label: "Deadline unconfirmed", bg: "bg-gray-100", text: "text-gray-500", dot: "bg-gray-400" }
       : days < 0
       ? { label: "Closed", bg: "bg-gray-100", text: "text-gray-500", dot: "bg-gray-400" }
       : days <= 7
@@ -535,7 +516,7 @@ function EligibilitySection({ scholarship }: { scholarship: ScholarshipRow }) {
           present={(scholarship.eligibleExtracurriculars?.length ?? 0) > 0}
         />
         {!hasAny && (
-          <p className="py-2 text-sm text-gray-400 italic">Open to all applicants</p>
+          <p className="py-2 text-sm text-gray-600">Eligibility details are missing. Check the sponsor’s requirements before applying.</p>
         )}
       </div>
     </SectionCard>
@@ -685,11 +666,11 @@ function TipsSection({ scholarship }: { scholarship: ScholarshipRow }) {
 
 function SidebarCard({
   scholarship,
-  matchData,
+  isSaved,
   isLoggedIn,
 }: {
   scholarship: ScholarshipRow;
-  matchData: MatchData;
+  isSaved: boolean;
   isLoggedIn: boolean;
 }) {
   const days = daysUntil(scholarship.deadline);
@@ -702,47 +683,8 @@ function SidebarCard({
       ? "Due today"
       : `${days} day${days === 1 ? "" : "s"} left`;
 
-  const evRaw = parseFloat(matchData?.evScore ?? "0");
-  const evColor =
-    evRaw >= 500_000
-      ? "text-emerald-600"
-      : evRaw >= 100_000
-      ? "text-blue-600"
-      : evRaw > 0
-      ? "text-gray-700"
-      : "text-gray-400";
-
-  const matchPct =
-    matchData?.matchScore ? Math.round(parseFloat(matchData.matchScore)) : null;
-
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm space-y-5">
-
-      {/* EV Score */}
-      {matchData?.evScore ? (
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">
-            EV Score
-          </p>
-          <p className={`text-3xl font-bold ${evColor}`}>
-            ${parseFloat(matchData.evScore).toLocaleString("en-US", {
-              maximumFractionDigits: 0,
-            })}
-          </p>
-          <p className="text-xs text-gray-500 mt-0.5">expected value</p>
-        </div>
-      ) : (
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">
-            EV Score
-          </p>
-          <p className="text-sm text-gray-400 italic">
-            {isLoggedIn ? "No match data yet" : "Sign in to see your EV Score"}
-          </p>
-        </div>
-      )}
-
-      <div className="h-px bg-gray-100" />
 
       {/* Award */}
       <div>
@@ -771,41 +713,16 @@ function SidebarCard({
         )}
       </div>
 
-      {/* Win probability bar */}
-      {matchPct !== null && (
-        <div>
-          <div className="flex items-center justify-between mb-1.5">
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400">
-              Win Probability
-            </p>
-            <p className="text-xs font-semibold text-gray-700">{matchPct}%</p>
-          </div>
-          <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">
-            <div
-              className={`h-2 rounded-full transition-all ${
-                matchPct >= 70
-                  ? "bg-emerald-500"
-                  : matchPct >= 40
-                  ? "bg-blue-500"
-                  : "bg-amber-500"
-              }`}
-              style={{ width: `${Math.min(matchPct, 100)}%` }}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Hours to apply */}
-      {matchData?.estimatedHours && (
-        <div className="flex items-center justify-between">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-400">
-            Hours to Apply
-          </p>
-          <p className="text-sm font-semibold text-gray-700">
-            ~{parseFloat(matchData.estimatedHours).toFixed(1)}h
-          </p>
-        </div>
-      )}
+      <div className="rounded-lg bg-indigo-50 p-3 text-sm leading-relaxed text-gray-700">
+        <p>
+          Compare application tasks and deadlines against the time you have.
+          Workload estimates help you plan. They can’t predict who will win.
+        </p>
+        <Link href="/scholarships/prioritize" prefetch={false}
+          className="mt-2 inline-block font-semibold text-indigo-700 hover:underline">
+          Prioritize catalog awards →
+        </Link>
+      </div>
 
       {/* Category tags */}
       {(scholarship.category || scholarship.localityLevel) && (
@@ -830,7 +747,7 @@ function SidebarCard({
       <div className="space-y-2.5">
         <SaveButton
           scholarshipId={scholarship.id}
-          initialSaved={matchData?.isSaved ?? false}
+          initialSaved={isSaved}
           isLoggedIn={isLoggedIn}
         />
 

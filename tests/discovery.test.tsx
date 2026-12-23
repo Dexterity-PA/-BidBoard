@@ -6,6 +6,7 @@ import blogImage from "@/app/blog/opengraph-image";
 import counselorImage from "@/app/for-counselors/opengraph-image";
 import searchImage from "@/app/scholarships/opengraph-image";
 import directoryImage from "@/app/scholarships/directory/opengraph-image";
+import priorityImage from "@/app/scholarships/prioritize/opengraph-image";
 import listingImage from "@/app/scholarships/[slug]/opengraph-image";
 import topicImage from "@/app/scholarships/topics/[topic]/opengraph-image";
 import securityImage from "@/app/security/opengraph-image";
@@ -18,7 +19,8 @@ vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("Not found
 
 it("keeps discovery on public, canonical pages and the current counselor planner", () => {
   const entries = sitemap();
-  expect(entries.find(({ url }) => url === `${SITE_URL}/for-counselors`)?.lastModified).toBe(PLANNER_CHECKED_AT);
+  expect(entries.find(({ url }) => url === `${SITE_URL}/for-counselors`)?.lastModified)
+    .toBe([PLANNER_CHECKED_AT, "2026-12-23"].sort().at(-1));
   const robots = readFileSync("public/robots.txt", "utf8");
   const blocked = Array.from(robots.matchAll(/^Disallow:\s*(\S+)/gm), ([, path]) => path);
   for (const { url } of entries) {
@@ -30,10 +32,12 @@ it("keeps discovery on public, canonical pages and the current counselor planner
 });
 
 it("exposes actual sources and review dates without counting failed attempts as reviews", () => {
+  const dates = new Map(sitemap().map((entry) => [entry.url, entry.lastModified]));
   for (const listing of LISTINGS) {
     const evidence = getVerification(listing);
     const page = listingStructuredData(listing)["@graph"][0];
-    expect(page).toMatchObject({ citation: listing.sources, isAccessibleForFree: true });
+    const modified = dates.get(`${SITE_URL}/scholarships/${listing.slug}`);
+    expect(page).toMatchObject({ citation: listing.sources, isAccessibleForFree: true, dateModified: modified?.toString().slice(0, 10) });
     if (evidence?.outcome === "verified" || evidence?.outcome === "partial") {
       expect(page).toHaveProperty("lastReviewed", evidence.checkedAt);
     } else {
@@ -56,7 +60,7 @@ it("omits unsupported dollars, eligibility thresholds and dates from previews", 
 
 it("renders distinct full-size PNGs for shareable collections and awards", async () => {
   const cards = [
-    blogImage(), counselorImage(), searchImage(), directoryImage(), securityImage(),
+    blogImage(), counselorImage(), searchImage(), directoryImage(), priorityImage(), securityImage(),
     await listingImage({ params: Promise.resolve({ slug: LISTINGS[0].slug }) }),
     await topicImage({ params: Promise.resolve({ topic: SCHOLARSHIP_TOPICS[0].slug }) }),
     await topicImage({ params: Promise.resolve({ topic: SCHOLARSHIP_TOPICS[1].slug }) }),

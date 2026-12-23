@@ -1,0 +1,672 @@
+[
+  {
+    "ids": [
+      "P042"
+    ],
+    "check": "Are you a Jewish teen leading an unpaid project from a U.S. state and aged 15–19 on January 7, 2027?"
+  },
+  {
+    "ids": [
+      "P101"
+    ],
+    "check": "Will you be 16–26 on January 5, 2027, with no previous Live Más scholarship award?"
+  },
+  {
+    "ids": [
+      "P156"
+    ],
+    "check": "Can you arrange the officer interview and the fitness test for your Navy, Nurse or Marine option?"
+  },
+  {
+    "ids": [
+      "P158"
+    ],
+    "check": "Are you an active 12th-grade Senior Beta member with an ACT or SAT score report to upload?"
+  },
+  {
+    "ids": [
+      "P170"
+    ],
+    "check": "Can every required household submit the CSS Profile to JRF using code 4248?"
+  },
+  {
+    "ids": [
+      "P171"
+    ],
+    "check": "Do you have U.S. work authorization and either a qualifying course or a plan to take Amazon’s assessment?"
+  },
+  {
+    "ids": [
+      "S103"
+    ],
+    "check": "Is your Student Aid Index at most 8,000, and would this be your first full-time college enrollment?"
+  },
+  {
+    "ids": [
+      "P423"
+    ],
+    "check": "Can you provide your family’s Southern California Edison customer or service account number?"
+  },
+  {
+    "ids": [
+      "P501"
+    ],
+    "check": "Did you participate in an approved college readiness program in both grades 11 and 12?"
+  },
+  {
+    "ids": [
+      "P567"
+    ],
+    "check": "Does your parent meet the career commissioned officer requirement, which excludes Reserve-only service?"
+  },
+  {
+    "ids": [
+      "P577"
+    ],
+    "check": "Can you document qualifying naval aviation or Navy aircraft carrier service for your application route?"
+  },
+  {
+    "ids": [
+      "P646"
+    ],
+    "check": "Is this your only entry, given that a second submission disqualifies all entries?"
+  },
+  {
+    "ids": [
+      "O700"
+    ],
+    "check": "Will you study an approved STEM major full time at an HBCU and pursue a chemical industry career?"
+  },
+  {
+    "ids": [
+      "O750"
+    ],
+    "check": "Will you start your final year in an eligible accredited U.S. program in fall 2027?"
+  },
+  {
+    "ids": [
+      "O796"
+    ],
+    "check": "Can you secure a nomination from your college’s Udall faculty representative?"
+  },
+  {
+    "ids": [
+      "O912"
+    ],
+    "check": "Does the school where you plan to study transportation have an ITE student chapter?"
+  },
+  {
+    "ids": [
+      "O918"
+    ],
+    "check": "Can you collect at least three recommendations and send them with all other materials in one email?"
+  },
+  {
+    "ids": [
+      "O950"
+    ],
+    "check": "Can your financial aid office certify Exceptional Financial Need for NIH?"
+  },
+  {
+    "ids": [
+      "O1002"
+    ],
+    "check": "Will you be under 25 on March 1, 2027, with a Student Aid Index of 10,000 or less?"
+  },
+  {
+    "ids": [
+      "O1100",
+      "O1101"
+    ],
+    "check": "Are you in years one to three of a full-time business or technology degree at a nonprofit four-year college?"
+  },
+  {
+    "ids": [
+      "O1103"
+    ],
+    "check": "If you attend a two-year college, are you in your second year and transferring to a four-year school?"
+  },
+  {
+    "ids": [
+      "O1113",
+      "O1114",
+      "O1119"
+    ],
+    "check": "Can you demonstrate an interest in retail real estate?"
+  },
+  {
+    "ids": [
+      "O1116"
+    ],
+    "check": "Will you enter senior year in supply chain, purchasing or procurement and graduate in December or spring?"
+  },
+  {
+    "ids": [
+      "O1117"
+    ],
+    "check": "Will you attend a listed Illinois or New Jersey partner institution full time?"
+  },
+  {
+    "ids": [
+      "O1207"
+    ],
+    "check": "Do you live in Texas’s Rio Grande Valley, with no college graduates in your immediate family?"
+  },
+  {
+    "ids": [
+      "O1259"
+    ],
+    "check": "Will your active-duty parent be stationed at a qualifying post when you apply or at the deadline?"
+  },
+  {
+    "ids": [
+      "O1500"
+    ],
+    "check": "Are you already enrolled full time at a college or trade school and interested in the steel industry?"
+  },
+  {
+    "ids": [
+      "O1516",
+      "O1518",
+      "O1520"
+    ],
+    "check": "Will you be 16–28 in January 2027 and study at a community college or trade school?"
+  },
+  {
+    "ids": [
+      "O1521"
+    ],
+    "check": "Will you be 18–28 in January 2027 and study in Massachusetts or New Hampshire?"
+  },
+  {
+    "ids": [
+      "O2008"
+    ],
+    "check": "Are you an unmarried dependent under 24 listed in DEERS?"
+  },
+  {
+    "ids": [
+      "O1602"
+    ],
+    "check": "Have you attended high school in Wake County for at least one academic year?"
+  },
+  {
+    "ids": [
+      "O1605"
+    ],
+    "check": "Did you attend high school in North Carolina’s Chapel Hill–Carrboro or Chatham County school system?"
+  },
+  {
+    "ids": [
+      "O1607"
+    ],
+    "check": "Do you qualify through your own or a parent’s iContact employment, or through your county and major?"
+  },
+  {
+    "ids": [
+      "O2310"
+    ],
+    "check": "Do you attend Ukiah High School in California with a weighted GPA of at least 4.0?"
+  },
+  {
+    "ids": [
+      "O2335"
+    ],
+    "check": "Do you meet the 366-day New Mexico county residency rule or the residential school exception?"
+  },
+  {
+    "ids": [
+      "O2362"
+    ],
+    "check": "If you used open enrollment at Fairlawn High School, have you attended the district for two years?"
+  },
+  {
+    "ids": [
+      "O2365"
+    ],
+    "check": "Are you graduating from Bloomington High School South with at least two years of varsity letters?"
+  },
+  {
+    "ids": [
+      "O2367",
+      "O2370"
+    ],
+    "check": "Are you graduating in good standing from a Monroe County Community School Corporation high school in Indiana?"
+  },
+  {
+    "ids": [
+      "O2368"
+    ],
+    "check": "Did you start and carry out a high school project independently?"
+  },
+  {
+    "ids": [
+      "O2369"
+    ],
+    "check": "Will you earn a Bloomington High School North diploma and begin health-related study in Indiana in 2027?"
+  },
+  {
+    "ids": [
+      "O2390"
+    ],
+    "check": "Do you live in Detroit and expect to graduate from a Detroit high school in May or June 2027?"
+  },
+  {
+    "ids": [
+      "O2394"
+    ],
+    "check": "Are you a Pike High School senior in Indianapolis with an unweighted GPA between 3.0 and 3.5?"
+  },
+  {
+    "ids": [
+      "O2395",
+      "O2396",
+      "O2397"
+    ],
+    "check": "Are you a senior at Pike High School in Indianapolis pursuing Core 40 or a higher diploma?"
+  },
+  {
+    "ids": [
+      "O2450"
+    ],
+    "check": "Is your parent a full-time Cox employee with three consecutive years of service by the deadline?"
+  },
+  {
+    "ids": [
+      "O2553"
+    ],
+    "check": "If applying as an undergraduate, are you already a college freshman, sophomore or junior?"
+  },
+  {
+    "ids": [
+      "O2576"
+    ],
+    "check": "Do you or a qualifying parent work for a corporate member of The ESOP Association in good standing?"
+  },
+  {
+    "ids": [
+      "O2577"
+    ],
+    "check": "Are you a dependent child aged 24 or younger of a full-time Patterson Companies employee?"
+  },
+  {
+    "ids": [
+      "O2578"
+    ],
+    "check": "Will the permanent civilian federal or postal employee have over three years of service by the deadline?"
+  },
+  {
+    "ids": [
+      "P045"
+    ],
+    "check": "Are you the primary First Credit Union member and graduating from an Arizona high school in 2027?"
+  },
+  {
+    "ids": [
+      "P053"
+    ],
+    "check": "Will the living Elk who qualifies you have paid dues for two consecutive years through March 31, 2027?"
+  },
+  {
+    "ids": [
+      "P310"
+    ],
+    "check": "Have you earned a religious emblem and verified your unit or family connection to the American Legion?"
+  },
+  {
+    "ids": [
+      "P318"
+    ],
+    "check": "Have you earned the Billy Mitchell Award or higher, and will you turn 17 by March 1, 2027?"
+  },
+  {
+    "ids": [
+      "P331"
+    ],
+    "check": "Have you earned an NFMC Federation Cup, and can you pay the $20 application fee?"
+  },
+  {
+    "ids": [
+      "P576"
+    ],
+    "check": "Are you listed in DEERS as a dependent child or nonuniformed spouse of a qualifying Navy chief?"
+  },
+  {
+    "ids": [
+      "P635"
+    ],
+    "check": "Is your piece unpublished, unawarded and written outside class, college applications and prior contests?"
+  },
+  {
+    "ids": [
+      "S313"
+    ],
+    "check": "Do you have two full academic years left in an eligible Indiana teacher preparation program?"
+  },
+  {
+    "ids": [
+      "O712"
+    ],
+    "check": "Are you a full-time sophomore or junior at a four-year U.S. institution with a listed major?"
+  },
+  {
+    "ids": [
+      "O752"
+    ],
+    "check": "Are you in an LAAB- or LAAC-accredited landscape architecture program before your final year?"
+  },
+  {
+    "ids": [
+      "O798"
+    ],
+    "check": "Are you or a parent a member of the National Corn Growers Association?"
+  },
+  {
+    "ids": [
+      "O864"
+    ],
+    "check": "Do you, a parent or a guardian have an SECNY membership in good standing?"
+  },
+  {
+    "ids": [
+      "O868"
+    ],
+    "check": "Do you own or jointly own a Point Breeze account, or are you named on a custodial account?"
+  },
+  {
+    "ids": [
+      "O907"
+    ],
+    "check": "Does your school participate, and does your training relate to asphalt paving?"
+  },
+  {
+    "ids": [
+      "O911"
+    ],
+    "check": "Do you or a parent work for a My Repair Shop National Care Network service center?"
+  },
+  {
+    "ids": [
+      "O951"
+    ],
+    "check": "Are you past high school, taking at least six credits per semester and graduating after July 1, 2027?"
+  },
+  {
+    "ids": [
+      "O954"
+    ],
+    "check": "Do you live in Warren, Washington or Saratoga County, New York, and plan to pursue LPN, RN or BSN training?"
+  },
+  {
+    "ids": [
+      "O1104"
+    ],
+    "check": "Do you live and study accounting in New Jersey and meet the credit requirement for your year?"
+  },
+  {
+    "ids": [
+      "O1105"
+    ],
+    "check": "Do you have a GPA of at least 2.5 both overall and in accounting?"
+  },
+  {
+    "ids": [
+      "O1157"
+    ],
+    "check": "Is your parent or grandparent a Farm Credit Mid-America customer?"
+  },
+  {
+    "ids": [
+      "O1204"
+    ],
+    "check": "Are you a public high school senior in one of the seven eligible Oregon school districts?"
+  },
+  {
+    "ids": [
+      "O1250"
+    ],
+    "check": "Did you deploy overseas for a qualifying contingency operation in 2003 or later?"
+  },
+  {
+    "ids": [
+      "O1252"
+    ],
+    "check": "For four-year undergraduate funding, will you have 30 credits and a cumulative 3.0 GPA by the deadline?"
+  },
+  {
+    "ids": [
+      "O1254"
+    ],
+    "check": "Can you verify your family relationship and qualifying Navy aviation service to get an applicant ID?"
+  },
+  {
+    "ids": [
+      "O1255"
+    ],
+    "check": "Was your parent, stepparent, spouse or life partner honored at the National Fallen Firefighters Memorial?"
+  },
+  {
+    "ids": [
+      "O1410"
+    ],
+    "check": "Have you secured a summer internship and arranged written confirmation from the host?"
+  },
+  {
+    "ids": [
+      "O1513"
+    ],
+    "check": "Are you 17–21 when applying and able to mail proof of acceptance to qualifying training?"
+  },
+  {
+    "ids": [
+      "O1514"
+    ],
+    "check": "If you’re already in college, will you attend full time and graduate after February 1, 2028?"
+  },
+  {
+    "ids": [
+      "O1805"
+    ],
+    "check": "Do you live in Arizona and plan to study accounting full time at an Arizona university or community college?"
+  },
+  {
+    "ids": [
+      "O1811"
+    ],
+    "check": "Will the employee who qualifies you still work for the MGA member when awards are announced?"
+  },
+  {
+    "ids": [
+      "O2017"
+    ],
+    "check": "Can you attend the Optimist Championship if selected, as required to receive funding?"
+  },
+  {
+    "ids": [
+      "O2387"
+    ],
+    "check": "Will you be a primary Dort account holder in good standing by the deadline?"
+  },
+  {
+    "ids": [
+      "O2392"
+    ],
+    "check": "Have you been a member for at least six months, with a balance of $5 or more and no overdue loans?"
+  },
+  {
+    "ids": [
+      "O2393"
+    ],
+    "check": "Can you provide the account number for your parent’s or guardian’s home electric cooperative service?"
+  },
+  {
+    "ids": [
+      "O2400"
+    ],
+    "check": "Does an independent Iowa telecommunications company provide your household’s phone, internet or TV service?"
+  },
+  {
+    "ids": [
+      "O2556"
+    ],
+    "check": "Are you an active paid Phi Kappa Phi member, or can you accept membership by June 30, 2027?"
+  },
+  {
+    "ids": [
+      "O2557"
+    ],
+    "check": "Were you inducted through an active ALD chapter by 2026, with graduation planned for May 2028 or later?"
+  },
+  {
+    "ids": [
+      "O2558"
+    ],
+    "check": "Can you pay ALD dues before February 15, 2027, and earn credit for this travel?"
+  },
+  {
+    "ids": [
+      "O2562",
+      "O2582"
+    ],
+    "check": "Were you at least 18 when you enrolled, and will you agree to an interview if selected?"
+  },
+  {
+    "ids": [
+      "O2564"
+    ],
+    "check": "Are you past high school and accepted to or enrolled in a qualifying program for fall 2027?"
+  },
+  {
+    "ids": [
+      "O2581"
+    ],
+    "check": "Do you work full time in promotional products and plan to return after more than five years out of school?"
+  },
+  {
+    "ids": [
+      "O2588"
+    ],
+    "check": "If you’re in high school, can you submit proof of college admission with your application?"
+  },
+  {
+    "ids": [
+      "O1205"
+    ],
+    "check": "Did you earn a weighted GPA of at least 3.25 in your junior year, with a Student Aid Index of 30,000 or less?"
+  },
+  {
+    "ids": [
+      "O2296"
+    ],
+    "check": "Do you live in the Greater Johnstown area and plan to attend the University of Pittsburgh at Johnstown?"
+  },
+  {
+    "ids": [
+      "O1601"
+    ],
+    "check": "Do you live in Arlington, Alexandria or Falls Church, Virginia, and can you finish training within two years?"
+  },
+  {
+    "ids": [
+      "O917"
+    ],
+    "check": "Can you work in the award region without needing visa sponsorship now or later?"
+  },
+  {
+    "ids": [
+      "O1111"
+    ],
+    "check": "Will you study while physically in the U.S. or Canada and take 12 or more credits in fall 2027 or spring 2028?"
+  },
+  {
+    "ids": [
+      "O2442",
+      "O2443"
+    ],
+    "check": "Are you graduating from an eligible high school in Omaha Public Schools?"
+  },
+  {
+    "ids": [
+      "O2529"
+    ],
+    "check": "Can you be based in the U.S. for the required full-time RMS internship in summer 2028?"
+  },
+  {
+    "ids": [
+      "O1603"
+    ],
+    "check": "Are you graduating from Brevard or Rosman High School and headed to a North Carolina public college?"
+  },
+  {
+    "ids": [
+      "O2452"
+    ],
+    "check": "Has the qualifying employee worked 40 hours a week for Pattillo or an affiliate for at least three years?"
+  },
+  {
+    "ids": [
+      "O1107"
+    ],
+    "check": "Have you completed a business or accounting course and qualified for a Pell Grant or Oregon Opportunity Grant?"
+  },
+  {
+    "ids": [
+      "O1804"
+    ],
+    "check": "Do you live in Compeer’s service area or qualify as a client dependent in Illinois, Minnesota or Wisconsin?"
+  },
+  {
+    "ids": [
+      "O1606"
+    ],
+    "check": "Have you lived in Chatham, Durham, Orange or Wake County, North Carolina, for at least one year?"
+  },
+  {
+    "ids": [
+      "O2374"
+    ],
+    "check": "Are you a Peoria Public Schools District 150 senior living in Peoria County, Illinois?"
+  },
+  {
+    "ids": [
+      "O2444"
+    ],
+    "check": "Do you have a MyTFB account or qualify as a dependent of a Texas Farm Bureau member who has one?"
+  },
+  {
+    "ids": [
+      "O2579"
+    ],
+    "check": "Are you a full-time promotional products employee or the dependent child of one?"
+  },
+  {
+    "ids": [
+      "O2375"
+    ],
+    "check": "Did you complete a full academic year at Quest Charter Middle School or Quest Charter High School?"
+  },
+  {
+    "ids": [
+      "O910"
+    ],
+    "check": "Do you have 60 semester hours or the equivalent and a full academic year left at an eligible college?"
+  },
+  {
+    "ids": [
+      "O2009"
+    ],
+    "check": "Do you have a qualifying New Jersey American Legion ancestor and a post commander who can sign?"
+  },
+  {
+    "ids": [
+      "O2383"
+    ],
+    "check": "Are you a Richwoods High School senior with at least two years in a women’s athletic program?"
+  },
+  {
+    "ids": [
+      "O1600"
+    ],
+    "check": "Are you an Arlington Public Schools senior in Virginia or an Arlington resident with a diploma or GED?"
+  }
+]

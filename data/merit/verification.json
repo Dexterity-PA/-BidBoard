@@ -5744,7 +5744,7 @@
     ]
   },
   "C527": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-23",
     "sourceUrls": [
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/honors-scholarship/",
       "https://earlham.edu/admissions/how-to-apply/",
@@ -5752,19 +5752,21 @@
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
       "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/"
     ],
-    "notes": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-    "outcome": "verified",
+    "notes": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+    "outcome": "partial",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "supported",
+      "deadline": "unconfirmed",
       "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": []
+    "unresolved": [
+      "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+    ]
   },
   "C528": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-23",
     "sourceUrls": [
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/creative-writing-scholarship/",
       "https://earlham.edu/admissions/how-to-apply/",
@@ -5772,19 +5774,21 @@
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
       "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/"
     ],
-    "notes": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-    "outcome": "verified",
+    "notes": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+    "outcome": "partial",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "supported",
+      "deadline": "unconfirmed",
       "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": []
+    "unresolved": [
+      "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+    ]
   },
   "C529": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-23",
     "sourceUrls": [
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/music-scholarship/",
       "https://earlham.edu/admissions/how-to-apply/",
@@ -5792,19 +5796,21 @@
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
       "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/"
     ],
-    "notes": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-    "outcome": "verified",
+    "notes": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+    "outcome": "partial",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "supported",
+      "deadline": "unconfirmed",
       "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": []
+    "unresolved": [
+      "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+    ]
   },
   "C530": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-23",
     "sourceUrls": [
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/art-scholarship/",
       "https://earlham.edu/admissions/how-to-apply/",
@@ -5812,19 +5818,21 @@
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
       "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/"
     ],
-    "notes": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-    "outcome": "verified",
+    "notes": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+    "outcome": "partial",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "supported",
+      "deadline": "unconfirmed",
       "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": []
+    "unresolved": [
+      "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+    ]
   },
   "C531": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-23",
     "sourceUrls": [
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/theatre-arts-scholarship/",
       "https://earlham.edu/admissions/how-to-apply/",
@@ -5832,26 +5840,31 @@
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
       "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/"
     ],
-    "notes": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-    "outcome": "verified",
+    "notes": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+    "outcome": "partial",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "supported",
+      "deadline": "unconfirmed",
       "application": "supported",
       "eligibility": "supported"
     },
-    "unresolved": []
+    "unresolved": [
+      "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+    ]
   },
   "C532": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-23",
     "sourceUrls": [
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/quaker-scholarship/",
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
+      "https://earlham.edu/admissions/how-to-apply/",
+      "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/early-decision/",
+      "https://earlham.edu/for-quakers/",
       "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/",
       "https://earlham.edu/news-events/earlham-college-announces-direct-admissions-pathways-with-8-friends-schools/"
     ],
-    "notes": "Earlham lists January 10 on the Quaker Scholarship page but February 1 in its scholarship directory. Use the earlier date. The program page also gives different wording for meeting membership and Friends-school affiliation; confirm eligibility before applying.",
+    "notes": "Earlham gives conflicting dates for the written reflection. Confirm the deadline and whether Friends school affiliation alone qualifies you before January 10.",
     "outcome": "partial",
     "checks": {
       "identity": "supported",
@@ -5861,11 +5874,12 @@
       "eligibility": "unconfirmed"
     },
     "unresolved": [
-      "Current Earlham pages conflict on January 10 versus February 1 application deadline and whether Friends-school affiliation alone satisfies Quaker Scholarship eligibility."
+      "Earlham gives January 10 and February 1, 2027 for the Quaker application or reflection.",
+      "Earlham does not clarify whether Friends school affiliation alone satisfies the Quaker meeting membership requirement."
     ]
   },
   "C533": {
-    "checkedAt": "2026-09-29",
+    "checkedAt": "2026-12-23",
     "sourceUrls": [
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/carleton-b-edwards-chemistry-scholarships/",
       "https://earlham.edu/admissions/how-to-apply/",
@@ -5873,16 +5887,18 @@
       "https://earlham.edu/cost-affordability/types-of-aid/scholarships/",
       "https://earlham.edu/admissions/how-to-apply/undergraduate-admissions/"
     ],
-    "notes": "The award, renewal rules, eligibility and application process were checked. The separate scholarship application is due February 1, 2027, after an Early Action or Early Decision admission application.",
-    "outcome": "verified",
+    "notes": "The scholarship directory and admissions office give different dates. If you applied Early Action or Early Decision, check the scholarship form and contact Earlham before January 10.",
+    "outcome": "partial",
     "checks": {
       "identity": "supported",
       "value": "supported",
-      "deadline": "supported",
+      "deadline": "unconfirmed",
       "application": "supported",
-      "eligibility": "supported"
+      "eligibility": "corrected"
     },
-    "unresolved": []
+    "unresolved": [
+      "The scholarship directory lists January 10, while Earlham lists February 1, 2027 for Scholarship Day applications."
+    ]
   },
   "C534": {
     "checkedAt": "2026-09-29",

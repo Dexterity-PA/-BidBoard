@@ -12,7 +12,7 @@ const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{1
 export function analyticsPath(value: unknown): string | null {
   if (value === "/" || value === "/scholarships" || value === "/blog" || value === "/for-counselors") return value;
   // Count public tools independently of awards. Never keep the chosen award or topic.
-  if (typeof value === "string" && /^\/scholarships\/(directory|calendar|by-state|application-kit|application-planner|offer-calculator|updates|providers)$/.test(value)) return value;
+  if (typeof value === "string" && /^\/scholarships\/(prioritize|directory|calendar|by-state|application-kit|application-planner|offer-calculator|updates|providers)$/.test(value)) return value;
   if (typeof value === "string" && /^\/scholarships\/topics\/[a-z0-9-]{1,160}$/.test(value)) return "/scholarships/topics/[topic]";
   if (typeof value === "string" && /^\/scholarships\/by-state\/[a-z-]{1,40}$/.test(value)) return "/scholarships/by-state/[state]";
   // Aggregate award detail pages, without storing user-supplied slugs.

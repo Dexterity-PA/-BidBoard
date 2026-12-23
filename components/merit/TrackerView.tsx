@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   deleteApplication,
   updateApplicationChecklist,
@@ -9,7 +9,9 @@ import {
   updateApplicationStatus,
 } from "@/app/actions/tracker";
 import { DateBlock } from "@/components/merit/CatalogBrowser";
-import { formatISODate, localToday } from "@/lib/merit/listing";
+import { formatISODate } from "@/lib/merit/listing";
+import { useLocalDate } from "./useLocalDate";
+import PriorityHandoff from "./PriorityHandoff";
 
 export type TrackedAward = {
   id: number;
@@ -23,6 +25,7 @@ export type TrackedAward = {
   deadline: string | null;
   officialDeadline?: string | null;
   catalogTracked?: boolean;
+  catalogId?: string;
   inactive?: boolean;
   retiredDetailAvailable?: boolean;
   award: string;
@@ -38,10 +41,10 @@ const STATUSES: [string, string][] = [
   ["lost", "Not selected"],
   ["skipped", "Skipped"],
 ];
-const STATUS_LABEL = Object.fromEntries(STATUSES);
+const isActive = (status: string) => status === "saved" || status === "in_progress";
 
 const VIEWS: { key: string; label: string; match: (s: string) => boolean }[] = [
-  { key: "active", label: "Active", match: (s) => s === "saved" || s === "in_progress" },
+  { key: "active", label: "Active", match: isActive },
   { key: "submitted", label: "Submitted", match: (s) => s === "submitted" },
   { key: "done", label: "Results", match: (s) => s === "won" || s === "lost" || s === "skipped" },
   { key: "all", label: "All", match: () => true },
@@ -51,8 +54,7 @@ export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
   const [awards, setAwards] = useState(initial);
   const [view, setView] = useState("active");
   const [open, setOpen] = useState<number | null>(null);
-  const [today, setToday] = useState<string | null>(null);
-  useEffect(() => setToday(localToday()), []);
+  const today = useLocalDate("") || null;
 
   const counts = useMemo(
     () => Object.fromEntries(VIEWS.map((v) => [v.key, awards.filter((a) => v.match(a.status)).length])),
@@ -61,6 +63,10 @@ export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
   const sorted = useMemo(() => [...awards]
     .sort((a, b) => (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999")), [awards]);
   const currentView = VIEWS.find((v) => v.key === view)!;
+  // Use the server's public catalog IDs in save order, independent of private target dates.
+  const priorityIds = awards.flatMap((a) =>
+    a.catalogTracked && a.catalogId && !a.inactive && isActive(a.status) ? [a.catalogId] : [],
+  );
 
   const patch = (id: number, p: Partial<TrackedAward>) =>
     setAwards((prev) => prev.map((a) => (a.id === id ? { ...a, ...p } : a)));
@@ -97,7 +103,7 @@ export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
         </Link>
       </div>
 
-      <p className="m-fine" style={{ marginBottom: 20 }}>
+      <p className="m-fine">
         Want deadline reminders? <Link href="/settings/notifications" className="m-text-link">Set up email reminders</Link>.
       </p>
       <div className="m-seg-row" role="tablist" aria-label="Filter by status">
@@ -115,6 +121,7 @@ export default function TrackerView({ initial }: { initial: TrackedAward[] }) {
         ))}
       </div>
 
+      {(view === "active" || view === "all") && <PriorityHandoff ids={priorityIds} source="tracker" />}
       {counts[view] === 0 && (
         <p className="m-body" style={{ padding: "32px 0" }}>
           Nothing here yet.
