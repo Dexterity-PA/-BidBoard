@@ -1,7 +1,11 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import SocialPreview from "@/components/merit/SocialPreview";
-import { getScholarshipTopic } from "@/lib/merit/topics";
+import { SCHOLARSHIP_TOPICS, getScholarshipTopic } from "@/lib/merit/topics";
+
+export function generateStaticParams() {
+  return SCHOLARSHIP_TOPICS.map(({ slug }) => ({ topic: slug }));
+}
 
 export const alt = "Scholarship collection on Meritously";
 export const size = { width: 1200, height: 630 };

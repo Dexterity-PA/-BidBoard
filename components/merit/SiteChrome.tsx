@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, UserButton } from "./PublicAccount";
 import MeritouslyMark from "@/components/merit/LogoMark";
 import { PRIORITY_PATH } from "@/lib/merit/priority-path";
 import MainNavigation from "./MainNavigation";
@@ -22,13 +22,13 @@ export function SiteHeader() {
       <header className={`m-header ${styles.header}`}>
         <div className={`m-wrap ${styles.bar}`}>
           <Wordmark />
-          <MainNavigation mobileAction={<SignedOut><Link href="/sign-up" className={styles.mobileJoin}>Create a free account</Link></SignedOut>}>
+          <MainNavigation mobileAction={<SignedOut><Link prefetch={false} href="/sign-up" className={styles.mobileJoin}>Create a free account</Link></SignedOut>}>
             <SignedOut>
-              <Link href="/sign-in" className={styles.signin}>Sign in</Link>
-              <Link href="/sign-up" className={styles.join}>Get started</Link>
+              <Link prefetch={false} href="/sign-in" className={styles.signin}>Sign in</Link>
+              <Link prefetch={false} href="/sign-up" className={styles.join}>Get started</Link>
             </SignedOut>
             <SignedIn>
-              <Link href="/tracker" className={styles.tracker}>My tracker</Link>
+              <Link prefetch={false} href="/tracker" className={styles.tracker}>My tracker</Link>
               <UserButton />
             </SignedIn>
           </MainNavigation>

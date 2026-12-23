@@ -1,8 +1,12 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import SocialPreview from "@/components/merit/SocialPreview";
-import { getDetailListing } from "@/lib/merit/catalog";
+import { LISTINGS, getDetailListing } from "@/lib/merit/catalog";
 import { listingPreviewDate } from "@/lib/merit/seo";
+
+export function generateStaticParams() {
+  return LISTINGS.map(({ slug }) => ({ slug }));
+}
 
 export const alt = "Merit scholarship on Meritously";
 export const size = { width: 1200, height: 630 };

@@ -1,23 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
-import { saveMerit } from "@/app/actions/merit";
+import { useEffect, useState, useTransition } from "react";
+import { useAuth } from "@clerk/nextjs";
+import { isMeritSaved, saveMerit } from "@/app/actions/merit";
 
-export default function SaveMeritButton({
-  slug,
-  initiallySaved,
-}: {
-  slug: string;
-  initiallySaved: boolean;
-}) {
-  const [saved, setSaved] = useState(initiallySaved);
+export default function SaveMeritButton({ slug }: { slug: string }) {
+  const { userId } = useAuth();
+  // Reset immediately on account changes and client-side navigation.
+  return userId ? <AccountSaveButton key={userId + ":" + slug} slug={slug} /> : null;
+}
+
+function AccountSaveButton({ slug }: { slug: string }) {
+  const [saved, setSaved] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
+  useEffect(() => {
+    let active = true;
+    // Server Actions authenticate each POST. No personal data goes into the page cache.
+    isMeritSaved(slug).catch(() => false).then(value => {
+      if (active) setSaved(value);
+    });
+    return () => { active = false; };
+  }, [slug]);
+
+  if (saved === null) {
+    return <button type="button" className="m-btn m-btn-ghost" disabled>Checking tracker…</button>;
+  }
+
   if (saved) {
     return (
-      <Link href="/tracker" className="m-btn m-btn-ghost">
+      <Link prefetch={false} href="/tracker" className="m-btn m-btn-ghost">
         Saved. Open tracker
       </Link>
     );

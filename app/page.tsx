@@ -15,6 +15,8 @@ import { serializeJsonLd, siteStructuredData } from "@/lib/merit/seo";
 import { GUIDES, guidePath } from "@/lib/merit/blog";
 import { LISTINGS, awardTier, coverageHint, maxDollars, type MeritListing } from "@/lib/merit/catalog";
 
+export const revalidate = 3600;
+
 export const metadata = { alternates: { canonical: "/", types: { "application/rss+xml": [{url:"/blog/feed.xml",title:"Meritously guides"},{url:"/scholarships/feed.xml",title:"Meritously scholarships"}] } } };
 
 function valueLabel(l: MeritListing): string | null {

@@ -3,13 +3,12 @@ import { STATE_GUIDES } from "@/lib/merit/local-guides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { SignedIn, SignedOut } from "@/components/merit/PublicAccount";
 import SaveMeritButton from "@/components/merit/SaveMeritButton";
 import MatchNote from "@/components/merit/MatchNote";
 import DeadlineExport from "@/components/merit/DeadlineExport";
 import TimeEstimate from "@/components/merit/TimeEstimate";
 import { deadlineLabel, deadlineOrder, expiredBeforeDate, listedDeadlineState } from "@/lib/merit/deadline-status";
-import { isMeritSaved } from "@/app/actions/merit";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
 import { listingDescription, listingTitle, listingStructuredData, pageMetadata, serializeJsonLd } from "@/lib/merit/seo";
 import { getScholarshipTopic, SCHOLARSHIP_TOPICS, TOPIC_BY_TYPE, topicPath } from "@/lib/merit/topics";
@@ -28,6 +27,9 @@ import {
   verificationState,
   type MeritListing,
 } from "@/lib/merit/catalog";
+
+// Refresh date-sensitive labels without rendering every visit.
+export const revalidate = 21600;
 
 export function generateStaticParams() {
   return LISTINGS.map((l) => ({ slug: l.slug }));
@@ -82,7 +84,6 @@ export default async function ListingPage({
 
   const retired = l.status === "excluded";
   const topic = getScholarshipTopic(TOPIC_BY_TYPE[l.type])!;
-  const saved = retired ? false : await isMeritSaved(l.slug).catch(() => false);
   const hint = retired ? null : coverageHint(l);
   const steps = retired ? [] : timelineSteps(l);
   const needs = retired ? [] : requirements(l);
@@ -149,10 +150,11 @@ export default async function ListingPage({
               {!retired && (
                 <>
                   <SignedIn>
-                    <SaveMeritButton slug={l.slug} initiallySaved={saved} />
+                    <SaveMeritButton slug={l.slug} />
                   </SignedIn>
                   <SignedOut>
                     <Link
+                      prefetch={false}
                       href={`/sign-up?redirect_url=${encodeURIComponent(`/scholarships/${l.slug}`)}`}
                       className="m-btn m-btn-ghost"
                     >
