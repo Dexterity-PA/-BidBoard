@@ -1,21 +1,20 @@
 .hero {
   position: relative;
   isolation: isolate;
-  background: #fcf8ed;
+  background: #faf7ee;
   border-bottom: 1px solid #dedfd5;
 }
 .art {
   position: absolute;
   z-index: -1;
   inset: 0 0 0 auto;
-  width: min(65%, calc(50% + 205px), 1000px);
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 38%);
+  width: 50%;
 }
-.art img { object-fit: cover; object-position: 50% 38%; }
+/* Keep the entrance and the people on the lawn visible in wide crops. */
+.art img { object-fit: cover; object-position: 45% 96%; }
 .intro {
   position: relative;
-  width: 48%;
+  width: 47%;
   padding: clamp(68px, 6vw, 98px) 0 clamp(54px, 5.1vw, 88px);
 }
 .title {
@@ -106,18 +105,15 @@
   .intro { padding-block: 115px 104px; }
 }
 @media (max-width: 1070px) {
-  .intro { width: 50%; }
-  .art { width: 59%; mask-image: linear-gradient(to right, transparent 8%, black 40%); }
-  .art img { object-fit: cover; object-position: 47% center; }
   .columns, .award { grid-template-columns: minmax(0, 1fr) 16% 15% 21% 18px; gap: 12px; }
   .award { font-size: 14px; }
   .identity { gap: 12px; }
 }
 @media (max-width: 900px) {
-  .intro { width: 53%; }
+  .intro { width: 50%; }
   .title { font-size: 6.85vw; }
-  .art { width: 53%; mask-image: linear-gradient(to right, transparent 8%, black 43%); }
-  .art img { object-position: 62% center; }
+  .art { width: 46%; }
+  .intro :global(.lp-search-btn) { padding-inline: 15px; }
   .columns { display: none; }
   .feature ul { border-top: 1px solid var(--m-rule-strong); }
   .award { grid-template-columns: 1fr auto 20px; gap: 5px 14px; }
@@ -130,15 +126,12 @@
   .durations a + a::before { margin-inline: 12px; }
 }
 @media (max-width: 720px) {
-  .hero { display: flex; flex-direction: column-reverse; background: #fdf8ec; }
-  .art { position: relative; width: 100%; height: clamp(195px, 63vw, 390px); mask-image: linear-gradient(transparent, black 19%); }
-  .art img { object-position: right 48%; object-fit: cover; }
-  .intro { width: 100%; padding-block: 44px 0; z-index: 1; }
-  .art { z-index: 0; }
+  .hero { display: flex; flex-direction: column-reverse; }
+  .art { position: relative; width: 100%; height: clamp(170px, 53vw, 320px); }
+  .intro { width: 100%; padding-block: 44px 18px; }
   .title { font-size: clamp(41px, 12.6vw, 69px); }
   .summary { margin-top: 15px; font-size: 16px; line-height: 1.5; }
   .intro :global(.lp-search) { padding-left: 12px; gap: 7px; margin-top: 20px; }
-  .intro :global(.lp-search-btn) { padding-inline: 15px; }
   .budget { margin-top: 8px; justify-content: space-between; max-width: 400px; }
   .durations a + a::before { margin-inline: clamp(10px,3.5vw,18px); }
   .feature, .tools, .about { padding-block: 32px; }
