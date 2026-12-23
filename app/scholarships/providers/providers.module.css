@@ -1,0 +1,91 @@
+.crumb { display: flex; align-items: center; gap: 9px; }
+.header { margin: 30px 0 24px; }
+.header p { margin: 10px 0 0; color: var(--m-muted); font-size: 16px; line-height: 1.55; }
+.index, .bar h2, .provider a, .provider summary { scroll-margin-top: 128px; }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(238px, 26%); gap: 12px; }
+.controls input, .controls select { height: 48px; font-size: 16px; }
+.controls label input { padding-left: 42px; }
+.controls label svg { top: 15px; left: 15px; }
+.totals { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; margin: 14px 0 18px; font-size: 14px; min-height: 30px; }
+.totals p:first-child { font-weight: 550; font-variant-numeric: tabular-nums; }
+.totals p:last-child { margin-left: auto; color: var(--m-muted); }
+.totals button, .bar a { color: var(--m-green); font-weight: 500; min-height: 30px; }
+.letters { display: grid; grid-template-columns: repeat(27, minmax(0, 1fr)); gap: 5px; }
+.letters a, .letters span {
+  display: grid;
+  min-height: 38px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--m-green-soft);
+  color: var(--m-green-ink);
+  font-size: 15px;
+  font-weight: 550;
+}
+.letters :last-child { font-size: 13px; }
+.letters span { background: var(--m-paper); color: var(--m-subtle); }
+.letters a:hover, .letters a:focus-visible { color: white; background: var(--m-green); }
+.section { margin-top: 34px; }
+.bar { display: flex; align-items: center; gap: 14px; padding-block: 6px; background: var(--m-bg); border-bottom: 1px solid var(--m-rule-strong); }
+@media (min-height: 480px) {
+  .bar { position: sticky; top: 60px; z-index: 2; }
+}
+.bar h2 { color: var(--m-green-ink); font-size: 26px; font-weight: 600; letter-spacing: -.035em; }
+.bar > span { font-size: 14px; color: var(--m-muted); }
+.bar a { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 14px; }
+.bar a span { font-size: 17px; }
+.section ul { list-style: none; margin: 0; padding: 0; }
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(26px, 4vw, 56px); }
+.provider { padding: 18px 0 14px; border-bottom: 1px solid var(--m-rule); min-width: 0; overflow-wrap: anywhere; }
+.name { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.name h3 { font-weight: 600; font-size: 17px; line-height: 1.35; letter-spacing: -.015em; }
+.name span { flex: none; font-size: 13px; color: var(--m-muted); }
+.provider a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 6px 4px 6px 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--m-green);
+}
+.provider a::after {
+  content: "";
+  flex: none;
+  display: block;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+}
+.provider summary { min-height: 36px; width: fit-content; cursor: pointer; padding: 8px 0; font-size: 14px; font-weight: 500; color: var(--m-green-ink); }
+.provider details:not([open]) summary span:nth-child(2), .provider details[open] summary span:first-child { display: none; }
+.provider a:hover, .bar a:hover, .provider summary:hover, .totals button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.empty { margin-top: 32px; padding: 28px; border-radius: 14px; background: var(--m-paper); }
+.empty p { margin: 6px 0 16px; }
+@media (max-width: 980px) {
+  .letters { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .letters a, .letters span { min-height: 42px; }
+}
+@media (max-width: 740px) {
+  .groups { grid-template-columns: 1fr; }
+  .provider a, .provider summary, .bar a { min-height: 42px; }
+  .controls { grid-template-columns: 1fr; gap: 8px; }
+  .header { margin: 22px 0 18px; }
+  .header p { font-size: 15px; }
+  .section { margin-top: 24px; }
+  .bar { padding-bottom: 6px; }
+  .name { margin-bottom: 0; }
+  .provider { padding: 14px 0 8px; }
+  .totals { gap: 2px 10px; margin: 12px 0 16px; }
+  .totals button { margin-left: auto; }
+  .totals p:last-child { width: 100%; font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .letters { gap: 4px; }
+  .letters :last-child { font-size: 12px; }
+  .totals { font-size: 13px; }
+  .empty { padding: 18px; }
+}

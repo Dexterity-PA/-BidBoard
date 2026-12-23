@@ -969,3 +969,8 @@
 
 .m-guide-more > section:last-child:nth-child(3) { grid-column: 1 / -1; }
 .m-guide-more > section:last-child:nth-child(3) ul { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+
+.m-cutoffs { margin-top: 14px; white-space: normal; }
+.m-export-note { margin: 6px 0 12px; }
+.m-export-note button { text-align: left; }
+.m-export-note .m-fine, .m-share-search .m-fine { color: var(--m-muted); }

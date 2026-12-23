@@ -24,26 +24,39 @@ export const SIZE_OPTIONS = [
   { value: 4, label: "Full tuition or more" },
 ];
 
+export const MATERIAL_OPTIONS = [
+  { value: "", label: "Any materials", tags: [] },
+  { value: "essay", label: "Essay or written response", tags: ["essay", "essays", "short-essay"] },
+  { value: "letter", label: "Recommendations", tags: ["recommendations"] },
+  { value: "portfolio", label: "Portfolio", tags: ["portfolio"] },
+  { value: "video", label: "Video", tags: ["video"] },
+  { value: "interview", label: "Interview", tags: ["interview"] },
+  { value: "research", label: "Original research", tags: ["research-required"] },
+];
+
 export const DEADLINE_WINDOWS = [7, 30, 90] as const;
 
 export type TypeFilter = "all" | MeritType;
 export type Sort = "deadline" | "name";
 export const TYPE_ORDER: TypeFilter[] = ["all", "college-program", "scholarship", "competition"];
 export type BrowserInitial = {
-  days?: number; type?: TypeFilter; month?: string; match?: boolean; q?: string;
+  dated?: boolean; material?: string; days?: number; type?: TypeFilter; month?: string; match?: boolean; q?: string;
   size?: number; how?: string; elig?: string; state?: string; topic?: string;
   includeNeed?: boolean; hideClosed?: boolean; sort?: Sort;
 };
 
-export type BrowseListing = MeritListing & { tier?: number; hint?: string | null; topics?: string[] };
+export type BrowseListing = MeritListing & { dateChecked?: string; tier?: number; hint?: string | null; topics?: string[] };
 export type TopicOption = { slug: string; title: string };
 
 export function parseSearch(params: Record<string, string | string[] | undefined>, topics: TopicOption[] = []): BrowserInitial {
   const one = (key: string) => typeof params[key] === "string" ? params[key] : "";
   const type = TYPE_ORDER.find((t) => t === one("type"));
+  const material = MATERIAL_OPTIONS.find(m => m.value === one("material"))?.value;
   const days = DEADLINE_WINDOWS.find(n => String(n) === one("days"));
   return {
     ...(days ? { days } : {}),
+    ...(material ? { material } : {}),
+    ...(one("dated") === "1" ? {dated: true} : {}),
     type: type ?? "all", q: one("q").slice(0, 100), match: one("match") === "1",
     month: !days && /^20\d{2}-(0[1-9]|1[0-2])$/.test(one("month")) ? one("month") : "",
     size: SIZE_OPTIONS.find((o) => String(o.value) === one("size"))?.value ?? 0,
@@ -65,6 +78,8 @@ export function searchPath(filters: BrowserInitial) {
   if (topic) params.set("topic", topic);
   if (filters.days) params.set("days", String(filters.days));
   else if (month) params.set("month", month);
+  if (filters.material) params.set("material", filters.material);
+  if (filters.dated) params.set("dated", "1");
   if (size) params.set("size", String(size));
   if (elig) params.set("elig", elig);
   if (how) params.set("how", how);

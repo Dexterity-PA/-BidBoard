@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { exportableDate } from "@/lib/merit/award-calendar";
+import CalendarDownload from "./CalendarDownload";
 import { Download, Link2, X } from "lucide-react";
 import { downloadResults } from "@/lib/merit/export-results";
 import { useMemo, useState, useSyncExternalStore } from "react";
@@ -26,7 +28,7 @@ import {
   monthDay,
   stateTags,
 } from "@/lib/merit/listing";
-import { ELIG_OPTIONS, HOW_OPTIONS, SIZE_OPTIONS, TYPE_ORDER, DEADLINE_WINDOWS, searchWords, searchText, searchPath, type TypeFilter, type Sort, type TopicOption, type BrowserInitial, type BrowseListing as MeritListing } from "@/lib/merit/search";
+import { MATERIAL_OPTIONS, ELIG_OPTIONS, HOW_OPTIONS, SIZE_OPTIONS, TYPE_ORDER, DEADLINE_WINDOWS, searchWords, searchText, searchPath, type TypeFilter, type Sort, type TopicOption, type BrowserInitial, type BrowseListing as MeritListing } from "@/lib/merit/search";
 import { SITE_URL } from "@/lib/merit/site";
 
 function subscribeToStorage(update: () => void) {
@@ -59,6 +61,8 @@ export default function CatalogBrowser({
   const [type, setType] = useState<TypeFilter>(initial.type ?? "all");
   const [month, setMonth] = useState(initial.month ?? "");
   const [days, setDays] = useState(initial.days ?? 0);
+  const [material, setMaterial] = useState(initial.material ?? "");
+  const [dated, setDated] = useState(initial.dated ?? false);
   const [how, setHow] = useState(initial.how ?? "");
   const [size, setSize] = useState(initial.size ?? 0);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -69,7 +73,7 @@ export default function CatalogBrowser({
   const [sort, setSort] = useState<Sort>(initial.sort ?? "deadline");
   const [topic, setTopic] = useState(initial.topic ?? "");
   const [copy, setCopy] = useState<{ url: string; ok: boolean } | null>(null);
-  const sharedUrl = SITE_URL + searchPath({ days, q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
+  const sharedUrl = SITE_URL + searchPath({ dated, material, days, q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
   async function copySearch() {
     try {
       await navigator.clipboard.writeText(sharedUrl);
@@ -109,7 +113,10 @@ export default function CatalogBrowser({
   const index = useMemo(() => new Map(listings.map((l) => [l.id, searchText(l)])), [listings]);
   const words = useMemo(() => searchWords(q), [q]);
 
+  const wanted = MATERIAL_OPTIONS.find(option => option.value === material);
   const filteredListings = useMemo(() => listings.filter((l) => {
+      if (dated && !exportableDate(l, today)) return false;
+      if (wanted?.value && !wanted.tags.some(tag => l.tags.includes(tag))) return false;
       if (type !== "all" && l.type !== type) return false;
       if (!includeNeed && l.status === "mixed-need") return false;
       if (topic && !l.topics?.includes(topic)) return false;
@@ -125,7 +132,7 @@ export default function CatalogBrowser({
       if (month && !(l.deadlineDate ?? "").startsWith(month)) return false;
       if (hideClosed && today && l.deadlineDate && !hasUpcomingListedDate(l, today)) return false;
       return words.every((word) => index.get(l.id)?.includes(word));
-    }), [listings, type, size, includeNeed, how, elig, state, month, days, hideClosed, today, topic, index, words]);
+    }), [listings, wanted, dated, type, size, includeNeed, how, elig, state, month, days, hideClosed, today, topic, index, words]);
 
   const results = useMemo(() => {
     const out = filteredListings.filter((l) =>
@@ -156,6 +163,8 @@ export default function CatalogBrowser({
     setType("all");
     setMonth("");
     setDays(0);
+    setDated(false);
+    setMaterial("");
     setHow("");
     setSize(0);
     setElig("");
@@ -173,8 +182,10 @@ export default function CatalogBrowser({
     { label: how && HOW_OPTIONS.find(o => o.value === how)?.label, clear: () => setHow("") },
     { label: elig && ELIG_OPTIONS.find(o => o.value === elig)?.label, clear: () => setElig("") },
     { label: state && STATES.find(([code]) => state === code)?.[1], clear: () => setState("") },
+    { label: dated && "Confirmed upcoming dates", clear: () => setDated(false) },
+    { label: wanted?.value && wanted.label, clear: () => setMaterial("") },
     { label: includeNeed && "Including merit + need", clear: () => setIncludeNeed(false) },
-    { label: !hideClosed && !days && "Including past dates", clear: () => setHideClosed(true) },
+    { label: !hideClosed && !days && !dated && "Including past dates", clear: () => setHideClosed(true) },
   ].filter(item => item.label);
 
   return (
@@ -311,10 +322,21 @@ export default function CatalogBrowser({
           </select>
         </div>
 
+        <div className="m-filter-group">
+          <label className="m-filter-label" htmlFor="material">Application materials</label>
+          <select id="material" className="m-select" value={material} onChange={e => setMaterial(e.target.value)}>
+            {MATERIAL_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+        </div>
+
         <fieldset className="m-filter-group m-filter-options">
           <legend className="m-filter-label">Show</legend>
           <label className="m-toggle">
-            <input type="checkbox" checked={hideClosed} onChange={(e) => setHideClosed(e.target.checked)} />
+            <input type="checkbox" checked={dated} onChange={e => setDated(e.target.checked)} />
+            <span>Confirmed upcoming dates only<small>Source checked within 90 days</small></span>
+          </label>
+          <label className="m-toggle">
+            <input type="checkbox" disabled={dated || !!days} checked={dated || !!days || hideClosed} onChange={(e) => setHideClosed(e.target.checked)} />
             <span>Hide awards whose listed dates have passed</span>
           </label>
           <label className="m-toggle">
@@ -425,6 +447,7 @@ export default function CatalogBrowser({
           </span>
           {copy?.url === sharedUrl && !copy.ok && <input className="m-input" readOnly aria-label="Search link" value={sharedUrl} onFocus={(e) => e.target.select()} />}
         </div>
+        {results.length > 0 && <CalendarDownload rows={results} today={today} />}
         <AwardComparisonTray />
 
         {results.length === 0 ? (

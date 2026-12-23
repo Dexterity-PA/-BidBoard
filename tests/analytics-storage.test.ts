@@ -31,6 +31,16 @@ describe("analytics data minimization", () => {
   it.each(["/settings", "/tracker", "/essays/private", "/newsletter/confirm", "/sign-in", "/admin/analytics", "/?token=secret", "/scholarships/test?email=a@b.com", "/blog/guide?email=a@b.com", "/blog/guide#private", "/for-counselors?student=private", "/for-counselors/student", "/blog/feed.xml", "/blog/a/b", "/blog/%2Fprivate", `/blog/${"a".repeat(161)}`])("does not measure sensitive or query-bearing path %s", (path) => {
     expect(analyticsPath(path)).toBeNull();
   });
+  it("counts public tools separately and discards selection parameters and topic names", () => {
+    for (const page of ["providers","calendar","application-planner","offer-calculator","by-state","updates","directory"]) {
+      const path = "/scholarships/" + page;
+      expect(analyticsPath(path)).toBe(path);
+      expect(analyticsPath(path + "?award=C1502")).toBeNull();
+    }
+    expect(analyticsPath("/scholarships/topics/example")).toBe("/scholarships/topics/[topic]");
+    expect(analyticsPath("/scholarships/topics/example?state=AZ")).toBeNull();
+    expect(analyticsPath("/scholarships/feed.xml")).toBeNull();
+  });
   it("groups award detail paths without retaining slugs", () => {
     expect(analyticsPath("/scholarships/example-award")).toBe("/scholarships/[award]");
     expect(analyticsPath("/scholarships")).toBe("/scholarships");
