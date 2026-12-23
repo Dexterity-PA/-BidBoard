@@ -95,7 +95,14 @@ export default function HomePage() {
       <main className="m-main">
         <section className={styles.hero}>
           <div className={styles.art}>
-            <Image src="/campus-quad.webp" alt="" fill preload unoptimized />
+            {/* Princeton University by Lumin Osity, https://unsplash.com/photos/aCP1Lex3UeI (Unsplash License) */}
+            <Image
+              src="/princeton-archway.webp"
+              alt=""
+              fill
+              preload
+              sizes="(max-width: 720px) 100vw, (max-width: 1280px) 640px, 50vw"
+            />
           </div>
           <div className="m-wrap">
             <div className={styles.intro}>
