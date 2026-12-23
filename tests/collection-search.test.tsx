@@ -46,6 +46,7 @@ it("lets a visitor filter by collection and deadline month, copy a link, and res
   await user.selectOptions(screen.getByLabelText("Deadline month"), "2099-03");
   expect(screen.getByRole("link", { name: /ARTEFFECT/ })).toBeTruthy();
   expect(screen.queryByRole("link", { name: /Finley/ })).toBeNull();
+  await user.click(screen.getByText("Share or export"));
   await user.click(screen.getByRole("button", { name: "Copy search link" }));
   expect(await navigator.clipboard.readText()).toBe("https://meritously.com/scholarships?topic=arts-scholarships&month=2099-03");
   await user.click(screen.getByRole("button", { name: "Clear all filters" }));

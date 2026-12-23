@@ -187,9 +187,7 @@
 }
 
 /* ── Smooth anchor scrolling ─────────────────────────────────── */
-html {
-  scroll-behavior: smooth;
-}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* ── Terms page: side nav link hover ─────────────────────────── */
 .terms-nav-link:hover {

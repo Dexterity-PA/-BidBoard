@@ -1,15 +1,16 @@
 import AwardFinder from "@/components/merit/AwardFinder";
 import Link from "next/link";
-import { Folders, ArrowRight, ChevronRight, Clock3, GraduationCap, BadgeCheck, ArrowLeftRight, Globe2, Atom, Palette, MapPinned, CalendarDays, Calculator, Landmark, ListChecks } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Clock3, GraduationCap, Landmark, Palette, ListChecks, Calculator, Folders, Timer } from "lucide-react";
+import { estimateEffort } from "@/lib/merit/effort";
+import { effortRange, isIndividual, priorityPath } from "@/lib/merit/priority-path";
 import styles from "./home-priority.module.css";
-import Campus from "@/components/merit/Campus";
 import { featuredDeadlineGuide } from "@/lib/merit/blog-discovery";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
 import DeadlineBoard, { type BoardRow } from "@/components/merit/DeadlineBoard";
 import NewsletterForm from "@/components/merit/NewsletterForm";
 import ScholarshipTopics from "@/components/merit/ScholarshipTopics";
 import { TOPIC_BY_TYPE, topicPath } from "@/lib/merit/topics";
-import { priorityPath } from "@/lib/merit/priority-path";
 import { serializeJsonLd, siteStructuredData } from "@/lib/merit/seo";
 import { GUIDES, guidePath } from "@/lib/merit/blog";
 import { LISTINGS, awardTier, coverageHint, maxDollars, type MeritListing } from "@/lib/merit/catalog";
@@ -92,90 +93,88 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteStructuredData) }} />
       <SiteHeader />
       <main className="m-main">
-        <section className="lp-hero">
-          <div className="m-wrap lp-hero-grid">
-            <div className={`lp-hero-copy ${styles.intro}`}>
-              <h1 className="lp-title">Scholarships <em>worth your time.</em></h1>
-              <p className={`lp-sub ${styles.summary}`}>
-                See what to apply for first based on eligibility, deadlines and estimated application time.
+        <section className={styles.hero}>
+          <div className={styles.art}>
+            <Image src="/campus-quad.webp" alt="" fill preload unoptimized />
+          </div>
+          <div className="m-wrap">
+            <div className={styles.intro}>
+              <h1 className={`lp-title ${styles.title}`}>Scholarships <em>worth your time.</em></h1>
+              <p className={styles.summary}>
+                Prioritize {total.toLocaleString("en-US")} awards by eligibility, deadline and estimated application time.
               </p>
-              <section className={styles.budget} aria-labelledby="time-budget">
-                <h2 id="time-budget"><Clock3 aria-hidden="true" size={20} />How much time do you have today?</h2>
+              <AwardFinder />
+              <section className={styles.budget} aria-label="How much time do you have today?">
+                <h2><Clock3 aria-hidden size={17} />Plan by time</h2>
                 <div className={styles.durations}>
-                  {[30, 60, 120].map((minutes) => (
-                    <Link
-                      key={minutes}
-                      href={priorityPath([], minutes)}
-                      prefetch={false}
-                      aria-label={`Prioritize scholarships for ${minutes} minutes`}
-                    >
-                      <span>{minutes} min</span>
-                      <ArrowRight size={17} aria-hidden="true" />
-                    </Link>
+                  {([ [30, "30 min"], [60, "1 hour"], [120, "2 hours"] ] as const).map(([minutes, label]) => (
+                    <Link key={minutes} href={priorityPath([], minutes)} prefetch={false}
+                      aria-label={`Prioritize scholarships for ${minutes} minutes`}>{label}</Link>
                   ))}
                 </div>
-                <p className="lp-caption">Free to use on this device. No sign-in required.</p>
+                <span className="lp-sr">Free to use. No sign-in required.</span>
               </section>
-              <div className={styles.search}>
-                <AwardFinder />
-                <div className={`lp-actions ${styles.actions}`}>
-                  <Link href="/scholarships?match=1" className="lp-match">Find my matches <ArrowRight aria-hidden="true" size={17} /></Link>
-                  <Link href="/scholarships" className="lp-inline-link">Browse all {total.toLocaleString("en-US")} awards</Link>
-                </div>
-              </div>
             </div>
-            <section className="lp-preview" aria-labelledby="lp-preview-title">
-              <Campus />
-              <div className="lp-feature">
-                <h2 id="lp-preview-title">Featured awards</h2>
-                <ul className="lp-preview-list">
-                  {preview.map((listing) => (
-                    <li key={listing.id}>
-                      <Link href={`/scholarships/${listing.slug}`} className="lp-preview-award">
-                        <span>
-                          <span className="lp-preview-name">{listing.name}</span>
-                          <span className="lp-preview-provider">{listing.provider}</span>
-                        </span>
-                        <span className="lp-preview-value">{valueLabel(listing) ?? "View details"}</span>
-                        <ChevronRight size={16} aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
           </div>
         </section>
 
-        <nav className="m-wrap lp-quick" aria-label="Popular collections">
-          {([
-            ["Full tuition", "full-tuition-scholarships", GraduationCap],
-            ["Automatic merit", "automatic-merit-scholarships", BadgeCheck],
-            ["Transfer", "transfer-scholarships", ArrowLeftRight],
-            ["International", "international-student-scholarships", Globe2],
-            ["STEM", "stem-scholarships", Atom],
-            ["Arts", "arts-scholarships", Palette],
-          ] as const).map(([label, slug, Icon]) => (
-            <Link key={slug} href={topicPath(slug)} prefetch={false}><Icon aria-hidden="true" size={18} />{label}</Link>
-          ))}
-        </nav>
+        <div className={`m-wrap ${styles.feature}`}>
+          <div className={styles.sectionHead}>
+            <h2 id="lp-preview-title">Featured awards</h2>
+            <Link href="/scholarships">Browse all {total.toLocaleString("en-US")} awards <ArrowRight size={17} aria-hidden /></Link>
+          </div>
+          <section aria-labelledby="lp-preview-title">
+            <div className={styles.columns} aria-hidden>
+              <span>Opportunity</span><span>Award</span><span>Deadline</span><span>Estimated work</span>
+            </div>
+            <ul>
+              {preview.map(listing => {
+                const Icon = listing.type === "college-program" ? Landmark : listing.type === "competition" ? Palette : GraduationCap;
+                const time = isIndividual(listing) ? estimateEffort(listing) : null;
+                return <li key={listing.id}>
+                  <Link href={`/scholarships/${listing.slug}`} className={styles.award}>
+                    <span className={styles.identity}>
+                      <span className={styles.seal}><Icon size={23} strokeWidth={1.6} aria-hidden /></span>
+                      <span><strong>{listing.name}</strong><small>{listing.provider}</small></span>
+                    </span>
+                    <span className={styles.amount}>{valueLabel(listing) ?? "View details"}</span>
+                    <span className={styles.date}>{listing.deadlineDate
+                      ? <time dateTime={listing.deadlineDate}>{new Date(listing.deadlineDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+                      : "Check date"}</span>
+                    <span className={styles.work}><Clock3 size={15} aria-hidden />{time ? effortRange(time) : "Check steps"}</span>
+                    <ArrowRight className={styles.arrow} size={18} aria-hidden />
+                  </Link>
+                </li>;
+              })}
+            </ul>
+          </section>
+          <div className={styles.matches}>
+            <span>Want a list based on your eligibility?</span>
+            <Link href="/scholarships?match=1">Find my matches <ArrowRight size={16} aria-hidden /></Link>
+          </div>
+        </div>
 
-        <nav className="m-wrap lp-toolbelt" aria-label="Scholarship planning tools">
-          {([
-            ["/scholarships/by-state", "Find local scholarships", "Explore all 50 states and D.C.", MapPinned],
-            ["/scholarships/calendar", "Deadline calendar", "See which awards are due each day.", CalendarDays],
-            ["/scholarships/application-planner", "Application planner", "Schedule each step and print a checklist.", ListChecks],
-            ["/scholarships/providers", "Providers A–Z", "Find awards by college or sponsor.", Landmark],
-            ["/scholarships/application-kit", "Application kit", "Group materials for up to eight awards.", Folders],
-            ["/scholarships/offer-calculator", "Compare college offers", "Calculate costs after scholarships.", Calculator],
-          ] as const).map(([href, heading, caption, Icon]) => (
-            <Link key={href} href={href} prefetch={false}>
-              <Icon aria-hidden="true" size={23} strokeWidth={1.7} />
-              <span><strong>{heading}</strong><small>{caption}</small></span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
+        <section className={styles.tools} aria-labelledby="planning-title">
+          <div className="m-wrap">
+            <div><h2 id="planning-title">Plan your applications</h2>
+              <p>Start with the time you have. No sign-in required.</p>
+              <Link href={priorityPath()}>Prioritize scholarships <ArrowRight size={17} aria-hidden /></Link>
+            </div>
+            <nav aria-label="Scholarship planning tools">
+              {([
+                ["/scholarships/application-planner", "Application planner", "Work back from a deadline.", ListChecks],
+                ["/scholarships/application-kit", "Application kit", "Group materials across awards.", Folders],
+                ["/scholarships/outcomes", "Time and results", "Log your work and record wins.", Timer],
+                ["/scholarships/offer-calculator", "Offer calculator", "Compare costs after scholarships.", Calculator],
+              ] as const).map(([href, label, caption, Icon]) => (
+                <Link key={href} href={href} prefetch={false}>
+                  <Icon size={22} strokeWidth={1.65} aria-hidden />
+                  <span><strong>{label}</strong><small>{caption}</small></span>
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </section>
 
         <section className="lp-section" aria-labelledby="lp-next">
           <div className="m-wrap">
@@ -183,7 +182,6 @@ export default function HomePage() {
               <div>
                 <h2 id="lp-next" className="lp-section-title">Upcoming deadlines</h2>
               </div>
-              <Link href="/scholarships/updates" prefetch={false} className="lp-head-link">Recent checks and RSS</Link>
               <Link href="/scholarships/calendar" className="lp-head-link">
                 Open calendar
               </Link>
@@ -192,46 +190,37 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="lp-section" aria-labelledby="lp-browse">
-          <div className="m-wrap lp-browse">
-            <h2 id="lp-browse" className="lp-label">
-              Browse
-            </h2>
-            <ul className="lp-links">
-              {KINDS.map((k) => (
-                <li key={k.type}>
-                  <Link href={topicPath(TOPIC_BY_TYPE[k.type])}>
-                    {k.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="lp-links">
-              {months.map((m) => (
-                <li key={m.key}>
-                  <Link href={`/scholarships?month=${m.key}`}>
-                    Due in {m.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="lp-section" aria-labelledby="lp-topics-title">
+        <section className={styles.directory} aria-labelledby="lp-topics-title">
           <div className="m-wrap">
-            <div className="lp-head">
-              <h2 id="lp-topics-title" className="lp-section-title">Explore all collections</h2>
-              <Link href="/scholarships/directory" className="lp-head-link">Full directory</Link>
+            <div className={styles.sectionHead}>
+              <h2 id="lp-topics-title">Explore scholarships</h2>
+              <Link href="/scholarships/directory">Full directory <ArrowRight size={17} aria-hidden /></Link>
             </div>
-            <ScholarshipTopics />
+            <div className={styles.index}>
+              <div><h3>By type</h3>
+                {KINDS.map(k => <Link key={k.type} href={topicPath(TOPIC_BY_TYPE[k.type])}>{k.label}</Link>)}
+              </div>
+              <div><h3>By deadline</h3>
+                {months.map(m => <Link key={m.key} href={`/scholarships?month=${m.key}`}>Due in {m.label}</Link>)}
+              </div>
+              <div><h3>By focus</h3>
+                <Link href={topicPath("full-tuition-scholarships")}>Full tuition</Link>
+                <Link href={topicPath("automatic-merit-scholarships")}>Automatic merit</Link>
+                <Link href={topicPath("transfer-scholarships")}>Transfer students</Link>
+              </div>
+              <div><h3>More ways to browse</h3>
+                <Link href="/scholarships/by-state">By state</Link>
+                <Link href="/scholarships/providers">By provider</Link>
+                <Link href="/scholarships/updates">Recent checks and RSS</Link>
+              </div>
+            </div>
+            <details><summary>All scholarship collections</summary><ScholarshipTopics /></details>
           </div>
         </section>
 
         <section className="lp-section" aria-labelledby="lp-guides-title">
           <div className="m-wrap">
-            <div className="lp-head"><h2 id="lp-guides-title" className="lp-section-title">Make your next application easier</h2><Link href="/blog" className="lp-head-link">All scholarship guides</Link></div>
-            <p className="m-body">Sharing with students or families? <Link href="/for-counselors" className="lp-inline-link">Use our free counselor resource kit</Link>.</p>
+            <div className="lp-head"><h2 id="lp-guides-title" className="lp-section-title">Scholarship guides</h2><Link href="/blog" className="lp-head-link">All scholarship guides</Link></div>
             <ul className="m-guide-cards">{[featuredDeadlineGuide(), "automatic-merit-scholarships", "compare-scholarship-offers"].map((slug) => {
               const guide = GUIDES.find((entry) => entry.slug === slug)!;
               return <li key={slug} className="m-guide-card"><p className="m-eyebrow">{guide.category}</p><h3 className="m-guide-card-title"><Link href={guidePath(slug)}>{guide.title}</Link></h3><p className="m-body">{guide.description}</p></li>;
@@ -239,31 +228,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="about" className="lp-section lp-about" aria-labelledby="lp-about-title">
-          <div className="m-wrap lp-about-grid">
-            <div>
-              <h2 id="lp-about-title" className="lp-section-title">About Meritously</h2>
-              <p>Compare college merit awards, outside scholarships and competitions. Use the time you have to decide what to tackle next.</p>
-              <ol className="lp-how-steps">
-                <li><h3>Find a few that fit</h3><p>Browse by award, deadline or interest. Answer four optional questions for a more focused list.</p></li>
-                <li><h3>Choose where to start</h3><p>Use time estimates to plan your work. Check each provider’s official terms for eligibility, deadlines and required materials.</p></li>
-                <li><h3>Keep track</h3><p>Save awards to your tracker, add notes and check off tasks as you go.</p></li>
-              </ol>
-              <p>
-                Spot a mistake or have a question?{" "}
-                <a href="mailto:hello@meritously.com" className="lp-inline-link">Get in touch.</a>
-              </p>
-            </div>
-            <div>
-              <h2 className="lp-section-title">Do I need a separate application?</h2>
-              <p>It depends on the award. Look for how to apply in each listing.</p>
-              <ul className="lp-how-steps lp-application-types">
-                <li><h3>Automatic consideration</h3><p>The college considers you when you apply for admission. Check whether there&apos;s an earlier scholarship deadline.</p></li>
-                <li><h3>Separate application</h3><p>You&apos;ll need to submit a scholarship application too. Leave time for any essays or recommendations it asks for.</p></li>
-                <li><h3>School nomination</h3><p>Your school may need to nominate you before you can apply. Ask your counselor about the school&apos;s deadline.</p></li>
-              </ul>
-              <p><Link href="/scholarships" className="lp-inline-link">Browse awards by how you apply</Link></p>
-            </div>
+        <section id="about" className={`m-wrap ${styles.about}`} aria-labelledby="lp-about-title">
+          <h2 id="lp-about-title">About Meritously</h2>
+          <div>
+            <p>Meritously is a free scholarship search and planning tool. Compare awards, estimate how long each application will take and keep track of your results.</p>
+            <p>Some colleges consider you when you apply for admission. Other awards require a separate form or a nomination. Check the provider’s official terms before starting.</p>
+            <div><Link href="/for-counselors">Resources for counselors</Link><a href="mailto:hello@meritously.com">Contact us</a></div>
           </div>
         </section>
         <section id="updates" className="lp-section lp-updates" aria-labelledby="lp-updates-title">

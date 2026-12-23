@@ -173,7 +173,7 @@
 .results {
   scroll-margin-top: 106px;
   padding: 16px clamp(18px, 2vw, 28px) 24px;
-  border-radius: 16px;
+  border-radius:var(--m-radius);
   border: 1px solid var(--m-rule-strong);
 }
 
@@ -182,7 +182,7 @@
   padding: 16px;
   color: var(--m-green-ink);
   background: var(--m-green-soft);
-  border-radius: 10px;
+  border-radius:var(--m-radius);
 }
 
 .summary p:first-child {
@@ -234,7 +234,7 @@
 }
 
 .bars > div + div .track div {
-  background: var(--m-violet);
+  background: var(--m-blue);
 }
 
 .breakdown {

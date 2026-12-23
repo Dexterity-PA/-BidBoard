@@ -1,7 +1,7 @@
 .hero {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding:32px 0;overflow-wrap:anywhere}
 .kicker {display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--m-green);margin-bottom:14px}
 .hero p,.block p {line-height:1.55;margin:10px 0;color:#45544b}
-.hero aside {background:#eef5ee;padding:24px;border-radius:18px}
+.hero aside {background:#eef5ee;padding:24px;border-radius:var(--m-radius)}
 .hero aside h2 {font-size:20px;letter-spacing:-.025em;font-weight:600;line-height:1.25}
 .hero aside p {font-size:15px;margin:10px 0 14px}
 .hero aside a,.links a,.jump a,.block summary {color:var(--m-green);font-size:14px;font-weight:550;cursor:pointer}

@@ -157,9 +157,9 @@ function Workspace({rows}:{rows:BrowseListing[]}) {
               const next={...records};delete next[selected];select(Object.keys(next)[0]??"");persist(next,"Removed from this browser.");
             }}/>:
             <div className={styles.empty}>
-              <span className={styles.kicker}>Start a private log</span>
+              <span className={styles.kicker}>Start your log</span>
               <h2>Which application are you working on?</h2>
-              <p>Search for a scholarship, then time your work or add minutes by hand. If you already heard back, you can record the result without entering time.</p>
+              <p>Search for a scholarship to start a timer or add minutes by hand. You can also record a result without logging time.</p>
               <ol>
                 <li><b>Set a comparison.</b> Use a previous application or your own estimate.</li>
                 <li><b>Log active time.</b> Pause for breaks and while waiting for others.</li>

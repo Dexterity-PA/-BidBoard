@@ -198,6 +198,7 @@ export function AwardComparisonTray() {
           <Link href={kitPath(selectedIds)} className="lp-inline-link" prefetch={false}>Build a shared materials checklist →</Link>
         </div>
         <CalendarDownload rows={selected} today={today} comparison />
+        <p className={styles.scrollHint}>Scroll across the table to see every award.</p>
         <div className={styles.scroll} tabIndex={0} role="region" aria-label="Award comparison table; scroll horizontally to see all awards">
           <table className={styles.table}>
             <caption className={styles.srOnly}>Award amounts, deadlines, estimated work, application requirements and eligibility for selected awards</caption>

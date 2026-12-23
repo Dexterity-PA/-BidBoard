@@ -1,26 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { UserRoundCheck } from "lucide-react";
+import { useProfileSnapshot } from "./useProfileSnapshot";
 import type { MeritRecord } from "@/lib/merit/catalog";
-import { hasProfile, loadProfile, matchListing, type MatchResult } from "@/lib/merit/match";
+import { matchListing } from "@/lib/merit/match";
 
 /** "Does this fit you?" for a listing, from the profile saved on the browse page. */
 export default function MatchNote({ record }: { record: MeritRecord }) {
-  const [result, setResult] = useState<MatchResult | null | "none">(null);
-  useEffect(() => {
-    const p = loadProfile();
-    setResult(p && hasProfile(p) ? matchListing(record, p) : "none");
-  }, [record]);
-
-  if (result === null) return null;
-  if (result === "none") {
+  const saved = useProfileSnapshot();
+  if (saved === null) return null;
+  if (!saved) {
     return (
-      <Link href="/scholarships?match=1" className="m-arrow-link" style={{ fontSize: 13 }}>
-        See if this could fit
+      <Link href="/scholarships?match=1" className="m-arrow-link">
+        <UserRoundCheck aria-hidden size={17} /> See if this could fit
       </Link>
     );
   }
+  const result = matchListing(record, JSON.parse(saved));
   const cls =
     result.verdict === "match" ? "m-notice-fit" : result.verdict === "check" ? "m-notice-watch" : "m-notice-dir";
   return (

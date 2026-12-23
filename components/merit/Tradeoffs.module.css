@@ -6,7 +6,7 @@
   margin: 14px 0;
   border: 1px solid var(--rule);
   color: #173f2f;
-  border-radius: 12px;
+  border-radius:var(--m-radius);
   overflow-wrap: anywhere;
   container-type: inline-size;
 }
@@ -17,7 +17,7 @@
   padding: 12px 15px;
   gap: 4px 9px;
   list-style: none;
-  border-radius: 11px;
+  border-radius:var(--m-radius);
   cursor: pointer;
 }
 .compare > summary::-webkit-details-marker { display: none; }

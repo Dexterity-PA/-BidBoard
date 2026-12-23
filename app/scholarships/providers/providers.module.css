@@ -63,7 +63,7 @@
 .provider summary { min-height: 36px; width: fit-content; cursor: pointer; padding: 8px 0; font-size: 14px; font-weight: 500; color: var(--m-green-ink); }
 .provider details:not([open]) summary span:nth-child(2), .provider details[open] summary span:first-child { display: none; }
 .provider a:hover, .bar a:hover, .provider summary:hover, .totals button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.empty { margin-top: 32px; padding: 28px; border-radius: 14px; background: var(--m-paper); }
+.empty { margin-top: 32px; padding: 28px; border-radius:var(--m-radius); background: var(--m-paper); }
 .empty p { margin: 6px 0 16px; }
 @media (max-width: 980px) {
   .letters { grid-template-columns: repeat(9, minmax(0, 1fr)); }

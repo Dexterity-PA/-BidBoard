@@ -4,7 +4,7 @@
 .copy { display: grid; align-content: center; gap: 14px; }
 .copy label { margin: 8px 0 -7px; }
 .copy select { max-width: 350px; height: 46px; font-size: 16px; }
-.figure { background: #f5f8f3; border: 1px solid #e2ece3; border-radius: 22px; padding: clamp(14px, 2vw, 28px); }
+.figure { background: #f5f8f3; border: 1px solid #e2ece3; border-radius: var(--m-radius); padding: clamp(14px, 2vw, 28px); }
 .map { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(3px, .4vw, 6px); }
 .map [data-level="1"], .legend [data-level="1"] { --fill: #d4e9d9; }
 .map [data-level="2"], .legend [data-level="2"] { --fill: #84c9aa; }
@@ -25,7 +25,7 @@
 .state summary::after { content: "+"; color: var(--m-green); font-size: 21px; font-weight: 400; }
 .state[open] summary::after { content: "−"; }
 .state summary small { margin-left: auto; color: var(--m-muted); font-weight: 400; }
-.content { padding: 0 18px 16px; border-radius: 14px; background: #f5f8f3; margin-bottom: 22px; }
+.content { padding: 0 18px 16px; border-radius: var(--m-radius); background: #f5f8f3; margin-bottom: 22px; }
 .content ul { margin: 0; padding: 0; list-style: none; }
 .award { display: grid; gap: 4px; padding-block: 15px; border-bottom: 1px solid #dbe6dc; overflow-wrap: anywhere; }
 .award span { font-size: 13px; line-height: 1.5; color: var(--m-muted); }
@@ -40,7 +40,7 @@
 @media (max-width: 680px) {
   .groups { grid-template-columns: 1fr; }
   .map .tile { font-size: clamp(10px,2.65vw,14px); border-radius: 4px; min-height: 26px; aspect-ratio: auto; height: 7vw; }
-  .figure { padding: 12px 6px; border-radius: 14px; }
+  .figure { padding: 12px 6px; border-radius: var(--m-radius); }
   .state summary { min-height: 52px; }
   .copy select { max-width: none; }
 }
@@ -49,7 +49,7 @@
   .legend { gap: 10px; }
 }
 
-.focus {margin:18px 0;padding:16px;background:#eff6f1;border-radius:12px}
+.focus {margin:18px 0;padding:16px;background:#eff6f1;border-radius:var(--m-radius)}
 .focus summary {font-weight:600;cursor:pointer;color:var(--m-green)}
 .focus nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;font-size:15px;margin-top:16px}
 .focus a:hover {text-decoration:underline}

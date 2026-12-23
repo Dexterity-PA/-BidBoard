@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { SiteHeader, SiteFooter } from '@/components/merit/SiteChrome'
 
 const SANS = 'var(--font-dm-sans), -apple-system, sans-serif'
-const SERIF = 'var(--font-instrument-serif), Georgia, serif'
 
 export const metadata = pageMetadata(
   '/security',
@@ -35,17 +34,7 @@ export default function SecurityPage() {
         >
           Security
         </p>
-        <h1
-          style={{
-            fontFamily: SERIF,
-            fontSize: 'clamp(40px, 5.5vw, 64px)',
-            fontWeight: 400,
-            color: 'var(--bb-ink)',
-            letterSpacing: '-0.02em',
-            lineHeight: 1.1,
-            margin: '0 0 32px',
-          }}
-        >
+        <h1 style={{ marginBottom: 18 }}>
           Your data and security.
         </h1>
         <p
@@ -74,7 +63,7 @@ export default function SecurityPage() {
           Have a security question or found a vulnerability?{' '}
           <Link
             href="mailto:security@meritously.com"
-            style={{ color: 'var(--bb-primary)', textDecoration: 'none' }}
+            className="lp-inline-link"
           >
             security@meritously.com
           </Link>

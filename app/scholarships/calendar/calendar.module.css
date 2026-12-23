@@ -1,5 +1,6 @@
 .crumb { display: flex; align-items: center; gap: 9px; }
 .header { margin: 30px 0 22px; }
+.header nav { margin-top: 10px; }
 .header p { color: var(--m-muted); margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
 .filters button, .monthBar button {
@@ -26,7 +27,7 @@
   border: 1px solid var(--m-rule-strong);
   background: var(--m-surface);
   padding: 18px;
-  border-radius: 16px;
+  border-radius:var(--m-radius);
   scroll-margin-top: 130px;
 }
 .monthBar, .key, .next, .summary, .summary h2, .dateLine, .award {
@@ -63,7 +64,7 @@
   background: var(--m-green-soft);
 }
 .dates button:hover { box-shadow: inset 0 0 0 1px var(--m-green); }
-.dates button span { background: var(--m-green); color: white; border-radius: 12px; padding: 2px 5px; font: 500 11px/1.15 var(--m-mono); min-width: 18px; }
+.dates button span { background: var(--m-green); color: white; border-radius:var(--m-radius); padding: 2px 5px; font: 500 11px/1.15 var(--m-mono); min-width: 18px; }
 .dates button[aria-pressed="true"] { background: var(--m-green); color: white; }
 .dates button[aria-pressed="true"] span { color: var(--m-green-ink); background: white; }
 .key { font-size: 13px; color: var(--m-muted); padding: 12px 5px 0; min-height: 44px; }
@@ -93,7 +94,7 @@
 .award p span { font-size: inherit; }
 .recheck { display: block; width: fit-content; margin-top: 6px; border-radius: 5px; padding: 3px 7px; background: var(--m-amber-soft); color: var(--m-amber); font-size: 12px; font-weight: 500; }
 .award h3 { margin: 3px 0; font-size: 17px; font-weight: 600; line-height: 1.32; letter-spacing: -.015em; }
-.empty { background: var(--m-paper); padding: 24px; border-radius: 12px; }
+.empty { background: var(--m-paper); padding: 24px; border-radius:var(--m-radius); }
 .empty h3 { font-size: 18px; font-weight: 600; }
 .empty p { color: var(--m-muted); font-size: 15px; margin: 10px 0; }
 .empty a, .empty button { margin: 8px 8px 0 0; }
@@ -109,8 +110,9 @@
 @media (max-width: 520px) {
   .filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
   .filters button { padding-inline: 4px; }
-  .header p { font-size: 15px; }
-  .panel { padding: 12px 8px; border-radius: 12px; }
+  .header nav { margin-top: 10px; }
+.header p { font-size: 15px; }
+  .panel { padding: 12px 8px; border-radius:var(--m-radius); }
   .monthBar { padding: 0 4px 10px; gap: 4px; }
   .monthBar button { width: 36px; height: 36px; }
   .jump span { font-size: 17px; gap: 3px; }

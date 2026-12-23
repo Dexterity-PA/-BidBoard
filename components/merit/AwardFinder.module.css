@@ -1,5 +1,5 @@
 .finder {position:relative}
-.popup {position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:25;max-height:min(410px,46dvh);overflow-y:auto;overscroll-behavior:contain;background:white;border:1px solid #bed3c7;box-shadow:0 14px 32px #12362621;border-radius:14px;padding:6px 12px;overflow-wrap:anywhere}
+.popup {position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:25;max-height:min(410px,46dvh);overflow-y:auto;overscroll-behavior:contain;background:white;border:1px solid #bed3c7;box-shadow:0 14px 32px #12362621;border-radius:var(--m-radius);padding:6px 12px;overflow-wrap:anywhere}
 .popup > span {display:block;color:#556259;font-size:13px;padding:9px 4px}
 .popup a {border-top:1px solid #e5eee7;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px;font-weight:550;padding:11px 5px;line-height:1.35}
 .popup a:hover,.popup a:focus-visible {background:#eff7f1;color:var(--m-green)}

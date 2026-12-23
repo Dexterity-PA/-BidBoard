@@ -40,19 +40,21 @@ export default async function ScholarshipTopicPage({ params }: Props) {
             <Link href="/scholarships">Scholarships</Link><span aria-hidden="true">/</span>
             <span aria-current="page">{topic.title}</span>
           </nav>
-          <header className="m-browse-head">
-            <span className="m-eyebrow">{listings.length} listings</span>
-            <h1 className="m-h2">{topic.title}</h1>
-            <p className="m-lede">{topic.introduction}</p>
-            <nav className="m-collection-actions" aria-label="Collection tools">
-              <a href="#awards" className="m-arrow-link">Explore the awards</a>
-              <Link prefetch={false} className="m-btn m-btn-primary m-btn-sm" href={"/scholarships?topic=" + topic.slug + "&need=1"}>Filter and compare</Link>
-            </nav>
-          </header>
-          <section className="m-topic-guidance" aria-labelledby="compare-title">
-            <h2 id="compare-title" className="m-h3">What to check before applying</h2>
-            <ul>{topic.guidance.map((tip) => <li key={tip}>{tip}</li>)}</ul>
-          </section>
+          <div className="m-topic-layout">
+            <header className="m-browse-head">
+              <span className="m-eyebrow">{listings.length} listings</span>
+              <h1 className="m-h2">{topic.title}</h1>
+              <p className="m-lede">{topic.introduction}</p>
+              <nav className="m-collection-actions" aria-label="Collection tools">
+                <a href="#awards" className="m-arrow-link">Explore the awards</a>
+                <Link prefetch={false} className="m-btn m-btn-primary m-btn-sm" href={"/scholarships?topic=" + topic.slug + "&need=1"}>Filter and compare</Link>
+              </nav>
+            </header>
+            <section className="m-topic-guidance" aria-labelledby="compare-title">
+              <h2 id="compare-title" className="m-h3">What to check before applying</h2>
+              <ul>{topic.guidance.map((tip) => <li key={tip}>{tip}</li>)}</ul>
+            </section>
+          </div>
           <section id="awards" className="m-directory-section" aria-labelledby="awards-title">
             <h2 id="awards-title" className="m-h3">Explore {topic.title.toLowerCase()}</h2>
             <p className="m-fine">Awards with a future primary date appear first, followed by unconfirmed dates and earlier milestones. A later round may require a prior application. Open an award for application details and official sources. Confirm the current rules with the provider.</p>
