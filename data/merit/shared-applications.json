@@ -1,5 +1,26 @@
 [
   {
+    "provider": "Association of Illinois Electric Cooperatives",
+    "ids": ["R1720", "R1721"],
+    "mode": "shared",
+    "step": "Choose a single eligibility category on the IEC form. Submit your materials online through one participating cooperative in one sitting by December 31, 2026.",
+    "source": "https://aiec.coop/iec-scholarship/iec-memorial-scholarship-form/"
+  },
+  {
+    "provider": "Aircraft Owners and Pilots Association (AOPA) Foundation",
+    "ids": ["R2443", "R2444", "R2445", "R2446", "R2447", "R2448", "R2449", "R2450", "R2451", "R2452", "R2453", "R2454", "R2455", "R2494", "R2495", "R2496", "R2497"],
+    "source": "https://aopa.org/training-and-safety/students/aopa-flight-training-scholarships",
+    "step": "Submit one AOPA General Application by December 31, 2026 at 11:59 p.m. Eastern. Upload two signed reference forms and your high school transcript if applicable. The portal matches eligible awards. Returning applicants must submit again.",
+    "mode": "single"
+  },
+  {
+    "provider": "ARRL Foundation",
+    "ids": ["R3000", "R3001", "R3002", "R3003", "R3004", "R3005", "R3006", "R3007", "R3008", "R3009", "R3010", "R3011", "R3012", "R3013", "R3014", "R3015", "R3016", "R3017", "R3018", "R3019", "R3020", "R3021", "R3022", "R3023", "R3024", "R3025", "R3026", "R3029", "R3030", "R3031", "R3032", "R3033", "R3034", "R3035", "R3036", "R3037", "R3038", "R3039", "R3040", "R3041", "R3042", "R3043", "R3044", "R3045", "R3046", "R3047", "R3048", "R3049", "R3050", "R3051", "R3052", "R3053", "R3054", "R3055", "R3056", "R3057", "R3058", "R3059", "R3061", "R3062", "R3063", "R3064", "R3065", "R3066", "R3067", "R3068", "R3069", "R3070", "R3071", "R3072", "R3073", "R3074", "R3075", "R3076", "R3078", "R3079", "R3080", "R3081", "R3082", "R3083", "R3084", "R3085", "R3086", "R3087", "R3088", "R3089", "R3091", "R3092", "R3093", "R3094", "R3095", "R3096", "R3097", "R3098", "R3099", "R3100", "R3101", "R3102", "R3103", "R3104", "R3105", "R3106", "R3107", "R3108", "R3110", "R3111", "R3112", "R3113"],
+    "mode": "shared",
+    "step": "Submit the ARRL Foundation application in Kaleidoscope by December 31, 2026 at noon EST. Attach complete transcripts and required supplements. High school seniors should include the FAFSA if available. Enter recommenders early to allow time for letters.",
+    "source": "https://www.arrl.org/scholarship-program"
+  },
+  {
     "provider": "Western Kentucky University",
     "ids": ["C2190", "C2191", "C2192", "C2193", "C2194", "C2195", "C2196", "C2197"],
     "mode": "shared",
@@ -7,11 +28,39 @@
     "source": "https://wku.academicworks.com/"
   },
   {
+    "provider": "Southeast Colorado Power Association",
+    "ids": ["R1334", "R1335"],
+    "mode": "single",
+    "step": "Submit the signed SECPA and Tri-State application and attachments to the La Junta office by January 4, 2027. Basin Electric uses a different form in the same download.",
+    "source": "https://secpa.com/sites/default/files/2027scholarship-applications-form.pdf"
+  },
+  {
+    "provider": "Nebraska 4-H Foundation",
+    "ids": ["R1499", "R1500", "R1501", "R1502", "R1503", "R1504", "R1505"],
+    "mode": "single",
+    "step": "Submit one online Senior Achievement Application for state review by January 5. Include the scholarship section, résumé and transcript. Check test-score instructions because the materials checklist calls scores optional while earlier guidance requests them. County review may have a separate local deadline.",
+    "source": "https://4h.unl.edu/statewide-events-opportunities/awards-recognition/achievement-application/"
+  },
+  {
+    "provider": "The College of Wooster",
+    "ids": ["R3174", "R3175"],
+    "mode": "shared",
+    "step": "Choose one Music or Scottish Arts area and submit the shared form and admission application by January 5, 2027 under the Early Action exception. Attend a scholarship lesson February 14–15 or request an alternative at submission. Early Decision scholarship applications were due November 1, 2026.",
+    "source": "https://connect.wooster.edu/register/?id=4371ab01-f453-45c9-931b-45ba6acd16e7"
+  },
+  {
     "provider": "Westerville Community Scholarship Application Gateway",
     "ids": ["O6178", "O6179", "O6180", "O6181", "O6182", "O6183", "O6184", "O6185", "O6186", "O6187", "O6188", "O6189", "O6190", "O6191", "O6192", "O6193", "O6194", "O6195", "O6196", "O6197", "O6198", "O6199", "O6200", "O6201", "O6202", "O6203", "O6204", "O6205", "O6206", "O6207", "O6208", "O6209", "O6210", "O6211", "O6212", "O6213", "O6214", "O6215", "O6216", "O6217", "O6218", "O6219", "O6220", "O6221", "O6222", "O6223", "O6224", "O6225", "O6226", "O6227"],
     "mode": "shared",
     "step": "Submit the Westerville application by January 8, 2027 at 3 p.m. EST. Prepare a 300–500 word Future Plans essay, a three-year résumé and a recommendation from a teacher, administrator or other nonrelative outside school counseling. Check every selected award for extra essays, references, aid documents or service proof.",
     "source": "https://scholarships.westervilleparentcouncil.com/scholarships"
+  },
+  {
+    "provider": "Highline College",
+    "ids": ["R3238", "R3239"],
+    "mode": "single",
+    "step": "By January 10, 2027, complete the Highline ISP scholarship form with your college information, Highline GPA, credits and reflection on an ISP activity. Select both scholarships if you qualify for both, certify accuracy and submit once.",
+    "source": "https://international.highline.edu/current-students/scholarships/"
   },
   {
     "provider": "American Society of Radiologic Technologists Foundation",
@@ -26,6 +75,13 @@
     "mode": "shared",
     "step": "Use the Humble ISD SmarterSelect portal. Upload a test score, request the official transcript and character evaluation, and complete each award’s additional prompts and documents. Submit by January 10 because January 11 deadlines range from 12:00 a.m. to 11:59 p.m. CST. Check each form’s exact time.",
     "source": "https://humbleisdfoundation.org/how-we-help/students/scholarship-opportunities.html"
+  },
+  {
+    "provider": "SouthCoast Community Foundation",
+    "ids": ["R2263", "R2264", "R2265", "R2266"],
+    "mode": "single",
+    "step": "Complete the Universal Application by January 11, 2027. Check your matches and submit all required essays, household income information, transcripts and statements of support by that deadline.",
+    "source": "https://southcoastcf.org/2027scholarships"
   },
   {
     "provider": "Community Foundation Serving Western Virginia",
@@ -43,7 +99,7 @@
   },
   {
     "provider": "Civil Air Patrol",
-    "ids": ["P318", "O2538", "O2539", "O2540", "O2541", "O2542"],
+    "ids": ["O2538", "O2539", "O2540", "O2541", "O2542", "R3125", "R3126", "R3127", "R3128", "R3129", "R3130", "R3131", "R3132"],
     "mode": "shared",
     "step": "In Registration Zone, complete the survey, primary Scholarship event and at least one subevent before noon Central on January 15. Upload three PDFs, check for extra documents and confirm unit and wing approvals.",
     "source": "https://www.gocivilairpatrol.com/programs/cadets/cadetinvest/application-procedures"
@@ -77,11 +133,32 @@
     "source": "https://denfeldfdn.com/apply/"
   },
   {
+    "provider": "Architects Foundation",
+    "ids": ["R2458", "R2459"],
+    "source": "https://architectsfoundation.org/scholarships/",
+    "step": "Choose the scholarship for your fall 2027 class year. Submit the correct portfolio, responses, résumé and recommendations through the foundation portal by January 15.",
+    "mode": "shared"
+  },
+  {
+    "provider": "Greater Kansas City Community Foundation",
+    "ids": ["O1904", "O1905", "O1906", "O1907", "O1908", "O1909", "O1910", "O1911", "O1912", "R1440", "R1441", "R1442", "R1443", "R1444", "R1445", "R1446", "R1447", "R1448", "R1449", "R1450", "R1451", "R1452", "R1453", "R1454", "R1455", "R1456", "R1457", "R1458", "R1459", "R1460", "R1461", "R1462", "R1463", "R1464", "R1465", "R1466", "R1467", "R1468", "R1469", "R1470", "R1471", "R1472", "R1473", "R1474", "R1475", "R1476", "R1477", "R1478", "R1479", "R1480", "R1481", "R1482", "R1483", "R1484", "R1485", "R1486", "R1487", "R1488", "R1489", "R1490", "R1491", "R1492", "R1493", "R1494", "R1495", "R1496", "R1497", "R1498"],
+    "mode": "shared",
+    "step": "Complete the General Application and matching questions. Submit supplements separately. Pratt and DiPardo close February 15. DiPardo needs a solo video. Ann Maly Davis uses the general form by April 3. Check your award’s date among January 16, February 1, February 5, February 15, March 1, March 10, March 12, March 15, March 16, March 20, March 31, April 1, April 3, April 4, April 15, April 30, May 1, May 15, May 20, May 31, June 1 and July 31.",
+    "source": "https://gkccf.academicworks.com/opportunities"
+  },
+  {
     "provider": "Texas Woman’s University",
     "ids": ["C1071", "C1072", "C1073", "C2156"],
     "mode": "shared",
     "step": "Apply to TWU and activate Pioneer Portal. Submit the General Scholarship Application, then the Distinguished Scholar Programs form by January 17. TWU invites selected finalists to interviews on February 5–6.",
     "source": "https://twu.edu/scholar-programs/how-to-apply/"
+  },
+  {
+    "provider": "National Association of Black Social Workers",
+    "ids": ["R2633", "R2634", "R2635", "R2636", "R2637", "R2638", "R2639", "R2640", "R2641"],
+    "source": "https://www.nabsw.org/scholarship-application",
+    "step": "Email the signed 2027 NABSW application, current college transcript, original 500-word essay and two signed recommendations as separate PDFs in one email by January 18, 2027 at 11:59 p.m. EST. Complete the Zoom interview if invited. Check each award’s school, enrollment and GPA conditions.",
+    "mode": "single"
   },
   {
     "provider": "Louisiana Restaurant Association Education Foundation",
@@ -96,6 +173,13 @@
     "mode": "shared",
     "step": "Submit the SDF common form by January 26 at 2 p.m. Pacific with aid information and personal statements. Answer each matched prompt and upload supporting files. Request any letters through the portal so they arrive by the same deadline.",
     "source": "https://www.sdfoundation.org/students/common-scholarship-application/"
+  },
+  {
+    "provider": "Community Foundation Santa Cruz County",
+    "ids": ["R1300", "R1301", "R1302", "R1303", "R1304", "R1305", "R1307"],
+    "mode": "single",
+    "step": "Submit one shared application with all required materials by January 28, 2027 at 11:59 p.m. Request letters early, including a coach or athletics department letter for the Geiser award. Complete both extra essays for Santa Cruz Pride. Renewing recipients use the link sent by email.",
+    "source": "https://craft-cfscc-prod.s3.amazonaws.com/uploads/2027-2028-Scholarship-FAQ.pdf"
   },
   {
     "provider": "Ventura County Community Foundation",
@@ -161,6 +245,41 @@
     "source": "https://www.mwrailshippers.com/scholarships/scholarship-application/"
   },
   {
+    "provider": "Wyrulec Company",
+    "ids": ["R1320", "R1321", "R1322", "R1323"],
+    "mode": "single",
+    "step": "Apply once for the Wyrulec, Kilty and Tri-State scholarships. Paper forms must arrive by January 29, 2027 at 4 p.m. or submit online by January 31, 2027 at 11:59 p.m. The Basin Electric application is separate and paper only.",
+    "source": "https://wyrulec.com/scholarships"
+  },
+  {
+    "provider": "Community Foundation of Henderson County",
+    "ids": ["R1878", "R1879", "R1880", "R1881", "R1882", "R1883", "R1884", "R1885", "R1886", "R1887", "R1888", "R1889", "R1890", "R1891", "R1892", "R1893", "R1894", "R1895", "R1896", "R1897", "R1898", "R1899", "R1900", "R1901", "R1902", "R1903", "R1904", "R1905", "R1906", "R1907", "R1908"],
+    "mode": "shared",
+    "source": "https://www.cfhcforever.org/grants/scholarships",
+    "step": "Complete the foundation’s general scholarship application by January 31, 2027. Send transcripts, your 400–600 word personal statement and the FAFSA if eligible. Finish the supplemental requests shown for your matched funds, including any required verification letters or character references. Be available for February or March interviews."
+  },
+  {
+    "provider": "FAITH Social Services",
+    "ids": ["R2056", "R2057", "R2058", "R2059", "R2060", "R2061", "R2062", "R2063", "R2064", "R2065", "R2066", "R2067", "R2068", "R2069", "R2070", "R2071"],
+    "mode": "shared",
+    "step": "Use the FAITH scholarship application and complete the requirements for each eligible fund by January 31, 2027. Arrange two letters and recommender forms unless applying only for Pay It Forward, which requires one.",
+    "source": "https://www.faithus.org/how-we-serve/scholarships/"
+  },
+  {
+    "provider": "Allegany College of Maryland Foundation",
+    "ids": ["R2172", "R2173", "R2174", "R2175", "R2176", "R2177", "R2178", "R2179", "R2180", "R2181", "R2182", "R2183", "R2184", "R2185", "R2186", "R2187", "R2188", "R2189", "R2190", "R2191", "R2192", "R2193", "R2194", "R2195", "R2196", "R2197", "R2198", "R2199", "R4000", "R4001", "R4002", "R4003", "R4004", "R4005", "R4006", "R4007", "R4008", "R4009", "R4010", "R4011", "R4012", "R4013", "R4014", "R4015", "R4016", "R4017", "R4018", "R4019", "R4020", "R4021", "R4022", "R4023", "R4024", "R4025", "R4026", "R4027", "R4028", "R4029", "R4030", "R4031", "R4032", "R4033", "R4034", "R4035", "R4036", "R4037", "R4038", "R4039", "R4040", "R4041", "R4042", "R4043", "R4044", "R4045", "R4046", "R4047", "R4048", "R4049", "R4050", "R4051", "R4052", "R4053", "R4054", "R4055", "R4056", "R4057", "R4058", "R4059", "R4060", "R4061", "R4062", "R4063", "R4064", "R4065", "R4066", "R4067"],
+    "mode": "shared",
+    "step": "Apply for admission and send transcripts, complete the ACM scholarship form, then check Opportunities for matches and follow-up questions. Individual deadlines fall on January 31, February 28, March 31, April 30, May 31 in 2027. Check each fund and finish your supplements by its deadline.",
+    "source": "https://www.allegany.edu/scholarships/"
+  },
+  {
+    "provider": "National Environmental Health Association",
+    "ids": ["R2642", "R2643"],
+    "source": "https://www.neha.org/scholarships",
+    "step": "Use the NEHA/AAS undergraduate application by January 31, 2027. Submit a faculty letter, transcript, résumé and two original responses of up to 300 words each online.",
+    "mode": "single"
+  },
+  {
     "provider": "Nebraska Methodist College",
     "ids": ["C2092", "C2093", "C2094"],
     "mode": "single",
@@ -218,17 +337,45 @@
   },
   {
     "provider": "Iowa 4-H Foundation",
-    "ids": ["S8616", "S8617", "S8618", "S8619", "S8620", "S8621", "S8622", "S8623", "S8624", "S8625", "S8626", "S8627", "S8628", "S8629", "S8630", "S8631", "S8632", "S8633", "S8634", "S8635", "S8636"],
+    "ids": ["S8616", "S8617", "S8618", "S8619", "S8620", "S8621", "S8622", "S8623", "S8624", "S8625", "S8626", "S8627", "S8628", "S8629", "S8630", "S8631", "S8632", "S8633", "S8634", "S8635", "S8636", "R1600", "R1601", "R1602", "R1603", "R1604", "R1605", "R1606", "R1607", "R1608", "R1609", "R1610", "R1611", "R1612", "R1613", "R1614", "R1615", "R1616", "R1617", "R1618", "R1619", "R1620", "R1621", "R1622", "R1623", "R1624", "R1625", "R1626", "R1627", "R1628", "R1629", "R1630", "R1631", "R1632", "R1633", "R1634", "R1635", "R1636", "R1637", "R1638", "R1639", "R1640", "R1641", "R1642", "R1643", "R1644", "R1645", "R1646", "R1647", "R1648", "R1649", "R1650", "R1651", "R1652", "R1653", "R1654", "R1655", "R1656", "R1657"],
     "mode": "shared",
     "step": "Use your own Iowa 4-H AwardSpring account. Submit the general form with essays, transcripts, résumé and financial details. Check each match for extra questions. Finish all responses and secure two online references by February 1 at 11:59 p.m. Seniors need an unrelated Extension staff member or 4-H volunteer.",
     "source": "https://www.iowa4hfoundation.org/what-we-do/funding-for-4-h-ers/scholarships"
   },
   {
     "provider": "North Carolina 4-H Development Fund",
-    "ids": ["S8917", "S8918", "S8919", "S8920", "S8921", "S8922", "S8923", "S8924", "S8925", "S8926", "S8927", "S8928", "S8929", "S8930", "S8931", "S8932", "S8933", "S8934"],
+    "ids": ["S8917", "S8918", "S8919", "S8920", "S8921", "S8922", "S8923", "S8924", "S8925", "S8926", "S8927", "S8928", "S8929", "S8930", "S8931", "S8932", "S8933", "S8934", "R1800", "R1801", "R1802", "R1803", "R1804", "R1805", "R1806", "R1807", "R1808", "R1809", "R1810", "R1811", "R1812", "R1813", "R1814", "R1815", "R1816", "R1817", "R1818", "R1819", "R1820", "R1821", "R1822", "R1823", "R1824", "R1825", "R1826", "R1827", "R1828", "R1829", "R1830", "R1831", "R1832", "R1833"],
     "mode": "shared",
     "step": "Ask your county 4-H agent for the local deadline before February 1. Mark all desired scholarships on one form. Include an official transcript, a two-page résumé and two letters covering academics and 4-H achievement. The NC 4-H Horse Program Scholarship also requires an essay. Renewals use the form and current official college transcript. The agent must submit by February 1.",
     "source": "https://nc4h.ces.ncsu.edu/youth/awards-incentives/scholarships/"
+  },
+  {
+    "provider": "Carolinas Credit Union Foundation",
+    "ids": ["R1848", "R1849", "R1850", "R1851", "R1852"],
+    "mode": "shared",
+    "step": "Use the Carolinas Credit Union Foundation scholarship portal by February 1, 2027. Include your member details, transcripts, planned college and degree, school and community activities, work history and essay. Check each credit union’s membership and additional requirements.",
+    "source": "https://carolinasfoundation.org/credit-union-scholarship-resource-center/"
+  },
+  {
+    "provider": "Society of Women Engineers",
+    "ids": ["R2416", "R2417", "R2418", "R2419", "R2420", "R2421", "R2422", "R2423", "R2424", "R2425", "R2426", "R2427", "R2428", "R2429", "R2430", "R2431", "R2432", "R2433", "R2434", "R2435", "R2436", "R2437", "R2438", "R2439", "R2440", "R2441", "R2442"],
+    "source": "https://swe.org/apply-for-a-swe-scholarship/",
+    "step": "Use one SWE application for your upcoming year. College applicants entering sophomore year or later must submit by February 1 at 5 p.m. Central. Incoming first years apply February 8 through March 31. Arrange the recommendation and English transcript before your deadline.",
+    "mode": "shared"
+  },
+  {
+    "provider": "National Eagle Scout Association",
+    "ids": ["R3133", "R3134", "R3135", "R3136", "R3137", "R3138"],
+    "mode": "shared",
+    "step": "Complete your Eagle Board of Review by January 24 and submit the NESA scholarship portal application by February 1, 2027 at 11:59 p.m. CST. Check membership, school plans and your record of service.",
+    "source": "https://nesa.org/scholarships/"
+  },
+  {
+    "provider": "Kiwanis Children's Fund",
+    "ids": ["R3177", "R3178", "R3179", "R3180", "R3181", "R3182"],
+    "mode": "shared",
+    "step": "Submit the universal Foundant application by February 1, 2027 at 11:59 p.m. Eastern. Include the requested personal statement, transcript and recommender contact. Check club, residency, leadership and GPA conditions. Do not add unrequested documents.",
+    "source": "https://www.kiwanis.org/who-we-are/kiwanis-childrens-fund/scholarship-opportunities/"
   },
   {
     "provider": "Greater Hartford Gives Foundation",
@@ -259,6 +406,13 @@
     "source": "https://www.cta.org/for-educators/scholarships-awards/cta-scholarships-application-form"
   },
   {
+    "provider": "Community 1st Credit Union",
+    "ids": ["R1703", "R1704", "R1705"],
+    "mode": "single",
+    "step": "Complete the Community 1st online scholarship application with your own essay of about 500 words by February 5, 2027 at 5 p.m. Do not include transcripts or letters.",
+    "source": "https://www.c1stcreditunion.com/webres/File/2027%20Community%201st%20Scholarship%20-%20Rules%20and%20Procedures.pdf"
+  },
+  {
     "provider": "Gwinnett County Public Schools Foundation",
     "ids": ["O4089", "O4090", "O4091", "O4092", "O4093", "O4094", "O4095", "O4096", "O4097", "O4098", "O4099", "O4100", "O4101", "O4102", "O4103"],
     "mode": "shared",
@@ -274,7 +428,7 @@
   },
   {
     "provider": "Arlington Community Foundation",
-    "ids": ["O1013", "O1014", "O1015", "O1016"],
+    "ids": ["O1013", "O1014", "O1015", "O1016", "R2031", "R2032", "R2033", "R2034", "R2035", "R2036", "R2037", "R2038", "R2039", "R2040", "R2041", "R2042", "R2043", "R2044", "R2045", "R2046", "R2047", "R2048", "R2049", "R2050", "R2051", "R2052", "R2053", "R2054", "R2055"],
     "mode": "single",
     "step": "For these college awards, submit the Arlington foundation application with your current high school transcript by February 8. A recommendation is optional. The career and technical education awards have a different deadline.",
     "source": "https://www.arlcf.org/scholarships/"
@@ -327,6 +481,13 @@
     "mode": "shared",
     "step": "Submit Weld’s common form, essay, transcript or GED record and nonfamily adult reference before 4 p.m. MST on February 12, 2027. Provide optional FAFSA pages by then. Check for a military discharge record and Fort Lupton Meet the Scholars Night if your award calls for them.",
     "source": "https://app.smarterselect.com/programs/112412-Weld-Community-Foundation"
+  },
+  {
+    "provider": "Mountrail-Williams Electric Cooperative",
+    "ids": ["R1688", "R1689", "R1690"],
+    "mode": "shared",
+    "step": "Use one MWEC form with your transcript, references, photo and release. Select each eligible scholarship and include a separate essay for each. MWEC must receive the complete packet by February 12, 2027.",
+    "source": "https://mwec.com/scholarships"
   },
   {
     "provider": "Communities Foundation of Texas",
@@ -385,13 +546,6 @@
     "source": "https://alvincollege.academicworks.com/"
   },
   {
-    "provider": "Greater Kansas City Community Foundation",
-    "ids": ["O1904", "O1905", "O1906", "O1907", "O1908", "O1909", "O1910", "O1911", "O1912"],
-    "mode": "shared",
-    "step": "Complete the General Application and matching questions, then submit supplements. Pratt and DiPardo close February 15. DiPardo needs a solo video. Other dates are March 15, March 31, April 4, April 15, May 20 and June 1.",
-    "source": "https://gkccf.academicworks.com/opportunities"
-  },
-  {
     "provider": "Quad Cities Community Foundation",
     "ids": ["O4502", "O4504", "O4506", "O4507", "O4509", "O4510", "O4511", "O4513", "O4515", "O4516", "O4517", "O4520", "O4522", "O4523", "O4524", "O4526", "O4527", "O4528", "O4529", "O4532", "O4533", "O4534", "O4535", "O4536", "O4537", "O4538", "O4539", "O4541", "O4542", "O4543", "O4544", "O4545", "O4546", "O4547", "O4548", "O4549", "O4550", "O4552", "O4553", "O4555", "O4556", "O4557", "O4558", "O4559", "O4560", "O4562", "O4563", "O4564", "O4566", "O4568", "O4569", "O4571"],
     "mode": "shared",
@@ -414,10 +568,24 @@
   },
   {
     "provider": "IAA Foundation",
-    "ids": ["S8500", "S8501", "S8502", "S8503", "S8504", "S8505", "S8506", "S8507", "S8508", "S8509", "S8510", "S8511", "S8512", "S8513", "S8514", "S8515", "S8516", "S8517", "S8518", "S8519", "S8520", "S8521", "S8522", "S8523", "S8524"],
+    "ids": ["S8500", "S8501", "S8502", "S8503", "S8504", "S8505", "S8506", "S8507", "S8508", "S8509", "S8510", "S8511", "S8512", "S8513", "S8514", "S8515", "S8516", "S8517", "S8518", "S8519", "S8520", "S8521", "S8522", "S8523", "S8524", "R1658", "R1659", "R1660", "R1661", "R1662", "R1663", "R1664", "R1665", "R1666", "R1667", "R1668", "R1669", "R1670", "R1671", "R1672"],
     "mode": "single",
     "step": "Submit the common online application from January 1 through February 15, 2027 at 11:59 p.m. Include the required transcripts, activities, education budget, essay, personal statements and signed release. Check for extra responses for the Legacy of Leadership and Keppy scholarships. Review all entries before finalizing because edits then close.",
     "source": "https://www.iaafoundation.org/our-mission-at-work/student-scholarships/apply-for-college-scholarships/"
+  },
+  {
+    "provider": "Southeastern Louisiana University",
+    "ids": ["R1596", "R1597", "R1598", "R1599"],
+    "mode": "single",
+    "step": "Use your active Southeastern email after admission and submit the general donor scholarship application by February 15. Verify Submitted status. These awards use automatic matching. Other Recommended Opportunities may need extra forms.",
+    "source": "https://selu.academicworks.com/?page=1"
+  },
+  {
+    "provider": "Technical Association of the Pulp and Paper Industry (TAPPI)",
+    "ids": ["R2468", "R2469", "R2470", "R2471", "R2472", "R2473", "R2474", "R2475", "R2476", "R2477", "R2478", "R2479", "R2480", "R2481", "R2482", "R2483"],
+    "source": "https://tappiawards.smapply.io/res/p/Scholarships/",
+    "step": "Complete the general form and the relevant TAPPI scholarship applications by February 15 at 11:59 p.m. Eastern. One Corrugated Packaging form covers its seven named funds. Include any program-specific statements, recommendations or transcripts.",
+    "mode": "shared"
   },
   {
     "provider": "The Education Foundation of Alachua County",
@@ -434,6 +602,27 @@
     "source": "https://umass.academicworks.com/"
   },
   {
+    "provider": "Lancaster County Community Foundation",
+    "ids": ["R2134", "R2135", "R2136", "R2137", "R2138", "R2139", "R2140", "R2141", "R2142"],
+    "mode": "single",
+    "step": "Complete one Scholarship America form with your transcript by February 22 at 3 p.m. Central. Include the community service essay for McKibbin consideration. Current recipients should use their renewal invitation.",
+    "source": "https://scholarshipamerica.org/scholarship/lancfound/"
+  },
+  {
+    "provider": "ACEC/MA Education Corporation",
+    "ids": ["R2200", "R2201", "R2202"],
+    "mode": "shared",
+    "step": "Complete the ACEC Research Institute general application with academic and work history, then submit the required supplements for each matched Massachusetts scholarship by February 22, 2027.",
+    "source": "https://www.acecma.org/about/education-corporation-scholarship/"
+  },
+  {
+    "provider": "Worcester Polytechnic Institute",
+    "ids": ["R3191", "R3192", "R3193"],
+    "mode": "shared",
+    "step": "Apply to WPI by February 1, 2027. Submit each scholarship form and its own video by February 22 at 11:59 p.m. EST. Obtain the signed adult mentor nomination by March 1 at 11:59 p.m. EST. Coordinate one nominee per eligible team per award.",
+    "source": "https://www.wpi.edu/admissions/tuition-aid/types-of-aid/scholarships-grants/wpi-merit/robotics-scholarships"
+  },
+  {
     "provider": "Triangle Community Foundation",
     "ids": ["O1602", "O1603", "O1604", "O1605", "O1606", "O1607", "O1608"],
     "mode": "shared",
@@ -441,11 +630,60 @@
     "source": "https://trianglecf.org/apply/scholarships-for-students/"
   },
   {
+    "provider": "The Denver Foundation",
+    "ids": ["R1200", "R1201", "R1203", "R1205", "R1206", "R1207", "R1208", "R1209", "R1210", "R1211", "R1213", "R1214", "R1215", "R1216", "R1217", "R1218"],
+    "mode": "shared",
+    "step": "Complete the TDF universal application and each matched supplement by February 26, 2027. Upload the required transcript and fund-specific documents. Ensure all requested recommendations arrive by February 26.",
+    "source": "https://denverfoundation.org/scholarships/scholarships-faq/"
+  },
+  {
+    "provider": "Eastern West Virginia Community Foundation",
+    "ids": ["R2080", "R2081", "R2082", "R2083", "R2084", "R2085", "R2086", "R2087", "R2088", "R2089", "R2090", "R2091", "R2092", "R2093", "R2094", "R2095", "R2096", "R2097", "R2098", "R2099", "R2100", "R2101", "R2102", "R2103", "R2104", "R2105", "R2106", "R2107", "R2108", "R2109", "R2110", "R2111", "R2112", "R2113", "R2114", "R2115", "R2116", "R2117", "R2118", "R2119", "R2120", "R2121", "R2122", "R2123", "R2124", "R2125", "R2126", "R2127", "R2128", "R2129", "R2130", "R2131", "R2132", "R2133"],
+    "mode": "single",
+    "step": "Submit the foundation application by February 26 at 5 p.m. Eastern. File FAFSA and include its report, a transcript and a Top 10 List with three sentences per item. Add the nursing service plan, WVU family details or cadet endorsement when applicable. Return the acceptance form by June 3 if selected.",
+    "source": "https://ewvcf.org/scholarships/"
+  },
+  {
     "provider": "Kentucky Farm Bureau Education Foundation",
     "ids": ["S8610", "S8611", "S8612", "S8613", "S8614", "S8615"],
     "mode": "single",
     "step": "Submit the common application, transcript, two recommendation requests, video and essays by February 28 at 11:59 p.m. EST. Confirm both letters arrive in time. Trade students have a different second prompt. Leadership in Agriculture also requires a farm narrative.",
     "source": "https://my.reviewr.com/s2/site/kfb_scholarship"
+  },
+  {
+    "provider": "Basehor-Linwood Education Foundation",
+    "ids": ["R1577", "R1578", "R1579", "R1580", "R1581", "R1582", "R1583", "R1584", "R1585", "R1586", "R1587", "R1588", "R1589", "R1590", "R1591", "R1592", "R1593", "R1594", "R1595"],
+    "mode": "shared",
+    "step": "Complete the Greater Kansas City general profile, then the Basehor-Linwood application by February 28. Select each fund, report the school and district history and ACT score, describe citizenship in school and write up to 500 words on your goals. Request two teacher forms and one from an unrelated community member. Check the extra prompts for each selected fund.",
+    "source": "https://gkccf.academicworks.com/opportunities/9636"
+  },
+  {
+    "provider": "New York Water Environment Association",
+    "ids": ["R2260", "R2261"],
+    "mode": "shared",
+    "step": "Sign in to the NYWEA state scholarship application, review the requirements for the environmental and public service tracks and complete applicable materials by February 28, 2027 at 11:59 p.m.",
+    "source": "https://nywea.org/scholarships/"
+  },
+  {
+    "provider": "Associated General Contractors of Connecticut",
+    "ids": ["R2291", "R2292", "R2293", "R2294", "R2295"],
+    "mode": "single",
+    "step": "Complete the 2027 AGC of Connecticut application by February 28, 2027. Include academic, work, extracurricular and financial information. Semifinalists must interview in spring.",
+    "source": "https://ctconstruction.org/i4a/pages/index.cfm?pageid=5244"
+  },
+  {
+    "provider": "Indian Health Service",
+    "ids": ["R2669", "R2670", "R2671"],
+    "source": "https://www.ihs.gov/scholarship/apply/",
+    "step": "Choose the award matching your 2027–28 discipline in the IHS portal. Submit your own application, essays, official transcripts and faculty evaluations by February 28, 2027 at 7 p.m. Eastern. Review tribal membership and service rules before selecting a track.",
+    "mode": "shared"
+  },
+  {
+    "provider": "AATCC Foundation",
+    "ids": ["R2840", "R2841", "R2842", "R2843", "R2844", "R2845", "R2846", "R2847", "R2848", "R2849", "R2850", "R2851", "R2852", "R2853", "R2854", "O1426"],
+    "mode": "single",
+    "step": "Submit the AATCC Foundation form through Reviewr by February 28. Answer the matching questions, attach recent transcripts and a résumé or work letter, and address career plans and need. Check statement limits and get letters for Varley, Jasani and O’Day. Piedmont and Stone include interviews.",
+    "source": "https://my.reviewr.com/site/FoundationScholarshipsFellowships27"
   },
   {
     "provider": "Monroe County Community College",
@@ -574,6 +812,34 @@
     "source": "https://www.azffa.org/scholarships"
   },
   {
+    "provider": "Local Change Foundation",
+    "ids": ["R1231", "R1232", "R1233", "R1234", "R1235", "R1236", "R1237", "R1238", "R1239", "R1240"],
+    "mode": "single",
+    "step": "Submit the Local Change application by March 1, 2027 at 11:59 p.m. MST for automatic consideration across eligible funds. Request your two nonfamily letters early because both must be in the system before you can submit.",
+    "source": "https://elevationsfoundation.smapply.io/prog/scholarship_application/"
+  },
+  {
+    "provider": "Grand Valley Power",
+    "ids": ["R1326", "R1327", "R1328", "R1329", "R1330"],
+    "mode": "shared",
+    "step": "Choose your GVP funds and provide one school-sent transcript for all applications. Submit the regular awards by March 1, 2027 at 5 p.m. The CMU Tech Electric Lineworker application has a separate July 1, 2027 deadline. You can receive only one GVP scholarship.",
+    "source": "https://gvp.org/scholarship-program"
+  },
+  {
+    "provider": "Southwest Iowa Rural Electric Cooperative",
+    "ids": ["R1708", "R1709"],
+    "mode": "shared",
+    "step": "Choose the appropriate award on the Southwest Iowa REC form. Postmark the form, teacher reference, transcript with attendance, personal letter and photo by March 1, 2027.",
+    "source": "https://swiarec.coop/sites/default/files/Documents/SCHOLARSHIP%20APP%20FOR%202027.pdf"
+  },
+  {
+    "provider": "Alpha Delta Pi Foundation",
+    "ids": ["R2818", "R2819", "R2820", "R2821", "R2822", "R2823", "R2824", "R2874", "R2875", "R2876", "R2877"],
+    "mode": "single",
+    "step": "Submit one SmarterSelect application for all eligible funds. February 15 is early submission. March 1 at 11:59 p.m. Eastern is the final deadline for the application, transcript, essay and both references. Undergraduates need an alumna volunteer and a faculty member who taught them.",
+    "source": "https://www.alphadeltapi.org/foundation/scholarships/"
+  },
+  {
     "provider": "California State University, Sacramento",
     "ids": ["C2038", "C2039", "C2040", "C2041", "C2042", "C2043", "C2044"],
     "mode": "shared",
@@ -630,6 +896,20 @@
     "source": "https://commfoun.com/scholarships/"
   },
   {
+    "provider": "Sacramento Region Community Foundation",
+    "ids": ["R1250", "R1251", "R1252", "R1254", "R1255", "R1259", "R1260", "R1265", "R1266", "R1269", "R1270", "R1271", "R1272", "R1274", "R1275", "R1279", "R1280", "R1283", "R1285", "R1286", "R1288", "R1291", "R1293"],
+    "mode": "shared",
+    "step": "Complete the foundation’s general application and then apply separately for each fund. Submit all materials by March 12, 2027 except for AVID-College Horizons, due April 30, 2027. Request references or nonprofit nominations early.",
+    "source": "https://www.sacregcf.org/students/"
+  },
+  {
+    "provider": "New Hampshire Lodging & Restaurant Association Education Foundation",
+    "ids": ["R2252", "R2253"],
+    "mode": "shared",
+    "step": "Use the high school application for Heron Point and the form for your current level for NHLRAEF. Submit the application and have both character references email their letters by March 12, 2027.",
+    "source": "https://www.nhlraef.org/scholarships"
+  },
+  {
     "provider": "Community Foundation of the Ozarks",
     "ids": ["O5700", "O5701", "O5702", "O5703", "O5704", "O5705", "O5706", "O5707", "O5708", "O5709", "O5710", "O5711", "O5712", "O5713", "O5714", "O5715", "O5716", "O5717", "O5718", "O5719", "O5720", "O5721", "O5722", "O5723", "O5724", "O5725", "O5726", "O5727", "O5728", "O5729", "O5730", "O5731", "O5732", "O5733", "O5734", "O5735", "O5736", "O5737", "O5738", "O5739", "O5740", "O5741", "O5742", "O5743", "O5744", "O5745", "O5746", "O5747", "O5748", "O5749", "O5750", "O5751", "O5752", "O5753", "O5754", "O5755", "O5756", "O5757", "O5758", "O5759", "O5760", "O5761", "O5762", "O5763", "O5764", "O5765", "O5766", "O5767", "O5768", "O5769", "O5770", "O5771", "O5772", "O5773", "O5774", "O5775", "O5776", "O5777", "O5778", "O5779", "O5780", "O5781", "O5782", "O5783", "O5784", "O5785", "O5786", "O5787", "O5788", "O5789", "O5790", "O5791", "O5792", "O5793", "O5794", "O5795", "O5796", "O5797", "O5798", "O5799", "O5800", "O5801", "O5802", "O5803", "O5804", "O5805", "O5806", "O5807", "O5808", "O5809", "O5810", "O5811", "O5812", "O5813", "O5814", "O5815", "O5816", "O5817", "O5818", "O5819", "O5820", "O5821", "O5822", "O5823", "O5824", "O5825", "O5826", "O5827", "O5828", "O5829", "O5830", "O5831", "O5832", "O5833", "O5834", "O5835", "O5836", "O5837", "O5838", "O5839", "O5840", "O5841", "O5842", "O5843", "O5844", "O5845", "O5846", "O5847", "O5848", "O5849", "O5850", "O5851", "O5852", "O5853", "O5854", "O5855", "O5856", "O5857", "O5858", "O5859", "O5860", "O5861", "O5862", "O5863", "O5864", "O5865", "O5866", "O5867", "O5868", "O5869", "O5870", "O5871", "O5872", "O5873", "O5874", "O5875", "O5876", "O5877", "O5878", "O5879", "O5880", "O5881", "O5882", "O5883", "O5884", "O5885", "O5886", "O5887", "O5888", "O5889", "O5890", "O5891", "O5892", "O5893", "O5894", "O5895", "O5896", "O5897", "O5898", "O5899", "O7600", "O7601", "O7602", "O7603", "O7604", "O7605", "O7606", "O7607", "O7608", "O7609", "O7610", "O7611", "O7612", "O7613", "O7614", "O7615", "O7616", "O7617", "O7618", "O7619", "O7620", "O7621", "O7622", "O7623", "O7624", "O7625", "O7626", "O7627", "O7628", "O7629", "O7630", "O7631", "O7632", "O7633", "O7634", "O7635", "O7636", "O7637", "O7638", "O7639", "O7640", "O7641", "O7642", "O7643", "O7644", "O7645", "O7646", "O7647", "O7648", "O7649", "O7650", "O7651", "O7652", "O7653", "O7654", "O7655", "O7656", "O7657", "O7658", "O7659", "O7660", "O7661", "O7662", "O7663", "O7664", "O7665", "O7666", "O7667", "O7668", "O7669", "O7670", "O7671", "O7672", "O7673", "O7674", "O7675", "O7676", "O7677", "O7678", "O7679", "O7680", "O7681", "O7682", "O7683", "O7684", "O7685", "O7686", "O7687", "O7688", "O7689", "O7690", "O7691", "O7692", "O7693", "O7694", "O7695", "O7696", "O7697", "O7698", "O7699", "O7700", "O7701", "O7702", "O7703", "O7704", "O7705", "O7706", "O7707", "O7708", "O7709", "O7710", "O7711", "O7712", "O7713", "O7714", "O7715", "O7716", "O7717", "O7718", "O7719", "O7720", "O7721", "O7722", "O7723", "O7724", "O7725", "O7726", "O7727", "O7728", "O7729", "O7730", "O7731", "O7732", "O7733", "O7734", "O7735", "O7736", "O7737", "O7738", "O7739", "O7740", "O7741", "O7742", "O7743", "O7744", "O7745", "O7746", "O7747", "O7748", "O7749", "O7750", "O7751", "O7752", "O7753", "O7754", "O7755", "O7756", "O7757", "O7758", "O7759", "O7760", "O7761", "O7762", "O7763", "O7764", "O7765", "O7766", "O7767", "O7768", "O7769", "O7770", "O7771", "O7772", "O7773", "O7774", "O7775", "O7776", "O7777", "O7778", "O7779", "O7780", "O7781", "O7782", "O7783", "O7784", "O7785"],
     "mode": "shared",
@@ -679,6 +959,34 @@
     "source": "https://www.asme.org/asme-programs/students-and-faculty/scholarships/available-high-school-scholarships"
   },
   {
+    "provider": "Lincoln Community Foundation",
+    "ids": ["R1406", "R1407", "R1408", "R1409", "R1410", "R1411", "R1412", "R1413", "R1414", "R1415", "R1416", "R1417", "R1418", "R1419", "R1420", "R1421", "R1422", "R1423", "R1424", "R1425", "R1426", "R1427", "R1428", "R1429", "R1430", "R1431", "R1432", "R1433", "R1434", "R1435", "R1436", "R1437", "R1438", "R1439"],
+    "mode": "shared",
+    "step": "Submit your general application, current transcript and FAFSA summary showing your Student Aid Index by March 15. Check Recommended Opportunities and finish any extra applications, essays or proofs. References must also respond by March 15.",
+    "source": "https://lcf.academicworks.com/"
+  },
+  {
+    "provider": "Birmingham Black Nurses Association",
+    "ids": ["R1870", "R1871", "R1872", "R1873", "R1874", "R1875"],
+    "mode": "shared",
+    "source": "https://birminghambna.org/scholarship-bbna-scholarships/",
+    "step": "Mail or email the signed BBNA application packet by March 15, 2027. Use the 2027 Download link. Include your essay, résumé, letters, headshot, release, accreditation and supporting evidence, and order a direct transcript. Document the service or specialty required for each award. Winners must attend on May 22, 2027."
+  },
+  {
+    "provider": "Shenandoah Community Foundation",
+    "ids": ["R2002", "R2003", "R2004", "R2005", "R2006", "R2007", "R2008", "R2009", "R2010", "R2011", "R2012", "R2013", "R2014", "R2015", "R2016", "R2017", "R2018", "R2019", "R2020", "R2021", "R2022", "R2023", "R2024", "R2025", "R2026", "R2027", "R2028", "R2029", "R2030"],
+    "mode": "shared",
+    "step": "Submit the Shenandoah Community Foundation application in AwardSpring by March 15. Check each match for a writing sample, essay or references. Marge Moyers finalists interview. Confirm any school steps before the deadline.",
+    "source": "https://shenandoahcommunityfoundation.org/students-schools/scholarships/"
+  },
+  {
+    "provider": "USA Cycling Foundation",
+    "ids": ["R3183", "R3184"],
+    "mode": "shared",
+    "step": "Use the shared USA Cycling form by March 15, 2027 for both memorial awards. Include your transcript, five top results and examples of team support and cycling safety advocacy.",
+    "source": "https://usacycling.org/foundation/college-scholarships"
+  },
+  {
     "provider": "Brainerd Public Schools Foundation",
     "ids": ["O2427", "O2428", "O2429", "O2430", "O2431", "O2432", "O2433", "O2434", "O2435", "O2436"],
     "mode": "single",
@@ -700,11 +1008,25 @@
     "source": "https://cffoxvalley.org/scholarships-start-here/"
   },
   {
+    "provider": "Chandler Education Foundation",
+    "ids": ["R1507", "R1508", "R1509", "R1510", "R1511", "R1512", "R1513", "R1514", "R1515", "R1516", "R1517", "R1518", "R1519", "R1520", "R1521", "R1522", "R1523", "R1524", "R1525", "R1526", "R1527", "R1528", "R1529", "R1530", "R1531", "R1532", "R1533", "R1534", "R1535", "R1536", "R1537", "R1538", "R1539"],
+    "mode": "shared",
+    "step": "Finish the general application and review your matches. Complete extra prompts and submit each selected scholarship separately by March 25. Arrange any requested recommendations and service documentation in advance.",
+    "source": "https://www.chandleredfoundation.org/what-we-do/scholarships/donor-scholarships.html"
+  },
+  {
     "provider": "West Georgia Technical College Foundation",
     "ids": ["O7000", "O7001", "O7002", "O7003", "O7004"],
     "mode": "shared",
     "step": "Register for summer classes. Complete the WGTC AwardSpring application and each match’s requested uploads between March 1 and March 26. Check student email April 7 and upload your thank-you letter by April 16 or lose the award.",
     "source": "https://www.westgatech.edu/discover-wgtc/foundation/foundation-scholarship/"
+  },
+  {
+    "provider": "Oregon Scottish Rite Education Foundation",
+    "ids": ["R1311", "R1312", "R1313", "R1314"],
+    "mode": "single",
+    "step": "Submit the Oregon Scottish Rite application by March 30, 2027 for general and special award consideration. Allow time to receive the document link by email and upload your transcript and faculty letter.",
+    "source": "https://orsrscholarships.com/"
   },
   {
     "provider": "University of the Aftermarket Foundation",
@@ -721,6 +1043,27 @@
     "source": "https://form.jotform.com/263265554306155"
   },
   {
+    "provider": "Wichita Foundation",
+    "ids": ["R1400", "R1401", "R1402", "R1403", "R1404", "R1405"],
+    "mode": "shared",
+    "step": "Start the Wichita Foundation general application January 1. For each match, answer the extra questions, prepare the essay and submit by March 31. File FAFSA for scholarships that consider need.",
+    "source": "https://wichitafoundation.org/grants-and-scholarships/scholarships"
+  },
+  {
+    "provider": "Civilian Marksmanship Program",
+    "ids": ["R3188", "R3189"],
+    "mode": "shared",
+    "step": "Complete your school-level CMP application in the portal by March 31, 2027. Include every document the portal requests for that scholarship.",
+    "source": "https://cmpscholarship.smapply.us/"
+  },
+  {
+    "provider": "Luther College",
+    "ids": ["R3275", "R3276"],
+    "mode": "shared",
+    "step": "Apply to Luther and complete the Music Scholarship Application before arranging auditions through March 31, 2027. Prepare the required voice or instrument selections for Weston Noble and two or three original works for Composition. Confirm any virtual arrangements with admissions in advance.",
+    "source": "https://www.luther.edu/music/scholarships/audition"
+  },
+  {
     "provider": "Community Foundation for the Fox Valley Region – Chilton High School",
     "ids": ["O5928", "O5929", "O5930", "O5931", "O5932", "O5934", "O5935", "O5936", "O5937", "O5938"],
     "mode": "shared",
@@ -728,11 +1071,32 @@
     "source": "https://cffoxvalley.org/scholarships-start-here/"
   },
   {
+    "provider": "Aircraft Electronics Association (AEA) Educational Foundation",
+    "ids": ["R2400", "R2401", "R2402", "R2403", "R2404", "R2405", "R2406", "R2407", "R2408", "R2409", "R2410", "R2411", "R2412", "R2413", "R2414", "R2415"],
+    "source": "https://aea.net/EducationalFoundation/Scholarship_Application.asp",
+    "step": "Submit the AEA technician form once before April 1 to avoid an ambiguous midnight cutoff. Include the transcript, career plans, activities and 300-word avionics essay. The committee checks all listed awards against your program.",
+    "mode": "single"
+  },
+  {
+    "provider": "USA Water Ski & Wake Sports Foundation",
+    "ids": ["R3151", "R3152", "R3153", "R3154", "R3155", "R3156", "R3157", "R3158", "R3159", "R3160", "R3161", "R3162", "R3163", "R3164", "R3165", "R3166", "R3169", "R3171", "R3172"],
+    "mode": "shared",
+    "step": "Apply through the foundation portal by April 1, 2027. Check each sport, competition level, region and degree rule. Include two references and a 500-word essay or a video, upload the attachments and save as FINAL.",
+    "source": "https://scholarship-application.usa-wwf.org/"
+  },
+  {
     "provider": "United States Geospatial Intelligence Foundation",
     "ids": ["O2909", "O2910", "O2911", "O2912", "O2914", "O2915", "O2916"],
     "mode": "shared",
     "step": "Select the USGIF college form for your level, opt in to eligible sponsors and check for extra prompts. Submit transcripts, recommendations, short responses and the essay by April 5.",
     "source": "https://usgif.org/education/usgif-scholarship-program"
+  },
+  {
+    "provider": "IIBEC Foundation",
+    "ids": ["R2485", "R2486"],
+    "source": "https://scholarshipamerica.org/scholarship/rci-iibecfoundation/",
+    "step": "Apply through Scholarship America by April 7 at 3 p.m. Central with your transcript, financial documentation and essay. Two online recommendations are due within three business days afterward. Undergraduates may receive only one award in a year.",
+    "mode": "single"
   },
   {
     "provider": "Albuquerque Community Foundation",
@@ -750,10 +1114,24 @@
   },
   {
     "provider": "Asian Pacific Community Fund",
-    "ids": ["O2700", "O2701", "O2702", "O2703", "O2704", "O2705", "O2706", "O2707", "O2708", "O2709", "O2710", "O2711", "O2712", "O2713"],
+    "ids": ["O2700", "O2701", "O2702", "O2703", "O2704", "O2705", "O2706", "O2707", "O2708", "O2709", "O2710", "O2711", "O2712", "O2713", "R2817"],
     "mode": "shared",
     "step": "Submit one APCF form by April 19. On page 9, the nine banks and Scott & Christina Yang share two 500-word essays. Check other programs for their own prompts. Upload a transcript PDF and send the recommendation link early.",
     "source": "https://apcf2.tfaforms.net/5"
+  },
+  {
+    "provider": "American Bus Association Foundation",
+    "ids": ["R2812", "R2813", "R2814", "R2815", "R2816"],
+    "mode": "shared",
+    "step": "Complete the ABA Foundation application through ISTS by April 30 at 11:59 p.m. Pacific. Upload transcripts by class year and a FAFSA summary or Canadian T1. Check Yellow Ribbon medical or military documentation and confirm that all required items are complete.",
+    "source": "https://www.buses.org/foundation/scholarships/"
+  },
+  {
+    "provider": "Educational Theatre Foundation",
+    "ids": ["R3147", "R3148", "R3149", "R3150"],
+    "mode": "shared",
+    "step": "Submit one Thespy finalist application through EdTA by April 30, 2027. Check your category restrictions. If selected for an interview, choose virtual participation or the International Thespian Festival.",
+    "source": "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/"
   },
   {
     "provider": "Community Foundation for the Fox Valley Region – Wisconsin Bakers Foundation",

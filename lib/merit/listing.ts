@@ -60,6 +60,7 @@ export const TAG_LABEL: Record<string, string> = {
   "pr-eligible": "Permanent residents eligible",
   "us-citizen-only": "U.S. citizens only",
   "international-eligible": "International students eligible",
+  "international-only": "International students only",
   "test-optional": "Test optional",
   "score-threshold": "Score minimum",
   stamps: "Stamps Scholars",

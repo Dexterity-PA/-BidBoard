@@ -1,3 +1,4 @@
+import { FIELDS, ACTIVITIES } from "./interests";
 import type { MeritListing, MeritType } from "./listing";
 import { schoolUses, type SchoolUse } from "./college-use";
 import { STATES } from "./match";
@@ -14,6 +15,7 @@ export const ELIG_OPTIONS = [
   { value: "", label: "All eligibility options" },
   { value: "pr-eligible", label: "Permanent residents eligible" },
   { value: "international-eligible", label: "International students eligible" },
+  { value: "international-only", label: "International students only" },
   { value: "test-optional", label: "Test optional" },
   { value: "transfer", label: "Transfer students" },
 ];
@@ -44,6 +46,8 @@ export type Sort = "deadline" | "name";
 export const TYPE_ORDER: TypeFilter[] = ["all", "college-program", "scholarship", "competition"];
 export type BrowserInitial = {
   use?: SchoolUse;
+  field?: keyof typeof FIELDS;
+  activity?: keyof typeof ACTIVITIES;
   renewable?: boolean; dated?: boolean; material?: string; days?: number; type?: TypeFilter; month?: string; match?: boolean; q?: string;
   size?: number; how?: string; elig?: string; state?: string; topic?: string;
   includeNeed?: boolean; hideClosed?: boolean; sort?: Sort;
@@ -54,11 +58,15 @@ export type TopicOption = { slug: string; title: string };
 
 export function parseSearch(params: Record<string, string | string[] | undefined>, topics: TopicOption[] = []): BrowserInitial {
   const one = (key: string) => typeof params[key] === "string" ? params[key] : "";
+  const field = (Object.keys(FIELDS) as (keyof typeof FIELDS)[]).find(key => key === one("field"));
+  const activity = (Object.keys(ACTIVITIES) as (keyof typeof ACTIVITIES)[]).find(key => key === one("activity"));
   const use = schoolUses.find(key => key === one("use"));
   const type = TYPE_ORDER.find((t) => t === one("type"));
   const material = MATERIAL_OPTIONS.find(m => m.value === one("material"))?.value;
   const days = DEADLINE_WINDOWS.find(n => String(n) === one("days"));
   return {
+    ...(field ? { field } : {}),
+    ...(activity ? { activity } : {}),
     ...(use ? { use } : {}),
     ...(days ? { days } : {}),
     ...(material ? { material } : {}),
@@ -82,6 +90,8 @@ export function searchPath(filters: BrowserInitial) {
   const { q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort } = filters;
   if (q?.trim()) params.set("q", q.trim().slice(0, 100));
   if (type && type !== "all") params.set("type", type);
+  if (filters.field) params.set("field", filters.field);
+  if (filters.activity) params.set("activity", filters.activity);
   if (filters.use) params.set("use", filters.use);
   if (topic) params.set("topic", topic);
   if (filters.days) params.set("days", String(filters.days));

@@ -53,6 +53,9 @@ export default async function ScholarshipTopicPage({ params }: Props) {
             <section className="m-topic-guidance" aria-labelledby="compare-title">
               <h2 id="compare-title" className="m-h3">What to check before applying</h2>
               <ul>{topic.guidance.map((tip) => <li key={tip}>{tip}</li>)}</ul>
+              {(topic.slug === "international-only-scholarships" || topic.slug === "international-student-scholarships") && (
+                <p>Applying from abroad? Check the <a className="m-arrow-link" href="https://www.youarewelcomehereusa.org/scholarship">#YouAreWelcomeHere campus list</a> and apply separately at each participating college.</p>
+              )}
             </section>
           </div>
           <section id="awards" className="m-directory-section" aria-labelledby="awards-title">

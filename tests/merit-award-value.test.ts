@@ -4,6 +4,9 @@ import { coverageFromValue, maxDollarsFromValue } from "@/lib/merit/award-value.
 describe("award summaries", () => {
   it("does not advertise an aggregate prize pool as one student's award", () => {
     expect(maxDollarsFromValue("$100,000 prize pool; winning teams receive $12,000, $8,000 or $4,500.")).toBe(0);
+    expect(maxDollarsFromValue("$5,000 potentially shared among recipients.")).toBe(0);
+    expect(maxDollarsFromValue("$2,500 divided among several recipients.")).toBe(0);
+    expect(maxDollarsFromValue("$2,500 divided among fall and spring terms.")).toBe(2500);
     expect(maxDollarsFromValue("Winning teams receive $12,000, $8,000 or $4,500.")).toBe(12000);
   });
 

@@ -186,6 +186,9 @@ export function matchListing(r: MeritRecord, p: Profile): MatchResult {
     }
   }
 
+  if (r.tags.includes("activity:amateur-radio")) {
+    check.push("Amateur radio license class and any call district requirements");
+  }
   for (const [tag, label] of Object.entries(CHECK_TAGS)) {
     if (r.tags.includes(tag)) check.push(label);
   }

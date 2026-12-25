@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ACTIVITIES, FIELDS } from "@/lib/merit/interests";
 import { SCHOOL_USE, schoolUse, schoolUses, type SchoolUse } from "@/lib/merit/college-use";
 import { browseIndex, filterRows, sortResults, PAGE_SIZE as PAGE } from "@/lib/merit/browse-results";
 import CalendarDownload from "./CalendarDownload";
@@ -52,6 +53,8 @@ export default function CatalogBrowser({
   initial: BrowserInitial;
 }) {
   const [q, setQ] = useState(initial.q ?? "");
+  const [field, setField] = useState(initial.field);
+  const [activity, setActivity] = useState(initial.activity);
   const [use, setUse] = useState<SchoolUse | undefined>(initial.use);
   const [type, setType] = useState<TypeFilter>(initial.type ?? "all");
   const [month, setMonth] = useState(initial.month ?? "");
@@ -69,7 +72,7 @@ export default function CatalogBrowser({
   const [sort, setSort] = useState<Sort>(initial.sort ?? "deadline");
   const [topic, setTopic] = useState(initial.topic ?? "");
   const [copy, setCopy] = useState<{ url: string; ok: boolean } | null>(null);
-  const sharedUrl = SITE_URL + searchPath({ renewable, dated, material, days, q, type, use, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
+  const sharedUrl = SITE_URL + searchPath({ renewable, dated, material, days, q, type, use, field, activity, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
   async function copySearch() {
     try {
       await navigator.clipboard.writeText(sharedUrl);
@@ -110,8 +113,8 @@ export default function CatalogBrowser({
   const index = useMemo(() => browseIndex(listings), [listings]);
   const wanted = MATERIAL_OPTIONS.find(option=>option.value===material);
   const filteredListings = useMemo(() => filterRows(listings, index, {
-    q, type, use, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable,
-  }, today), [listings, index, q, type, use, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable, today]);
+    q, type, use, field, activity, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable,
+  }, today), [listings, index, q, type, use, field, activity, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable, today]);
 
   const results = useMemo(() => sortResults(filteredListings.filter(l =>
     !(profile && onlyMatches && verdicts.get(l.id)?.verdict === "no")
@@ -130,6 +133,8 @@ export default function CatalogBrowser({
   function clearAll() {
     setQ("");
     setTopic("");
+    setField(undefined);
+    setActivity(undefined);
     setSort("deadline");
     setType("all");
     setUse(undefined);
@@ -148,6 +153,8 @@ export default function CatalogBrowser({
   }
 
   const activeFilters = [
+    { label: field && FIELDS[field], clear: () => setField(undefined) },
+    { label: activity && ACTIVITIES[activity], clear: () => setActivity(undefined) },
     { label: use && SCHOOL_USE[use].badge, clear: () => setUse(undefined) },
     { label: type === "all" ? "" : TYPE_TAB[type], clear: () => setType("all") },
     { label: topics.find(t => t.slug === topic)?.title, clear: () => setTopic("") },
@@ -223,6 +230,21 @@ export default function CatalogBrowser({
           {!profile && !editing && <button className="m-btn m-btn-primary" type="button" onClick={() => setEditing(true)}>Find matches</button>}
         </div>
         <div id="filter-body" className={`m-filters-body${filtersOpen ? " m-filters-body-open" : ""}`}>
+        <div className="m-filter-group">
+          <label className="m-filter-label" htmlFor="field">Major or career</label>
+          <select id="field" className="m-select" value={field ?? ""} onChange={e => setField((e.target.value || undefined) as BrowserInitial["field"])}>
+            <option value="">All fields</option>
+            {Object.entries(FIELDS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+        </div>
+        <div className="m-filter-group">
+          <label className="m-filter-label" htmlFor="activity">Extracurricular activity</label>
+          <select id="activity" className="m-select" value={activity ?? ""} onChange={e => setActivity((e.target.value || undefined) as BrowserInitial["activity"])}>
+            <option value="">All activities</option>
+            {Object.entries(ACTIVITIES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+          {(field || activity) && <p className="m-muted">Includes sponsor preferences. Check which criteria are required.</p>}
+        </div>
         {topics.length > 0 && <div className="m-filter-group">
           <label className="m-filter-label" htmlFor="topic">Collection</label>
           <select id="topic" className="m-select" value={topic} onChange={(e) => setTopic(e.target.value)}>
