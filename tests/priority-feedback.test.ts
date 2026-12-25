@@ -21,6 +21,22 @@ it("uses outcome history only when requested, including a prior incompatible sub
   expect(sessionPlan(both,720).blocks).toHaveLength(1);
   expect(sessionPlan(both,720,new Map(),true).blocks).toHaveLength(1);
 });
+it("plans just one APWU application and respects either submission in the time log", () => {
+  const pair = ["O3010", "O3068"];
+  const rows = pair.map(award);
+  const p = { ...DEFAULTS, confirmed: pair, useHistory: true };
+  const both = priorities(rows, p, today);
+  expect(both.start).toHaveLength(2);
+  for (const finishMore of [false, true]) {
+    expect(sessionPlan(both, 720, new Map(), finishMore).blocks).toHaveLength(1);
+  }
+  for (const id of pair) {
+    const log: RecordsById = { [id]: done(id, 1800) };
+    expect(priorities(rows, p, today, log).later).toHaveLength(2);
+    log[id].status = "skipped";
+    expect(priorities(rows, p, today, log).start.map(d => d.row.id)).toEqual(pair.filter(x => x !== id));
+  }
+});
 it("sets aside a new letter until ready, and rejects fees even after confirming",()=>{
   const a=award("O1411");
   expect(evaluate(a,preferences,today).conflict).toMatch(/recommendation/);

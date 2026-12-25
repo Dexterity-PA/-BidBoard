@@ -1,5 +1,5 @@
 import type { RecordsById } from "./outcomes";
-import { incompatible, finishFirst } from "./priority-portfolio";
+import { incompatible, finishFirst, hasExclusiveEntry } from "./priority-portfolio";
 import { exportableDate } from "./award-calendar";
 import { daysUntil, stateTags } from "./listing";
 import { READY_LABELS, estimateEffort, type ReadyItem } from "./effort";
@@ -68,8 +68,8 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
   const cost = override ?? effort.high;
   const skipped = p.skipped.includes(row.id);
   const historyBlock = p.useHistory && log?.[row.id] && log[row.id].status!=="in_progress" ? "Submitted, decided or skipped in your time log. Turn off Use my time log to review again." :
-    p.useHistory && log && (row.id==="P150" || row.id==="O1055") && Object.values(log).some(r=>incompatible(row.id,r.id) && !["skipped","in_progress"].includes(r.status)) ?
-      "Your time log includes a conflicting contest entry. You may enter only one." : undefined;
+    p.useHistory && log && hasExclusiveEntry(row.id) && Object.values(log).some(r=>incompatible(row.id,r.id) && !["skipped","in_progress"].includes(r.status)) ?
+      "Your time log shows you already submitted the other entry. The sponsor allows only one." : undefined;
   const needsLetter = p.avoidLetters && !ready.includes("letter") && effort.tasks.some(t=>/recommend/i.test(t.label));
   const preferenceBlock = p.avoidFees && row.tags.includes("fee") ? "You chose to avoid listed fees." :
     needsLetter ?

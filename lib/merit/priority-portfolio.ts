@@ -2,8 +2,14 @@ import type { Decision } from "./priorities";
 import { MIN_MINUTES, validMinutes } from "./priority-path";
 
 // Entry restrictions, distinct from restrictions on accepting multiple prizes.
-// 2026–27 rules: https://stosselintheclassroom.org/essay-contest/
-const exclusiveEntries = [["P150", "O1055"]] as const;
+const exclusiveEntries = [
+  // https://stosselintheclassroom.org/essay-contest/
+  ["P150", "O1055"],
+  // https://apwu.org/wp-content/uploads/2026/08/2027-Scholarship-Brochure.pdf
+  ["O3010", "O3068"],
+] as const;
+
+export const hasExclusiveEntry = (id: string) => exclusiveEntries.some(([a, b]) => id === a || id === b);
 
 export function incompatible(a: string, b: string): boolean {
   return exclusiveEntries.some(([x, y]) => (a === x && b === y) || (b === x && a === y));
