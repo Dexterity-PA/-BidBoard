@@ -1,3 +1,4 @@
+import { schoolUse } from "./college-use";
 import { formatISODate, type MeritListing } from "./listing";
 import { matchListing, type Profile } from "./match";
 
@@ -79,7 +80,10 @@ function stageExclusion(s: string, stage: Stage): string | undefined {
   } else if (/\b(?:college students are (?:ineligible|excluded|not eligible)|must not have started college)\b/.test(s)) {
     return "For students who have not started college";
   }
-  if (stage === "graduate" && /\bgraduate (?:and non-baccalaureate [a-z]+ )?students (?:and [a-z -]{1,40} )?are (?:excluded|ineligible|not eligible)\b/.test(s)) {
+  if (stage === "graduate" && (
+    /\bgraduate (?:and non-baccalaureate [a-z]+ )?students (?:and [a-z -]{1,40} )?are (?:excluded|ineligible|not eligible)\b/.test(s) ||
+    /(?:^|[.!?]\s+)no graduate students(?:[.,]| allowed\b|$)/.test(s)
+  )) {
     return "Graduate students excluded";
   }
 }
@@ -231,7 +235,10 @@ function extraChecks(row: MeritListing, result: Gates) {
   const { checks } = result;
   const has = (tag: string) => row.tags.includes(tag);
   const s = row.eligibility.toLowerCase();
-  if (row.type === "college-program") checks.push("Admission or enrollment at " + row.provider);
+  const use = schoolUse(row);
+  if (use === "limited") checks.push("Check that your college is on the eligible list or meets the school restrictions");
+  else if (row.type === "college-program") checks.push("Admission or enrollment at " + row.provider);
+  else if (use === "specific") checks.push("Admission or enrollment at the college named in the award terms");
   if (row.type === "college-program" && /\b(?:already admitted by|early (?:action|decision))\b/i.test(s + " " + row.deadline)) {
     checks.push("Earlier admission application or decision deadline");
   }

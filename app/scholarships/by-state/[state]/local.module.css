@@ -24,3 +24,11 @@
 .links {display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .links a {display:inline-flex;align-items:center;gap:3px}
 @media(max-width:780px){.hero,.block li{grid-template-columns:minmax(0,1fr);gap:15px}.hero aside{padding:18px}.links,.date{display:flex;flex-direction:row;align-items:center;gap:10px 20px;flex-wrap:wrap}.date small{margin:0}.jump a:last-child{margin:0}.block{margin-top:24px}}
+
+.agency { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:24px 0; scroll-margin-top:86px; }
+.agency > div { max-width:70ch; overflow-wrap:anywhere; }
+.agency h2 { font:500 26px/1.15 var(--m-serif); }
+.agency p { line-height:1.55; color:var(--m-muted); margin:7px 0; }
+.agency a { font-size:15px; }
+.agency + .block { margin-top:14px; }
+.agency a svg { display:inline; vertical-align:middle; }

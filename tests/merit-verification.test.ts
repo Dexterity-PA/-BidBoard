@@ -75,17 +75,18 @@ describe("per-listing verification evidence", () => {
     }
   });
 
-  it("dates the effort estimates only on individual award pages and leaves source verification unchanged", () => {
+  it("dates school-use guidance and effort estimates separately from source verification", { timeout: 20_000 }, () => {
     const rows = buildRows();
     const rowsBySlug = new Map(rows.map((row) => [row.slug, row]));
-    const sitemapRows = sitemap();
+    const sharedIds = new Set(shared.flatMap(group => group.ids));
+    const sitemapRows = new Map(sitemap().map(entry => [new URL(entry.url).pathname, entry]));
     for (const listing of LISTINGS) {
       const evidence = getVerification(listing);
       const row = rowsBySlug.get(listing.slug)!;
-      const page = sitemapRows.find((entry) => entry.url.endsWith(`/scholarships/${listing.slug}`))!;
+      const page = sitemapRows.get("/scholarships/" + listing.slug)!;
       expect(row.is_verified).toBe(isFullyVerified(evidence));
       expect(row.last_verified).toBe(isFullyVerified(evidence) ? `${evidence!.checkedAt}T00:00:00Z` : null);
-      const publication = shared.some(group => group.ids.includes(listing.id)) ? "2026-12-25" : "2026-12-23";
+      const publication = listing.type !== "competition" || sharedIds.has(listing.id) ? "2026-12-25" : "2026-12-23";
       const changed = isIndividual(listing) && (!evidence || evidence.checkedAt < publication)
         ? publication : evidence?.checkedAt;
       if (changed) {

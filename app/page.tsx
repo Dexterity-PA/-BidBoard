@@ -65,7 +65,7 @@ function upcomingMonths(now: Date) {
 
 const KINDS = [
   { type: "college-program", label: "College merit programs" },
-  { type: "scholarship", label: "Scholarships" },
+  { type: "scholarship", label: "Outside scholarships" },
   { type: "competition", label: "Competitions" },
 ] as const;
 
@@ -110,9 +110,13 @@ export default function HomePage() {
             <div className={styles.intro}>
               <h1 className={`lp-title ${styles.title}`}>Scholarships <em>worth your time.</em></h1>
               <p className={styles.summary}>
-                Prioritize {total.toLocaleString("en-US")} awards by eligibility, deadline and estimated application time.
+                Explore {total.toLocaleString("en-US")} listings. Prioritize scholarships by eligibility, deadline and estimated application time.
               </p>
               <AwardFinder />
+              <nav className={styles.schoolLinks} aria-label="Browse by college choice">
+                <Link prefetch={false} href="/scholarships?use=general&need=1">General scholarships</Link>
+                <Link prefetch={false} href="/scholarships?use=specific&need=1">College-specific awards</Link>
+              </nav>
               <section className={styles.budget} aria-label="How much time do you have today?">
                 <h2><Clock3 aria-hidden size={17} />Plan by time</h2>
                 <div className={styles.durations}>
@@ -130,7 +134,7 @@ export default function HomePage() {
         <div className={`m-wrap ${styles.feature}`}>
           <div className={styles.sectionHead}>
             <h2 id="lp-preview-title">Featured awards</h2>
-            <Link href="/scholarships">Browse all {total.toLocaleString("en-US")} awards <ArrowRight size={17} aria-hidden /></Link>
+            <Link href="/scholarships">Browse all {total.toLocaleString("en-US")} listings <ArrowRight size={17} aria-hidden /></Link>
           </div>
           <section aria-labelledby="lp-preview-title">
             <div className={styles.columns} aria-hidden>
@@ -207,6 +211,7 @@ export default function HomePage() {
             </div>
             <div className={styles.index}>
               <div><h3>By type</h3>
+                <Link href={topicPath("general-scholarships")}>General scholarships</Link>
                 {KINDS.map(k => <Link key={k.type} href={topicPath(TOPIC_BY_TYPE[k.type])}>{k.label}</Link>)}
               </div>
               <div><h3>By deadline</h3>

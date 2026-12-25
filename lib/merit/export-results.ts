@@ -1,3 +1,4 @@
+import { SCHOOL_USE, schoolUse } from "./college-use";
 import { TYPE_LABEL, type MeritListing } from "./listing";
 import { SITE_URL } from "./site";
 
@@ -12,8 +13,8 @@ function field(raw: string) {
 /** Export only public listing fields. Neither profile answers nor match results are included. */
 export function resultsCSV(results: MeritListing[]) {
   const rows = [
-    ["Award", "Provider", "Type", "Award value", "Primary date", "Check all deadlines and times", "Eligibility", "Official source", "Meritously page"],
-    ...results.map(l => [l.name, l.provider, TYPE_LABEL[l.type], l.value, l.deadlineDate ?? "", l.deadline, l.eligibility,
+    ["Award", "Provider", "Type", "Where you can use it", "Award value", "Primary date", "Check all deadlines and times", "Eligibility", "Official source", "Meritously page"],
+    ...results.map(l => [l.name, l.provider, TYPE_LABEL[l.type], SCHOOL_USE[schoolUse(l)].badge, l.value, l.deadlineDate ?? "", l.deadline, l.eligibility,
       l.sources[0] ?? "", SITE_URL + "/scholarships/" + l.slug]),
   ];
   return "\uFEFF" + rows.map(row => row.map(field).join(",")).join("\r\n") + "\r\n";

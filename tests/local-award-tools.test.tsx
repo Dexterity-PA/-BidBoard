@@ -19,21 +19,22 @@ vi.mock("@/components/merit/useLocalDate", () => ({ useLocalDate: () => "2026-12
 vi.mock("next/navigation",()=>({notFound:()=>{throw Error("Missing");}}));
 afterEach(()=>{ cleanup(); vi.unstubAllGlobals(); sessionStorage.clear(); localStorage.clear(); });
 
-it("links local examples, residency rules and every visible award in breadcrumb and list order", async()=>{
+it.each(STATE_GUIDES)("links $name examples, residency rules and every visible award in schema order", async guide => {
+  const params=Promise.resolve({state:guide.slug});
+  expect(guide.examples).toHaveLength(2);
+  expect(guide.awards.every(l=>stateTags(l).includes(guide.code))).toBe(true);
+  const page=renderToStaticMarkup(await StatePage({params}));
+  const graph=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
+  const links=[...page.matchAll(/href="(\/scholarships\/[^/?"]+)"[^>]*>View award/g)].map(m=>m[1]);
+  expect(links).toHaveLength(guide.awards.length);
+  expect(graph[0].mainEntity.itemListElement.map((x:{url:string})=>new URL(x.url).pathname)).toEqual(links);
+  expect(graph[1].itemListElement.map((x:{position:number})=>x.position)).toEqual([1,2,3,4]);
+  expect((await generateMetadata({params})).alternates?.canonical).toBe(guide.path);
+  expect(analyticsPath(guide.path)).toBe("/scholarships/by-state/[state]");
+});
+
+it("keeps local guidance distinct and rejects unknown states", async () => {
   expect(new Set(STATE_GUIDES.map(g=>g.intro)).size).toBe(STATE_GUIDES.length);
-  for(const guide of STATE_GUIDES){
-    const params=Promise.resolve({state:guide.slug});
-    expect(guide.examples).toHaveLength(2);
-    expect(guide.awards.every(l=>stateTags(l).includes(guide.code))).toBe(true);
-    const page=renderToStaticMarkup(await StatePage({params}));
-    const graph=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
-    const links=[...page.matchAll(/href="(\/scholarships\/[^/?"]+)"[^>]*>View award/g)].map(m=>m[1]);
-    expect(links).toHaveLength(guide.awards.length);
-    expect(graph[0].mainEntity.itemListElement.map((x:{url:string})=>new URL(x.url).pathname)).toEqual(links);
-    expect(graph[1].itemListElement.map((x:{position:number})=>x.position)).toEqual([1,2,3,4]);
-    expect((await generateMetadata({params})).alternates?.canonical).toBe(guide.path);
-    expect(analyticsPath(guide.path)).toBe("/scholarships/by-state/[state]");
-  }
   await expect(StatePage({params:Promise.resolve({state:"unknown"})})).rejects.toThrow("Missing");
 });
 it("limits a shared kit to distinct, current public records and keeps selections out of analytics",()=>{

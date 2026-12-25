@@ -1,3 +1,5 @@
+import { publicPrograms, statewidePrograms } from "./state-programs";
+import { schoolUse } from "./college-use";
 import { coverageHint, LISTINGS, type MeritListing, type MeritType } from "./catalog";
 import { deadlineOrder, expiredBeforeDate } from "./deadline-status";
 
@@ -29,7 +31,7 @@ export const SCHOLARSHIP_TOPICS: ScholarshipTopic[] = [
     slug: "outside-scholarships",
     title: "Outside scholarships",
     description: "Find scholarships from foundations, companies and community organizations. Compare award amounts, residency requirements, eligibility and application deadlines.",
-    introduction: "Explore scholarships offered outside a college's own merit program. The catalog includes national, state and local opportunities, with different requirements for residency, school year, interests and financial need.",
+    introduction: "Outside scholarships come from independent sponsors. Some still require you to attend a particular college. The catalog includes national, state and local opportunities, with different requirements for residency, school year, interests and financial need.",
     guidance: [
       "Check location and school-year requirements before starting an application. A familiar sponsor name does not mean every student can apply.",
       "Look for membership, employer or partner-organization requirements in the eligibility details.",
@@ -408,6 +410,42 @@ export const SCHOLARSHIP_TOPICS: ScholarshipTopic[] = [
       "Before accepting, ask what happens to the award if your financial circumstances change.",
     ],
     includes: (listing) => listing.status === "mixed-need",
+  },
+  {
+    slug: "statewide-scholarships",
+    title: "Statewide scholarships",
+    description: "Find scholarships open across a state or Washington, D.C. Compare state agency programs and statewide foundation awards, deadlines and school restrictions.",
+    introduction: "These programs reach students across a state or the District of Columbia. Your home address, graduating school and intended college can each affect eligibility. Start with the state where you live and check whether you can take the award elsewhere.",
+    guidance: [
+      "Check which address the program uses and how long you or a parent must have lived there.",
+      "Find out whether the sponsor accepts nominations from every high school or requires an individual application.",
+      "Before moving or transferring, confirm which colleges participate and whether you can renew the award.",
+    ],
+    includes: listing => statewidePrograms.has(listing.id),
+  },
+  {
+    slug: "state-aid-programs",
+    title: "State merit scholarship programs",
+    description: "Explore state-administered merit scholarships. Check residency rules, academic requirements, participating colleges and application deadlines.",
+    introduction: "A state merit scholarship may require a separate state application, your school’s nomination or a financial aid form. Some programs also consider financial need. Check your state’s student aid office for additional grants and the current funding rules.",
+    guidance: [
+      "Ask your counselor which grades or test scores your state uses. A scholarship GPA can differ from the GPA on your transcript.",
+      "Confirm whether you must submit a state form in addition to the FAFSA. Give your school time to certify your grades.",
+      "Check the college credit load, annual GPA and service commitments you must meet to keep funding.",
+    ],
+    includes: listing => publicPrograms.has(listing.id),
+  },
+  {
+    slug: "general-scholarships",
+    title: "General scholarships with a choice of colleges",
+    description: "Still deciding where to enroll? Find scholarships that allow a choice of eligible colleges. Compare deadlines, enrollment rules and award amounts.",
+    introduction: "If you are weighing several admission offers, start with awards that leave your college choice open. These scholarships allow a range of eligible schools. You may still need to live in a particular area, attend an accredited program or study full time.",
+    guidance: [
+      "Look up each college on your shortlist. Check accreditation, degree level and whether the sponsor accepts public, private or nonprofit institutions.",
+      "Separate where you live from where you study. A local foundation may require graduation from a nearby high school and still fund a degree out of state.",
+      "If you switch colleges after applying, ask the sponsor how to update your school and whether a transfer affects renewal.",
+    ],
+    includes: listing => schoolUse(listing) === "general",
   },
 ];
 

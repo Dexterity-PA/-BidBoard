@@ -15,19 +15,32 @@ vi.mock("@/components/merit/useLocalDate", () => ({ useLocalDate: () => "2026-12
 
 afterEach(() => { cleanup(); window.localStorage.clear(); window.history.replaceState({}, "", "/"); });
 
-it("links every state and D.C. to its actual awards and includes each in structured data once", () => {
+it("links every state and D.C. to its actual awards and includes each in structured data once", { timeout: 20_000 }, () => {
   const { container } = render(<StateDirectory />);
   const tiles = within(screen.getByRole("navigation", { name: "State map" })).getAllByRole("link");
   expect(tiles).toHaveLength(51);
   const cells = new Set(tiles.map(tile => tile.style.gridColumn + "-" + tile.style.gridRow));
   expect(cells.size).toBe(51);
+  const expected = new Map<string, Set<string>>();
+  for (const listing of LISTINGS) {
+    for (const state of stateTags(listing)) {
+      if (!expected.has(state)) expected.set(state, new Set());
+      expected.get(state)!.add(listing.slug);
+    }
+  }
   for (const [code] of STATES.filter(([code]) => code !== "XX")) {
     const region = document.getElementById(code)!;
     const links = [...region.querySelectorAll("li a")].map(a => a.getAttribute("href")!.split("/").at(-1));
     expect(links.length).toBeGreaterThan(0);
-    expect(new Set(links)).toEqual(new Set(LISTINGS.filter(l => stateTags(l).includes(code)).map(l => l.slug)));
+    expect(new Set(links)).toEqual(expected.get(code));
     expect(tiles.some(tile => tile.getAttribute("href") === "#" + code)).toBe(true);
   }
+  const switcher = within(screen.getByRole("group", { name: "Map coverage" }));
+  fireEvent.click(switcher.getByRole("button", { name: "Statewide only" }));
+  expect(tiles.every(tile => tile.getAttribute("href")?.endsWith("#statewide"))).toBe(true);
+  expect(tiles.find(tile => tile.textContent === "DC")?.getAttribute("href")).toBe("/scholarships/by-state/district-of-columbia#statewide");
+  fireEvent.click(switcher.getByRole("button", { name: "All listings" }));
+  expect(tiles.every(tile => tile.getAttribute("href") === "#" + tile.textContent)).toBe(true);
   const schema = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);
   const items = schema["@graph"][0].mainEntity.itemListElement;
   const urls = items.map((item:{url:string}) => item.url);

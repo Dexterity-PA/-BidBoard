@@ -47,7 +47,7 @@ export default async function ScholarshipTopicPage({ params }: Props) {
               <p className="m-lede">{topic.introduction}</p>
               <nav className="m-collection-actions" aria-label="Collection tools">
                 <a href="#awards" className="m-arrow-link">Explore the awards</a>
-                <Link prefetch={false} className="m-btn m-btn-primary m-btn-sm" href={"/scholarships?topic=" + topic.slug + "&need=1"}>Filter and compare</Link>
+                <Link prefetch={false} className="m-btn m-btn-primary m-btn-sm" href={topic.slug === "general-scholarships" ? "/scholarships?use=general&need=1" : "/scholarships?topic=" + topic.slug + "&need=1"}>Filter and compare</Link>
               </nav>
             </header>
             <section className="m-topic-guidance" aria-labelledby="compare-title">

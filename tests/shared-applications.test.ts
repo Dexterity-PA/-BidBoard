@@ -8,6 +8,8 @@ const monthDay = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric
 // Some form administrators collect applications for separately named donors.
 // Require both the official source in each review and explicit form evidence.
 const externalDonors = new Map<string, { host: string; evidence: RegExp }>([
+  ["American Society of Mechanical Engineers (ASME) — High school seniors", { host: "www.asme.org", evidence: /ASME.{1,4}high school (?:application|form)/i }],
+  ["Ventura County Community Foundation — Auto-Match", { host: "vccf.org", evidence: /Auto-Match row uses the general application/i }],
   ["The Community Foundation of Shelby County — Skilled Training Scholarships", { host: "commfoun.com", evidence: /Choose Skilled Training Scholarships/i }],
   ["Delaware Community Foundation — Trades and Certifications", { host: "delcf.org", evidence: /Trades Degrees\/Certifications/i }],
   ["Vermont Student Assistance Corporation", { host: "www.vsac.org", evidence: /Unified Scholarship Application in MyVSAC/ }],
@@ -41,6 +43,15 @@ describe("shared scholarship applications", () => {
       expect(group.ids).toEqual(["O3006", "O3007"]);
       expect(group.mode).toBe("single");
       expect(group.source).toBe("https://www.mwrailshippers.com/scholarships/scholarship-application/");
+    } else if (group.provider === "Community Foundation for the Fox Valley Region – Wisconsin Bakers Foundation"
+      || group.provider === "Community Foundation for the Fox Valley Region – Gardner Dam Camp Staff") {
+      expect(group.ids).toEqual(group.provider.endsWith("Bakers Foundation") ? ["O6023", "O6024"] : ["O6029", "O6030"]);
+      expect(group.mode).toBe("shared");
+      expect(group.source).toBe("https://cffoxvalley.org/scholarships-start-here/");
+    } else if (group.provider === "Kansas Grain & Feed Association") {
+      expect(group.ids).toEqual(["S8414", "S8415"]);
+      expect(group.mode).toBe("single");
+      expect(group.source).toBe("https://www.ksgrainandfeed.org/scholarship-program/");
     } else if (group.provider === "Community Foundation of South Lake") {
       expect(group.ids).toEqual(["O4111", "O4112"]);
       expect(group.mode).toBe("single");
@@ -92,7 +103,8 @@ describe("shared scholarship applications", () => {
     expect(route.ids.toSorted()).toEqual(coded.map(r => r.id).toSorted());
     const codes = coded.map(r => r.apply.match(/^Select (\S+) on the Unified Scholarship Application/)?.[1]);
     expect(codes).not.toContain(undefined);
-    expect(new Set(codes).size).toBe(65);
+    expect(codes.length).toBeGreaterThanOrEqual(65);
+    expect(new Set(codes).size).toBe(coded.length);
     expect(route.ids).not.toContain("S118");
     expect(route.mode).toBe("shared");
     expect(route.step).toMatch(/extra documents or essays/);

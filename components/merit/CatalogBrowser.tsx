@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SCHOOL_USE, schoolUse, schoolUses, type SchoolUse } from "@/lib/merit/college-use";
 import { browseIndex, filterRows, sortResults, PAGE_SIZE as PAGE } from "@/lib/merit/browse-results";
 import CalendarDownload from "./CalendarDownload";
 import { ChevronDown, Download, Link2, ListOrdered, X } from "lucide-react";
@@ -36,7 +37,7 @@ import { SITE_URL } from "@/lib/merit/site";
 const TYPE_TAB: Record<TypeFilter, string> = {
   all: "Everything",
   "college-program": "College programs",
-  scholarship: "Scholarships",
+  scholarship: "Outside awards",
   competition: "Competitions",
 };
 
@@ -51,6 +52,7 @@ export default function CatalogBrowser({
   initial: BrowserInitial;
 }) {
   const [q, setQ] = useState(initial.q ?? "");
+  const [use, setUse] = useState<SchoolUse | undefined>(initial.use);
   const [type, setType] = useState<TypeFilter>(initial.type ?? "all");
   const [month, setMonth] = useState(initial.month ?? "");
   const [days, setDays] = useState(initial.days ?? 0);
@@ -67,7 +69,7 @@ export default function CatalogBrowser({
   const [sort, setSort] = useState<Sort>(initial.sort ?? "deadline");
   const [topic, setTopic] = useState(initial.topic ?? "");
   const [copy, setCopy] = useState<{ url: string; ok: boolean } | null>(null);
-  const sharedUrl = SITE_URL + searchPath({ renewable, dated, material, days, q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
+  const sharedUrl = SITE_URL + searchPath({ renewable, dated, material, days, q, type, use, size, month, elig, how, state, topic, includeNeed, hideClosed, sort });
   async function copySearch() {
     try {
       await navigator.clipboard.writeText(sharedUrl);
@@ -108,8 +110,8 @@ export default function CatalogBrowser({
   const index = useMemo(() => browseIndex(listings), [listings]);
   const wanted = MATERIAL_OPTIONS.find(option=>option.value===material);
   const filteredListings = useMemo(() => filterRows(listings, index, {
-    q, type, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable,
-  }, today), [listings, index, q, type, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable, today]);
+    q, type, use, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable,
+  }, today), [listings, index, q, type, use, size, elig, how, state, month, days, topic, material, hideClosed, includeNeed, dated, renewable, today]);
 
   const results = useMemo(() => sortResults(filteredListings.filter(l =>
     !(profile && onlyMatches && verdicts.get(l.id)?.verdict === "no")
@@ -130,6 +132,7 @@ export default function CatalogBrowser({
     setTopic("");
     setSort("deadline");
     setType("all");
+    setUse(undefined);
     setMonth("");
     setDays(0);
     setDated(false);
@@ -145,6 +148,7 @@ export default function CatalogBrowser({
   }
 
   const activeFilters = [
+    { label: use && SCHOOL_USE[use].badge, clear: () => setUse(undefined) },
     { label: type === "all" ? "" : TYPE_TAB[type], clear: () => setType("all") },
     { label: topics.find(t => t.slug === topic)?.title, clear: () => setTopic("") },
     { label: month && monthLabel(month), clear: () => setMonth("") },
@@ -184,6 +188,21 @@ export default function CatalogBrowser({
           </div>
         </div>
 
+        <fieldset className="m-filter-group m-school-use" aria-describedby="use-help">
+          <legend className="m-filter-label">Where you can use it</legend>
+          <button type="button" className="m-clear" aria-label="All college choices"
+            aria-pressed={!use} onClick={() => setUse(undefined)}>All</button>
+          <div className="m-seg">
+            {schoolUses.map(key => (
+              <button type="button" key={key} className="m-seg-btn"
+                aria-pressed={use === key} onClick={() => setUse(use === key ? undefined : key)}>
+                {SCHOOL_USE[key].label}
+              </button>
+            ))}
+          </div>
+          <p id="use-help" aria-live="polite">{use ? SCHOOL_USE[use].detail :
+            "General scholarships let you choose among eligible colleges."}</p>
+        </fieldset>
 
         <div className="m-compact-tools">
         <button
@@ -538,7 +557,8 @@ function Row({
       </div>
       <div className="m-row-side">
         <StatusBadge l={l} />
-        <span className="m-badge">{TYPE_LABEL[l.type]}</span>
+        <span className="m-badge">{(l.type === "competition" && schoolUse(l) === "unknown") || l.status === "directory"
+          ? TYPE_LABEL[l.type] : SCHOOL_USE[schoolUse(l)].badge}</span>
         {hint && <span className="m-badge m-badge-gold">{hint}</span>}
         {verdict?.verdict === "check" && (
           <span className="m-badge m-badge-watch" title={`Confirm: ${verdict.reasons.join("; ")}`}>

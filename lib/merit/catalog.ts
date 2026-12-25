@@ -18,6 +18,7 @@ import spring from "@/data/merit/spring-2027.json";
 import expanded from "@/data/merit/expanded-2027.json";
 import deadlines from "@/data/merit/deadlines-2027.json";
 import opportunities from "@/data/merit/opportunities-2027.json";
+import regional2027 from "@/data/merit/regional-2027.json";
 import community from "@/data/merit/community-2027.json";
 import verificationLedger from "@/data/merit/verification.json";
 import { validateVerificationLedger, type MeritVerification } from "./verification.mjs";
@@ -49,6 +50,7 @@ const ALL = [
   ...deadlines,
   ...opportunities,
   ...community,
+  ...regional2027,
 ] as MeritRecord[];
 
 /** Includes retired research records for audit validation; public routes use LISTINGS. */
@@ -82,8 +84,10 @@ export const LISTINGS: MeritListing[] = ALL.filter(
   (r) => r.status !== "excluded",
 ).map(withSlug);
 
+const listingsBySlug = new Map(LISTINGS.map(listing => [listing.slug, listing]));
+
 export function getListing(slug: string): MeritListing | undefined {
-  return LISTINGS.find((l) => l.slug === slug);
+  return listingsBySlug.get(slug);
 }
 
 /** Keep reviewed retirements readable from saved links without rediscovering them. */

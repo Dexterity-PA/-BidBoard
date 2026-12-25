@@ -312,6 +312,12 @@
 .m-filter-group { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .m-filter-label { font-size: 12.5px; font-weight: 600; color: var(--m-ink); padding: 0; line-height: 1.4; }
 .m-filters legend { margin-bottom: 8px; }
+.m-school-use { position: relative; }
+.m-school-use > .m-clear { position: absolute; right: 0; top: -35px; min-width: 38px; min-height: 32px; }
+.m-school-use > .m-clear[aria-pressed="true"] { color: var(--m-muted); text-decoration: none; }
+.m-school-use #use-help { color: var(--m-muted); font-size: 13px; line-height: 1.45; margin: 0; }
+.m-browse .m-school-use .m-seg { display: grid; grid-template-columns: 1fr 1fr; }
+.m-browse .m-school-use .m-seg-btn[aria-pressed="true"] { color: #fff; background: var(--m-green-ink); border-color: var(--m-green-ink); }
 .m-input, .m-select {
   -webkit-appearance: none;
   appearance: none;

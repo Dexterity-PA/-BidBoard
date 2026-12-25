@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getVerification, type MeritListing } from "./catalog";
 import { getScholarshipTopic, TOPIC_BY_TYPE, topicPath } from "./topics";
 import { deadlineLabel } from "./deadline-status";
+import { SCHOOL_USE, SCHOOL_USE_PUBLISHED, schoolUse } from "./college-use";
 import { isIndividual } from "./priority-path";
 import { SITE_DESCRIPTION, SITE_URL } from "./site";
 
@@ -13,7 +14,11 @@ export const PRIORITY_PUBLISHED = "2026-12-23";
 
 export function listingModifiedDate(listing: MeritListing): string | undefined {
   const reviewed = getVerification(listing)?.checkedAt;
-  const published = formByAward.has(listing.id) ? FORMS_PUBLISHED : PRIORITY_PUBLISHED;
+  const published = [
+    PRIORITY_PUBLISHED,
+    formByAward.has(listing.id) ? FORMS_PUBLISHED : "",
+    listing.type !== "competition" ? SCHOOL_USE_PUBLISHED : "",
+  ].reduce((latest, date) => latest > date ? latest : date);
   return isIndividual(listing) && (!reviewed || reviewed < published) ? published : reviewed;
 }
 
@@ -71,7 +76,9 @@ export function listingTitle(listing: MeritListing) {
 export function listingDescription(listing: MeritListing): string {
   const feature = highlight(listing);
   if (feature) return listing.name + ". " + feature[1];
-  const lead = `${listing.name}. ${listingPreviewDate(listing)}`;
+  const use = schoolUse(listing);
+  const choice = use === "unknown" ? "" : SCHOOL_USE[use].badge + ". ";
+  const lead = listing.name + ". " + choice + listingPreviewDate(listing);
   if (listing.status === "excluded") return lead;
   const checks = getVerification(listing)?.checks;
   if (checks?.value === "unconfirmed" && checks.eligibility === "unconfirmed") {
