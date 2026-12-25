@@ -35,7 +35,13 @@ describe("shared scholarship applications", () => {
   });
 
   it.each(groups)("links verified 2027 listings to the same source for $provider", group => {
-    expect(group.ids.length).toBeGreaterThanOrEqual(3);
+    if (group.provider === "Midwest Association of Rail Shippers") {
+      expect(group.ids).toEqual(["O3006", "O3007"]);
+      expect(group.mode).toBe("single");
+      expect(group.source).toBe("https://www.mwrailshippers.com/scholarships/scholarship-application/");
+    } else {
+      expect(group.ids.length).toBeGreaterThanOrEqual(3);
+    }
     expect(group.step.trim()).not.toBe("");
     expect(new URL(group.source).protocol).toBe("https:");
 
@@ -59,6 +65,18 @@ describe("shared scholarship applications", () => {
       expect(isFullyVerified(evidence), id).toBe(true);
       expect(evidence?.sourceUrls?.map(applicationSource), id).toContain(group.source);
     }
+  });
+
+  it("keeps the high school USGIF route separate and distinguishes supplements from one submission", () => {
+    const usgif = groups.find(group => group.ids.includes("O2909"))!;
+    expect(usgif.ids).toEqual(["O2909", "O2910", "O2911", "O2912", "O2914", "O2915", "O2916"]);
+    expect(groups.some(group => group.ids.includes("O2913"))).toBe(false);
+    expect(groups.find(group => group.ids.includes("O2650"))).toMatchObject({
+      mode: "shared", step: expect.stringMatching(/submit its supplement/),
+    });
+    expect(groups.find(group => group.ids.includes("O2600"))).toMatchObject({
+      mode: "single", ids: expect.arrayContaining(["O2600", "O2636"]),
+    });
   });
 
   it("counts the same MyVSAC application once across donors and keeps every individual code", () => {

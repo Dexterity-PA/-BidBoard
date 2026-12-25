@@ -101,6 +101,9 @@ export function tradeoff(a: Decision, b: Decision, minutes: number, goal: Prefer
   }
 
   function reason() {
+    if (exclusive && a.row.type === "scholarship") {
+      return "APWU accepts one application. Choose Hallbeck for undergraduate study or the vocational scholarship for eligible training or community college.";
+    }
     if (exclusive) return "Choose one entry. Check which format suits the work you already have.";
     if (reordered) return "The plan puts " + first + " ahead of " + second + " to fit more confirmed applications in this session.";
     if (tied) return "These tie in the ranking. Catalogue ID breaks the tie.";
