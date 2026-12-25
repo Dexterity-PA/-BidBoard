@@ -84,8 +84,10 @@ export const LISTINGS: MeritListing[] = ALL.filter(
   (r) => r.status !== "excluded",
 ).map(withSlug);
 
+const listingsBySlug = new Map(LISTINGS.map(listing => [listing.slug, listing]));
+
 export function getListing(slug: string): MeritListing | undefined {
-  return LISTINGS.find((l) => l.slug === slug);
+  return listingsBySlug.get(slug);
 }
 
 /** Keep reviewed retirements readable from saved links without rediscovering them. */

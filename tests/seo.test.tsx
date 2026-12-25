@@ -123,42 +123,47 @@ it("provides truthful breadcrumbs and safely embeds arbitrary catalog text", () 
   expect(siteStructuredData["@graph"][0].logo).toMatchObject({ url: `${SITE_URL}/meritously-mark.png`, width: 512, height: 512 });
 });
 
-it("renders every topic with indexable links, matching schema, and unique metadata", async () => {
-  const guideTitles = new Set(GUIDES.map((guide) => (guide.seoTitle ?? guide.title) + " | Meritously"));
-  const titles = new Set();
-  const membership = new Map<string, Set<string>>();
-  const allAwardPaths = new Set(LISTINGS.map((listing) => `/scholarships/${listing.slug}`));
-  for (const topic of SCHOLARSHIP_TOPICS) {
-    membership.set(topic.slug, new Set(topicListings(topic).map((entry) => entry.id)));
-    const params = Promise.resolve({ topic: topic.slug });
-    const html = renderToStaticMarkup(await ScholarshipTopicPage({ params }));
-    const links = new Set([...html.matchAll(/href="(\/scholarships\/[^/"?#]+)"/g)].map((match) => match[1]));
-    links.delete("/scholarships/directory");
-    expect(links.size).toBeGreaterThan(10);
-    for (const link of links) expect(allAwardPaths.has(link)).toBe(true);
-    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
-    const items = schema["@graph"][0].mainEntity;
-    expect(items.numberOfItems).toBe(links.size);
-    expect(items.itemListElement.map((item: { url: string }) => item.url)).toEqual(
-      [...links].map((path) => `${SITE_URL}${path}`),
-    );
-    const metadata = await topicMetadata({ params });
-    expect(metadata.alternates?.canonical).toBe(topicPath(topic.slug));
-    expect(metadata.robots).toBeUndefined();
-    expect(guideTitles.has(String(metadata.title))).toBe(false);
-    titles.add(metadata.title);
-    expect(html).toContain("official sources");
-    const guideLinks = [...html.matchAll(/href="(\/blog\/[^"?#]+)"/g)].map((match) => match[1]);
-    expect(guideLinks).toEqual(getTopicGuides(topic.slug).map((guide) => guidePath(guide.slug)));
-    for (const slug of TOPIC_GUIDE_PICKS[topic.slug] ?? []) {
-      expect(GUIDES.find((guide) => guide.slug === slug)?.topics).toContain(topic.slug);
-      expect(guideLinks).toContain(guidePath(slug));
-    }
+const allAwardPaths = new Set(LISTINGS.map(listing => "/scholarships/" + listing.slug));
+const guideTitles = new Set(GUIDES.map(guide => (guide.seoTitle ?? guide.title) + " | Meritously"));
+
+it.each(SCHOLARSHIP_TOPICS)("renders $slug with indexable links and matching schema", async topic => {
+  const params = Promise.resolve({ topic: topic.slug });
+  const html = renderToStaticMarkup(await ScholarshipTopicPage({ params }));
+  const links = new Set([...html.matchAll(/href="(\/scholarships\/[^/"?#]+)"/g)].map((match) => match[1]));
+  links.delete("/scholarships/directory");
+  expect(links.size).toBeGreaterThan(10);
+  expect([...links].filter(link => !allAwardPaths.has(link))).toEqual([]);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+  const items = schema["@graph"][0].mainEntity;
+  expect(items.numberOfItems).toBe(links.size);
+  expect(items.itemListElement.map((item: { url: string }) => item.url)).toEqual(
+    [...links].map((path) => `${SITE_URL}${path}`),
+  );
+  const metadata = await topicMetadata({ params });
+  expect(metadata.alternates?.canonical).toBe(topicPath(topic.slug));
+  expect(metadata.robots).toBeUndefined();
+  expect(guideTitles.has(String(metadata.title))).toBe(false);
+  expect(html).toContain("official sources");
+  const guideLinks = [...html.matchAll(/href="(\/blog\/[^"?#]+)"/g)].map((match) => match[1]);
+  expect(guideLinks).toEqual(getTopicGuides(topic.slug).map((guide) => guidePath(guide.slug)));
+  for (const slug of TOPIC_GUIDE_PICKS[topic.slug] ?? []) {
+    expect(GUIDES.find((guide) => guide.slug === slug)?.topics).toContain(topic.slug);
+    expect(guideLinks).toContain(guidePath(slug));
   }
-  expect(titles.size).toBe(SCHOLARSHIP_TOPICS.length);
-  for (const listing of LISTINGS) {
-    expect(membership.get(TOPIC_BY_TYPE[listing.type])?.has(listing.id)).toBe(true);
-  }
+});
+
+it("keeps collection titles unique and links each listing to its primary collection", async () => {
+  const titles = await Promise.all(SCHOLARSHIP_TOPICS.map(async topic =>
+    (await topicMetadata({ params: Promise.resolve({ topic: topic.slug }) })).title
+  ));
+  expect(new Set(titles).size).toBe(SCHOLARSHIP_TOPICS.length);
+  const primary = new Set(Object.values(TOPIC_BY_TYPE));
+  const membership = new Map(SCHOLARSHIP_TOPICS.filter(topic => primary.has(topic.slug))
+    .map(topic => [topic.slug, new Set(topicListings(topic).map(entry => entry.id))]));
+  expect(LISTINGS.filter(listing => !membership.get(TOPIC_BY_TYPE[listing.type])?.has(listing.id))).toEqual([]);
+});
+
+it("rejects an unknown collection in both the page and its metadata", async () => {
   await expect(ScholarshipTopicPage({ params: Promise.resolve({ topic: "unlisted-topic" }) })).rejects.toThrow("Not found");
   await expect(topicMetadata({ params: Promise.resolve({ topic: "unlisted-topic" }) })).rejects.toThrow("Not found");
 });
