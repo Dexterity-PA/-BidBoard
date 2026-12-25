@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import postgres from "postgres";
 import { buildRowsFromRecords, SOURCE } from "./seed-merit.mjs";
 
-const FILES = ["colleges-1", "colleges-2", "outside-1", "outside-2", "colleges-3", "states", "outside-3", "colleges-4", "outside-4", "regional", "colleges-5", "outside-5", "regional-2", "outside-6", "regional-3", "winter-2027", "spring-2027", "expanded-2027", "deadlines-2027", "opportunities-2027"];
+const FILES = ["colleges-1", "colleges-2", "outside-1", "outside-2", "colleges-3", "states", "outside-3", "colleges-4", "outside-4", "regional", "colleges-5", "outside-5", "regional-2", "outside-6", "regional-3", "winter-2027", "spring-2027", "expanded-2027", "deadlines-2027", "opportunities-2027", "community-2027"];
 
 export function canonicalRecordHash(record) {
   const canonical = (value) => Array.isArray(value) ? value.map(canonical) :
@@ -56,7 +56,7 @@ export function auditedSyncRows(records, ledger, manifest, archive) {
 export async function loadAuditedSyncRows() {
   const load = async (file) => JSON.parse(await readFile(new URL(`../data/merit/${file}.json`, import.meta.url), "utf8"));
   const [files, ledger, manifest, archive] = await Promise.all([
-    Promise.all(FILES.map(load)), load("verification"), load("audit-sync-2026-12-24"), load("audit-2026-12-24"),
+    Promise.all(FILES.map(load)), load("verification"), load("audit-sync-2026-12-25"), load("audit-2026-12-25"),
   ]);
   return auditedSyncRows(files.flat(), ledger, manifest, archive);
 }

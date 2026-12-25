@@ -1,3 +1,4 @@
+import shared from "@/data/merit/shared-applications.json";
 import { describe, expect, it } from "vitest";
 import { getDetailListing, getListing, getVerification, isFullyVerified, LISTINGS, MERIT_RECORDS, validateVerificationLedger, verificationState } from "@/lib/merit/catalog";
 import ledger from "@/data/merit/verification.json";
@@ -84,8 +85,9 @@ describe("per-listing verification evidence", () => {
       const page = sitemapRows.find((entry) => entry.url.endsWith(`/scholarships/${listing.slug}`))!;
       expect(row.is_verified).toBe(isFullyVerified(evidence));
       expect(row.last_verified).toBe(isFullyVerified(evidence) ? `${evidence!.checkedAt}T00:00:00Z` : null);
-      const changed = isIndividual(listing) && (!evidence || evidence.checkedAt < "2026-12-23")
-        ? "2026-12-23" : evidence?.checkedAt;
+      const publication = shared.some(group => group.ids.includes(listing.id)) ? "2026-12-25" : "2026-12-23";
+      const changed = isIndividual(listing) && (!evidence || evidence.checkedAt < publication)
+        ? publication : evidence?.checkedAt;
       if (changed) {
         expect(page.lastModified).toBe(`${changed}T00:00:00Z`);
       } else {

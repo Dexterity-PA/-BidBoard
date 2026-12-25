@@ -1,3 +1,5 @@
+import { forms } from "./scholarships/shared-applications/data";
+import { FORMS_PATH } from "@/lib/merit/shared-forms";
 import { STATE_GUIDES } from "@/lib/merit/local-guides";
 import type { MetadataRoute } from "next";
 import { getVerification, LISTINGS } from "@/lib/merit/catalog";
@@ -29,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/scholarships/offer-calculator`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/blog`, lastModified: BLOG_UPDATED_AT, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/for-counselors`, lastModified: counselorsUpdated, changeFrequency: "monthly", priority: 0.8 },
+    { url: siteUrl + FORMS_PATH, lastModified: latestCatalogChange },
+    ...forms.map(form => ({ url: siteUrl + form.path, lastModified: form.modified })),
     ...STATE_GUIDES.map(({ path }) => ({ url: siteUrl + path, lastModified: latestCatalogChange })),
     ...GUIDES.map((guide) => ({ url: `${siteUrl}${guidePath(guide.slug)}`, lastModified: guideModifiedAt(guide), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...SCHOLARSHIP_TOPICS.map((topic) => ({

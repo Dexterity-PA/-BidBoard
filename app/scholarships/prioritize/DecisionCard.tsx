@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { formPath } from "@/lib/merit/shared-forms";
 import { useState } from "react";
 import { ArrowUpRight, Check, Clock3 } from "lucide-react";
 import { EFFORT_NOTE, READY_LABELS } from "@/lib/merit/effort";
@@ -106,7 +107,8 @@ export default function DecisionCard(props:Props) {
         <strong>{group.mode==="single"?"One application":"Shared form"} · {group.ids.length} listings</strong>
         <p>{group.step}</p>
         <div><a href={group.source} target="_blank" rel="noopener noreferrer">Provider instructions ↗</a>
-          <a href={priorityPath([r.id,...(shared??[]),...group.ids])}>{group.ids.length>PRIORITY_LIMIT?"Compare "+PRIORITY_LIMIT+" including this award":"Compare this group"}</a></div>
+          <Link prefetch={false} href={formPath(group.provider)}>See all {group.ids.length} awards</Link>
+          {group.ids.length<=PRIORITY_LIMIT && <a href={priorityPath([r.id,...(shared??[]),...group.ids])}>Compare this group</a>}</div>
       </div>}
       {previous?.entry && <p className={styles.next}>My time log · {STATUS[previous.entry.status]} · {duration(previous.entry.seconds)} logged{previous.entry.status==="in_progress" && " · Adjust the remaining minutes below to reflect progress."}</p>}
       {previous?.minutes && <div className={styles.common}>
@@ -145,6 +147,8 @@ export default function DecisionCard(props:Props) {
       </details>
       <div className={styles.actions}>
         {source&&<a href={source} target="_blank" rel="noopener noreferrer">Official rules <ArrowUpRight size={15} aria-hidden/></a>}
+        {d.checkSubmission&&!d.conflict&&!d.skipped&&<button type="button" className={styles.primary} onClick={()=>decide(r.id,"confirm",r.name)}>
+          I checked the rules and still need to apply</button>}
         {primary&&!stage&&<button type="button" className={styles.primary} onClick={()=>decide(r.id,confirmed?"undo":"confirm",r.name)}>
           {confirmed?"Undo confirmation":"I meet the rules and can apply"}</button>}
         {individual && <Link href={outcomePath(r.id)} prefetch={false}><Clock3 size={14} aria-hidden/> Log time or result</Link>}

@@ -93,7 +93,7 @@ function readInstructions(apply: string, tags: string[]) {
   let alternative = false;
   for (const clause of clauses) {
     const background = /\b(?:required admission materials|admission (?:essay|requires the essay|through common application)|earlier instructions|admission recommendation(?:s| letters?) are (?:not shared|reviewed|reused)|selection (?:primarily )?considers|separate spring route|does not describe)\b/.test(clause);
-    const skip = background || later.test(clause) || optional.some(rule => rule.test(clause));
+    const skip = background || /\b(?:adds your transcript automatically|any requested (?:responses|aid form))\b/.test(clause) || later.test(clause) || optional.some(rule => rule.test(clause));
     if (!skip) activeClauses.push(clause);
     if (skip && /\b(?:letters?|references?)\b/.test(clause)) mentioned.add("letter");
     // Some tagged instructions give only a quantity ("500–800 words on your goals").
@@ -232,6 +232,9 @@ export function estimateEffort(row: MeritListing, ready: readonly ReadyItem[] = 
   }
 
   add("Check eligibility and dates", [5, 10]);
+  if (/\bany requested (?:responses|aid form)\b/.test(text)) {
+    warnings.push("Check the matched form for extra requirements. Time for conditional uploads or responses is excluded.");
+  }
   if (automatic) {
     if (admission) warnings.push("Assumes your admission application is complete. Only extra scholarship work is counted.");
     if (tagged("checkbox-opt-in") || /\bopt in\b/.test(text)) add("Check the opt-in and save proof", [5, 10]);
@@ -293,7 +296,7 @@ export function estimateEffort(row: MeritListing, ready: readonly ReadyItem[] = 
     if (/\b(?:additional|award-specific|matched) questions\b|\bintake form\b.{0,100}\b(?:questions|supplement)\b/.test(initial)) {
       add("Complete award-specific questions", [15, 45]);
       warnings.push("Check the matched application for separate uploads or longer prompts.");
-    } else if (/\b(?:explain (?:how|why|what|your)|describe (?:your|a specific|how)|show how (?:you|your))\b/.test(initial)) {
+    } else if (/\b(?:write a letter of introduction|answer the prompts|explain (?:how|why|what|your)|describe (?:your|a specific|how)|show how (?:you|your))\b/.test(initial)) {
       add("Prepare the application response", [15, 40], "essay", [5, 15]);
     }
   }

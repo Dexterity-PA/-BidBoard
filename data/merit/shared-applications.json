@@ -77,6 +77,13 @@
     "source": "https://ncga.formstack.com/forms/ncgascholarship2027"
   },
   {
+    "provider": "Community Foundation of Hancock County",
+    "ids": ["O3300", "O3301", "O3302", "O3303", "O3304", "O3305", "O3306", "O3307", "O3308", "O3309", "O3310", "O3311", "O3312", "O3313", "O3314", "O3315", "O3316", "O3317", "O3318", "O3319", "O3320", "O3321", "O3322", "O3323", "O3324", "O3325", "O3326", "O3327", "O3328", "O3329", "O3330", "O3331", "O3332", "O3333", "O3334", "O3335", "O3336", "O3337", "O3338", "O3339", "O3340", "O3341", "O3342", "O3343", "O3344", "O3345", "O3346", "O3347", "O3348", "O3349", "O3350", "O3351", "O3352", "O3353", "O3354", "O3355", "O3356", "O3357", "O3358", "O3359", "O3360", "O3361", "O3362", "O3363", "O3364", "O3365", "O3366", "O3367", "O3368", "O3369", "O3370", "O3371", "O3372", "O3373", "O3374", "O3375", "O3376", "O3377", "O3378", "O3379", "O3380", "O3381"],
+    "mode": "shared",
+    "step": "Submit the CFHC Universal Application and each matched award form by January 29 at 4 p.m. Request any required letters from nonfamily recommenders through the portal. Letters are due February 5 at 4 p.m.",
+    "source": "https://celebratehancock.org/students/scholarships/"
+  },
+  {
     "provider": "Southeastern Oklahoma State University",
     "ids": ["C2150", "C2151", "C2152"],
     "mode": "shared",
@@ -141,10 +148,24 @@
   },
   {
     "provider": "Berrien Community Foundation",
-    "ids": ["O2600", "O2601", "O2602", "O2603", "O2604", "O2605", "O2606", "O2607", "O2608", "O2609", "O2610", "O2611", "O2612", "O2613", "O2614", "O2615", "O2616", "O2617", "O2618", "O2619", "O2620", "O2621", "O2622", "O2623", "O2624", "O2625", "O2626", "O2627", "O2628", "O2629", "O2630", "O2631", "O2632", "O2633", "O2634", "O2635", "O2636"],
+    "ids": ["O2600", "O2601", "O2602", "O2603", "O2604", "O2605", "O2606", "O2607", "O2608", "O2609", "O2610", "O2611", "O2612", "O2613", "O2614", "O2615", "O2616", "O2617", "O2618", "O2619", "O2620", "O2621", "O2622", "O2623", "O2624", "O2625", "O2626", "O2627", "O2628", "O2629", "O2630", "O2631", "O2632", "O2633", "O2634", "O2635", "O2636", "O3382", "O3383", "O3384", "O3385", "O3386", "O3387", "O3388", "O3389", "O3390", "O3391", "O3392", "O3393", "O3394", "O3395", "O3396"],
     "mode": "single",
     "step": "Submit one Berrien application by February 1. Request two letters, upload a transcript, provide financial details and write the goals essay. Answer the matching questions for all eligible awards.",
     "source": "https://www.berriencommunity.org/scholar"
+  },
+  {
+    "provider": "Greater Hartford Gives Foundation",
+    "ids": ["O4350", "O4351", "O4352", "O4353", "O4355", "O4356", "O4357", "O4359", "O4363", "O4365", "O4366", "O4367", "O4369", "O4370", "O4371", "O4372", "O4373", "O4375", "O4376", "O4377", "O4378", "O4379", "O4380", "O4382", "O4384", "O4385", "O4388", "O4389", "O4390", "O4391", "O4394", "O4395", "O4396", "O4397", "O4398", "O4400", "O4402", "O4403", "O4404", "O4405", "O4407", "O4408", "O4409", "O4410", "O4411", "O4412", "O4413", "O4414", "O4415", "O4416", "O4417", "O4418", "O4419", "O4422", "O4423", "O4427", "O4429", "O4430", "O4431"],
+    "mode": "shared",
+    "step": "Complete the Greater Hartford Gives Universal Application by February 2, 2027. For need-based matches include adjusted gross income and every page of your FAFSA Submission Summary. Check each match for extra questions, transcripts or recommendations and submit everything by that date. East Windsor Rotary also asks for a Four Way Test essay.",
+    "source": "https://greaterhartfordgives.org/greater-hartford-gives-scholarship-program-frequently-asked-questions/"
+  },
+  {
+    "provider": "Grand Island Public Schools Foundation",
+    "ids": ["O4969", "O4970", "O4971", "O4972", "O4973", "O4974", "O4975", "O4976", "O4977", "O4978", "O4979", "O4980", "O4981", "O4982", "O4983", "O4984", "O4985", "O4986", "O4987", "O4988", "O4989", "O4990", "O4991", "O4992", "O4993", "O4994", "O4995", "O4996", "O4997", "O4998", "O4999", "O5000", "O5001", "O5002", "O5003", "O5004", "O5005", "O5006"],
+    "mode": "shared",
+    "step": "Finish the GIPS form by February 3. Submit by January 6 to earn all 10 initiative points. School, graduation and activity answers unlock additional pages. Complete the essays and references for your matches and check your email for confirmation.",
+    "source": "https://gipsfoundation.org/programs/scholarships/"
   },
   {
     "provider": "South Dakota FFA Foundation",
@@ -152,6 +173,13 @@
     "mode": "shared",
     "step": "Graduating seniors submit one South Dakota FFA scholarship application by February 5. Hoffman and Thompson require essays. Thompson finalists also interview online. Each member can receive only one award from this group.",
     "source": "https://sdffafoundation.org/opportunities/foundation-scholarships/"
+  },
+  {
+    "provider": "Gwinnett County Public Schools Foundation",
+    "ids": ["O4089", "O4090", "O4091", "O4092", "O4093", "O4094", "O4095", "O4096", "O4097", "O4098", "O4099", "O4100", "O4101", "O4102", "O4103"],
+    "mode": "shared",
+    "step": "Create your AwardSpring profile with a personal email address. Complete each award’s prompts and uploads by February 7, 2027, including the extra arts email if applicable. The Watson Student of the Year nomination is due March 1, 2027.",
+    "source": "https://gcps-foundation.org/wp-content/uploads/2026/11/2026-27-GCPSF-Scholarship-Catalog-113026.pdf"
   },
   {
     "provider": "Arlington Community Foundation",
@@ -162,7 +190,7 @@
   },
   {
     "provider": "Vermont Student Assistance Corporation",
-    "ids": ["O1706", "O1707", "O1708", "O1709", "O1710", "O1711", "O1712", "O1713", "O1714", "O2250", "O2251", "O2252", "O2253", "O2254", "O2255", "O2256", "O2257", "O2258", "O2259", "O2260", "O2261", "O2262", "O2263", "O2264", "O2265", "O2266", "O2267", "O2268", "O2269", "O2270", "O2271", "O2272", "O2273", "O2274", "O2275", "O2276", "O2277", "O2278", "O2279", "O2280", "O2281", "O2282", "O2283", "O2284", "O2285", "O2286", "O2287", "O2288", "O2289", "O2290"],
+    "ids": ["O1706", "O1707", "O1708", "O1709", "O1710", "O1711", "O1712", "O1713", "O1714", "O2250", "O2251", "O2252", "O2253", "O2254", "O2255", "O2256", "O2257", "O2258", "O2259", "O2260", "O2261", "O2262", "O2263", "O2264", "O2265", "O2266", "O2267", "O2268", "O2269", "O2270", "O2271", "O2272", "O2273", "O2274", "O2275", "O2276", "O2277", "O2278", "O2279", "O2280", "O2281", "O2282", "O2283", "O2284", "O2285", "O2286", "O2287", "O2288", "O2289", "O2290", "O4433", "O4434", "O4435", "O4436", "O4437", "O4438", "O4439", "O4440", "O4441", "O4442", "O4443", "O4444", "O4445", "O4446", "O4447"],
     "mode": "shared",
     "step": "Enter each fund’s code on the MyVSAC Unified Scholarship Application and write one general essay. Check for extra documents or essays. Submit online and upload or postmark all materials by February 10.",
     "source": "https://www.vsac.org/pay/student-aid-options/scholarships/vsac-assisted-scholarships"
@@ -183,7 +211,7 @@
   },
   {
     "provider": "The Community Foundation of Shelby County",
-    "ids": ["O1914", "O1915", "O1916", "O1917", "O2350", "O2351", "O2352", "O2353", "O2354", "O2355", "O2356", "O2357", "O2358", "O2359", "O2360", "O2361", "O2362"],
+    "ids": ["O1914", "O1915", "O1916", "O1917", "O2350", "O2351", "O2352", "O2353", "O2354", "O2355", "O2356", "O2357", "O2358", "O2359", "O2360", "O2361", "O2362", "O3900", "O3901", "O3902", "O3903", "O3904", "O3905", "O3906", "O3907", "O3908", "O3909", "O3910", "O3911", "O3912", "O3913", "O3914", "O3915", "O3916", "O3917", "O3918", "O3919", "O3920", "O3921", "O3922", "O3923", "O3924", "O3925", "O3926", "O3927", "O3928", "O3929", "O3930", "O3931", "O3932", "O3933", "O3934", "O3935", "O3936", "O3937", "O3938", "O3939", "O3940", "O3941", "O3942", "O3943", "O3944"],
     "mode": "shared",
     "step": "Choose Current High School Senior and request your transcript and references. Enter your FAFSA Student Aid Index for need-based awards. Answer extra questions and click Submit for each match by February 11.",
     "source": "https://commfoun.com/scholarships/"
@@ -245,6 +273,13 @@
     "source": "https://gkccf.academicworks.com/opportunities"
   },
   {
+    "provider": "Quad Cities Community Foundation",
+    "ids": ["O4502", "O4504", "O4506", "O4507", "O4509", "O4510", "O4511", "O4513", "O4515", "O4516", "O4517", "O4520", "O4522", "O4523", "O4524", "O4526", "O4527", "O4528", "O4529", "O4532", "O4533", "O4534", "O4535", "O4536", "O4537", "O4538", "O4539", "O4541", "O4542", "O4543", "O4544", "O4545", "O4546", "O4547", "O4548", "O4549", "O4550", "O4552", "O4553", "O4555", "O4556", "O4557", "O4558", "O4559", "O4560", "O4562", "O4563", "O4564", "O4566", "O4568", "O4569", "O4571"],
+    "mode": "shared",
+    "step": "Fill out the universal application, then finish each matched essay. Submit transcripts and one letter online with your applications by February 15, 2027 at 11:59 p.m. Add the FAFSA summary with your Student Aid Index for need-based awards.",
+    "source": "https://www.qccommunityfoundation.org/studentscholarshipfaqs"
+  },
+  {
     "provider": "University of Massachusetts Amherst",
     "ids": ["C2108", "C2109", "C2110", "C2111", "C2112", "C2113", "C2114", "C2115", "C2116", "C2117"],
     "mode": "shared",
@@ -301,11 +336,60 @@
     "source": "https://msstate.academicworks.com/"
   },
   {
+    "provider": "East Texas Communities Foundation",
+    "ids": ["O3450", "O3451", "O3452", "O3453", "O3454", "O3455", "O3456", "O3457", "O3458", "O3459", "O3460", "O3461", "O3462", "O3463", "O3464", "O3465", "O3466", "O3467", "O3468", "O3469", "O3470", "O3471", "O3472", "O3473", "O3474", "O3475", "O3476", "O3477", "O3478", "O3479", "O3480", "O3481", "O3482", "O3483", "O3484", "O3485", "O3486", "O3487", "O3488", "O3489", "O3490", "O3491", "O3492", "O3493", "O3494", "O3495", "O3496", "O3497", "O3498", "O3499", "O3500", "O3501", "O3502", "O3503", "O3504", "O3505", "O3506", "O3507", "O3508", "O3509", "O3510", "O3511", "O3512", "O3513", "O3514", "O3515", "O3516", "O3517", "O3518", "O3519", "O3520", "O3521", "O3522", "O3523", "O3524", "O3525", "O3526", "O3527", "O3528", "O3529", "O3530", "O3531", "O3532", "O3533", "O3534", "O3535", "O3536", "O3537", "O3538", "O3539", "O3540", "O3541", "O3542", "O3543", "O3544", "O3545", "O3546", "O3547", "O3548", "O3549"],
+    "mode": "shared",
+    "step": "Complete the ETCF universal form once. Acosta requires a teacher nomination and invitation first. Arts majors should check the arts matching tool. Include transcripts, FAFSA details and two references, one from an unrelated classroom teacher. Submit each match with its supplements and references by March 1, 2027.",
+    "source": "https://etcf.org/scholarships/available-scholarships/"
+  },
+  {
+    "provider": "Blue Grass Community Foundation",
+    "ids": ["O4050", "O4051", "O4052", "O4053", "O4054", "O4055", "O4056", "O4057", "O4058", "O4059", "O4060", "O4061", "O4062", "O4063", "O4064", "O4065", "O4066", "O4067", "O4068", "O4069", "O4070", "O4071", "O4072", "O4073", "O4074", "O4075", "O4076", "O4077", "O4078", "O4079", "O4080", "O4081", "O4082", "O4083", "O4084"],
+    "mode": "shared",
+    "step": "Submit BGCF’s eligibility form once. Open each match, answer its questions and upload the requested materials by March 1, 2027 at 11:59 p.m. EST. The Monica Combs fund also asks for a friend’s letter.",
+    "source": "https://www.bgcf.org/scholarships/"
+  },
+  {
+    "provider": "Community Foundation of South Lake",
+    "ids": ["O4111", "O4112"],
+    "mode": "single",
+    "step": "Submit the technical, vocational and certificate form once by March 1, 2027 at 11:59 p.m. Request both letters by 9 p.m., including one from school staff for Detar. For Southern Sisterhood, include activities outside school in your essay.",
+    "source": "https://www.grantinterface.com/Form/Preview/QuestionList?form=1870410&opportunity=413694&urlKey=cfsl"
+  },
+  {
+    "provider": "Heart of Illinois Community Foundation",
+    "ids": ["O4200", "O4201", "O4202", "O4203", "O4204", "O4205", "O4206", "O4207", "O4208", "O4209", "O4210", "O4211", "O4212", "O4213", "O4214", "O4215"],
+    "mode": "shared",
+    "step": "Complete Heart of Illinois’s universal form with a transcript, financial information, personal essay and two recommendations. Continue through the matched awards to submit each required section, extra essay or letter by March 1, 2027 at 11:59 p.m.",
+    "source": "https://www.heartofillinois.org/scholarship-timeline"
+  },
+  {
+    "provider": "Highline Schools Foundation",
+    "ids": ["O4950", "O4951", "O4952", "O4953", "O4954", "O4955", "O4956", "O4957", "O4958", "O4959", "O4960", "O4961", "O4962", "O4963", "O4964", "O4965", "O4966", "O4967", "O4968"],
+    "mode": "single",
+    "step": "Submit one AwardSpring application before midnight on March 1. Request a nonfamily adult recommendation and prepare two short essays, your transcript, GPA and financial information. Confirm the current tax year in the portal.",
+    "source": "https://highlineschoolsfoundation.org/2027-scholarships-to-be-awarded/"
+  },
+  {
     "provider": "California State University, Sacramento",
     "ids": ["C2038", "C2039", "C2040", "C2041", "C2042", "C2043", "C2044"],
     "mode": "shared",
     "step": "Submit the MySacState general form first. Check each award for extras by March 2. Academic and Creative Excellence needs a portfolio and reflection, Golub needs a faculty letter and Bania needs a transcript.",
     "source": "https://csus.academicworks.com/opportunities"
+  },
+  {
+    "provider": "Contra Costa College Foundation",
+    "ids": ["O3600", "O3601", "O3602", "O3603", "O3604", "O3606", "O3607", "O3608", "O3609", "O3610", "O3611", "O3612", "O3614", "O3615", "O3617", "O3618", "O3619", "O3620", "O3621", "O3622", "O3623", "O3624", "O3625", "O3626", "O3628", "O3630", "O3631", "O3632", "O3633", "O3634", "O3635", "O3636", "O3637", "O3638", "O3639", "O3640", "O3641", "O3642", "O3644", "O3645", "O3646", "O3647", "O3648", "O3649", "O3650", "O3651", "O3652", "O3653", "O3654", "O3655", "O3659", "O3660", "O3661", "O3662", "O3663", "O3664", "O3627", "O3666", "O3667", "O3669", "O3670", "O3671", "O3672", "O3673", "O3674", "O3675", "O3676", "O3677", "O3679", "O3680", "O3681", "O3682", "O3684", "O3685", "O3686", "O3687", "O3688", "O3689", "O3691", "O3692", "O3693", "O3694"],
+    "mode": "shared",
+    "step": "By March 2, complete the Contra Costa College Foundation application using your InSite login with unofficial district transcripts and one reference’s email. Check your matches for extra questions and documents before the same deadline.",
+    "source": "https://www.contracosta.edu/pay-for-college/scholarships/"
+  },
+  {
+    "provider": "North Carolina Community Foundation",
+    "ids": ["O4800", "O4801", "O4802", "O4803", "O4804", "O4805", "O4806", "O4807", "O4808", "O4809", "O4810", "O4811", "O4812", "O4813", "O4814", "O4815", "O4816", "O4817", "O4818", "O4819", "O4820", "O4821", "O4822", "O4823", "O4824", "O4825", "O4826", "O4827", "O4828", "O4829", "O4830", "O4831", "O4832", "O4833", "O4834", "O4835", "O4836", "O4837", "O4838", "O4839", "O4840", "O4841", "O4842", "O4843", "O4844", "O4845", "O4846", "O4847", "O4848", "O4849", "O4850", "O4851", "O4852", "O4853", "O4854", "O4855", "O4856", "O4857", "O4858", "O4859", "O4860", "O4861", "O4862", "O4863", "O4864", "O4865", "O4866", "O4867", "O4868", "O4869", "O4870", "O4871", "O4872", "O4873", "O4874", "O4875", "O4876", "O4877", "O4878", "O4879", "O4880", "O4881", "O4882", "O4883"],
+    "mode": "shared",
+    "step": "Submit the NCCF application and each match by March 2 at 5 p.m. Eastern. Only U.S. public and nonprofit institutions qualify. Seniors need an official transcript from a counselor. Prepare essays and two references, including a teacher. Check each fund for extra letters, financial forms and a parent signature if under 18.",
+    "source": "https://www.nccommunityfoundation.org/scholarships/how-to-apply"
   },
   {
     "provider": "Community Foundation for the Alleghenies",
@@ -320,6 +404,20 @@
     "mode": "shared",
     "step": "Complete the St. Vrain general application with a transcript, activities and financial statement. Open each match and submit its supplement by March 10. Check each award’s essay, letter or video requirements.",
     "source": "https://stvrainfoundation.org/programs/student-scholarships/"
+  },
+  {
+    "provider": "Cattaraugus Region Community Foundation",
+    "ids": ["O3750", "O3751", "O3752", "O3753", "O3754", "O3755", "O3756", "O3757", "O3758", "O3759", "O3760", "O3761", "O3762", "O3763", "O3764", "O3765", "O3766"],
+    "mode": "shared",
+    "step": "Open the universal application on January 26, request counselor documents and two references, and submit your goal statement and any fund questions by March 10. Check that all third-party documents arrive by March 18.",
+    "source": "https://www.cattfoundation.org/apply-for-scholarships"
+  },
+  {
+    "provider": "The Community Foundation of Shelby County — Skilled Training Scholarships",
+    "ids": ["O3945", "O3946", "O3947", "O3948", "O3949", "O3950", "O3951"],
+    "mode": "shared",
+    "step": "Choose Skilled Training Scholarships. Gather your transcript, service record, training costs and references, then complete each match and click Submit for each award by March 11.",
+    "source": "https://commfoun.com/scholarships/"
   },
   {
     "provider": "Greater Northwest Kansas Community Foundation",
@@ -341,6 +439,20 @@
     "mode": "shared",
     "step": "Start the eligibility quiz on January 1. Prepare your transcript and references once, then check each match for its essay, résumé and financial aid documents before March 15.",
     "source": "https://communityfoundationshv.org/students/scholarships/"
+  },
+  {
+    "provider": "Delaware Community Foundation",
+    "ids": ["O4650", "O4651", "O4652", "O4653", "O4654", "O4655", "O4656", "O4657", "O4658", "O4659", "O4660", "O4661", "O4662", "O4663", "O4664", "O4665", "O4666", "O4667", "O4668", "O4669", "O4670", "O4671", "O4672", "O4673", "O4674", "O4675", "O4676", "O4677", "O4678", "O4679", "O4680", "O4681", "O4682", "O4683", "O4684", "O4685", "O4686", "O4687", "O4688", "O4689", "O4690", "O4691", "O4692", "O4693", "O4694", "O4695", "O4696", "O4697", "O4698", "O4699", "O4700", "O4701", "O4702", "O4703", "O4704", "O4705", "O4706", "O4707", "O4708", "O4709", "O4710", "O4711", "O4712", "O4713"],
+    "mode": "single",
+    "step": "Submit DCF’s Undergraduate Degrees application in Foundant by March 15, 2027 with all recommendations. Include FAFSA details for need-based funds. Check the portal for any additional essays and documentation required for your matches.",
+    "source": "https://delcf.org/scholarships/find-apply/"
+  },
+  {
+    "provider": "Delaware Community Foundation — Trades and Certifications",
+    "ids": ["O4714", "O4715", "O4716"],
+    "mode": "single",
+    "step": "Choose DCF’s Trades Degrees/Certifications application and submit it by March 15, 2027. Include financial aid details and all requested essays, recommendations and supporting documents.",
+    "source": "https://delcf.org/scholarships/find-apply/"
   },
   {
     "provider": "Brainerd Public Schools Foundation",

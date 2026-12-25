@@ -71,6 +71,7 @@ function Budget({p,update}:{p:Preferences;update:Change}){
 }
 
 function Settings({p,update,rows,reset}:{p:Preferences;update:Change;rows:BrowseListing[];reset:()=>void}){
+  const [place,setPlace]=useState(p.place ?? "");
   const [gpa,setGpa]=useState(p.profile.gpa===null?"":String(p.profile.gpa));
   const [saved]=useState(()=>loadProfile());
   const [resetting,setResetting]=useState(false);
@@ -94,6 +95,14 @@ function Settings({p,update,rows,reset}:{p:Preferences;update:Change;rows:Browse
       <label>Education stage<select value={p.stage} onChange={e=>update({stage:e.target.value as Preferences["stage"],confirmed:[]})}>{options(STAGES)}</select></label>
       <label>Home state<select value={p.profile.state} onChange={e=>profile({state:e.target.value})}>
         <option value="">Any location</option>{STATES.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+      <form onSubmit={e=>{e.preventDefault();if(place.trim().length>=3)update({place:place.trim()});}}>
+        <label>School or county<input type="search" maxLength={80} value={place} placeholder="Optional · use the full name"
+          onChange={e=>{setPlace(e.target.value);if(!e.target.value)update({place:""});}}/></label>
+        <p>Move awards that mention this name higher. Check the exact rule before applying.</p>
+        {p.place && place.trim()===p.place ?
+          <button type="button" className={styles.text} onClick={()=>{setPlace("");update({place:""});}}>Clear local preference</button> :
+          <button className={styles.text} disabled={place.trim().length<3}>Apply local preference</button>}
+      </form>
       <details>
         <summary>Major, GPA and citizenship</summary>
         <label>Field of study<select value={p.profile.field} onChange={e=>profile({field:e.target.value as Profile["field"]})}>{options(FIELD_LABEL)}</select></label>
@@ -193,6 +202,7 @@ function Workspace({rows,revision}:{rows:BrowseListing[];revision:string}){
   },[p.useHistory]);
   const pace=useMemo(()=>workloadHistory(rows,p.useHistory?log:{}),[rows,p.useHistory,log]);
   const results=useMemo(()=>priorities(rows,p,today,log),[rows,p,today,log]);
+  const localCount=p.place ? results.start.filter(d=>d.namedPlace).length : 0;
   const plan=sessionPlan(results,p.minutes,sharedMap,p.finishMore);
   const first=plan.blocks[0]?.decision;
   const ranked=first && first!==results.start[0] ? [first,...results.start.filter(d=>d!==first)] : results.start;
@@ -201,7 +211,7 @@ function Workspace({rows,revision}:{rows:BrowseListing[];revision:string}){
   const visible=results[lane].filter(d=>!ids.includes(d.row.id));
   const update:Change=patch=>{
     setPlan(prev=>({...prev,...patch}));setNotice("");
-    if(patch.scope||patch.goal||patch.profile||patch.stage){setLimit(6);setLane("start");}
+    if(patch.scope||patch.goal||patch.profile||patch.stage||patch.place!==undefined){setLimit(6);setLane("start");}
   };
   function decide(id:string,action:"confirm"|"skip"|"restore"|"undo"|"add"|"remove",name:string){
     const exclude=(a:string[])=>a.filter(key=>key!==id);
@@ -238,6 +248,7 @@ function Workspace({rows,revision}:{rows:BrowseListing[];revision:string}){
           <span>{spent} min planned · {plan.remaining} min free</span>
           <span>{SCOPES[p.scope]} · {(results.start.length+results.check.length+results.later.length).toLocaleString("en-US")}</span>
         </div>
+        {p.place && <p role="status">{localCount} {localCount===1?"ranked award mentions":"ranked awards mention"} “{p.place}” in their eligibility rules.</p>}
         {p.finishMore&&<p>Finish more · {full} {full===1?"application fits":"applications fit"} in full from your confirmed choices.</p>}
         {p.useHistory&&<p>{unavailable?"Your time log is unavailable.":!Object.keys(log).length?"No time entries on this device.":"Using your local time log. Completed and skipped awards are set aside."}</p>}
         {plan.blocks.length>0&&<p>{!next.length?"Start with a quick eligibility check. Confirm a fit below to budget time for the application.":

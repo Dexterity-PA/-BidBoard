@@ -1,3 +1,4 @@
+import { forms } from "@/app/scholarships/shared-applications/data";
 import { STATE_GUIDES } from "@/lib/merit/local-guides";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -42,6 +43,7 @@ it("includes exactly the public catalog and directory in the production sitemap"
     `${SITE_URL}/scholarships/prioritize`, `${SITE_URL}/scholarships/outcomes`,
     `${SITE_URL}/scholarships/by-state`, `${SITE_URL}/scholarships/calendar`, `${SITE_URL}/scholarships/offer-calculator`,
     `${SITE_URL}/blog`, `${SITE_URL}/for-counselors`, ...GUIDES.map((guide) => `${SITE_URL}${guidePath(guide.slug)}`),
+    SITE_URL + "/scholarships/shared-applications", ...forms.map(form => SITE_URL + form.path),
     ...STATE_GUIDES.map(g => SITE_URL + g.path),
     ...SCHOLARSHIP_TOPICS.map((topic) => `${SITE_URL}${topicPath(topic.slug)}`),
     ...LISTINGS.map((listing) => `${SITE_URL}/scholarships/${listing.slug}`),

@@ -16,8 +16,8 @@
 .settings fieldset:first-child{padding-top:0;margin-top:22px}
 .settings legend{display:flex;gap:7px;align-items:center;margin:0 0 12px;color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.025em}
 .grid .settings p{font-size:13px;margin:0 0 10px;line-height:1.45}
-.settings select,.settings input[type=number],.settings input[inputmode=decimal],.adjust input{appearance:auto;box-sizing:border-box;display:block;background:white;border:1px solid #bdccc3;font-size:14px;line-height:1.4;border-radius:8px;padding:9px 10px;min-height:42px;min-width:0;width:100%;color:var(--m-ink);font-weight:400}
-.settings fieldset>label,.settings details label,.adjust label{display:block;margin:13px 0 0;font-size:14px;font-weight:500}
+.settings select,.settings form input[type=search],.settings input[type=number],.settings input[inputmode=decimal],.adjust input{appearance:auto;box-sizing:border-box;display:block;background:white;border:1px solid #bdccc3;font-size:14px;line-height:1.4;border-radius:8px;padding:9px 10px;min-height:42px;min-width:0;width:100%;color:var(--m-ink);font-weight:400}
+.settings fieldset>label,.settings form label,.settings details label,.adjust label{display:block;margin:13px 0 0;font-size:14px;font-weight:500}
 .settings label select,.settings label input[inputmode=decimal],.adjust input{margin-top:5px}
 .settings details{margin-top:15px}
 .settings fieldset .custom,.settings fieldset .box{display:flex;align-items:center;gap:10px}
@@ -33,6 +33,8 @@
 .text,.content .actions a,.planTools a,.common a,.detail>a{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:550;line-height:1.4;color:var(--link);text-decoration:none}
 .grid .text:hover,.grid a:hover,.method a:hover{text-decoration:underline;text-underline-offset:3px}
 .settings .text{margin-top:7px}
+.settings form input[type=search]{margin:5px 0 6px}
+.settings form .text{margin:0;min-height:32px}
 .settings fieldset:nth-child(2)>select{margin-bottom:16px}
 .session{border-top:2px solid var(--m-pine);border-bottom:1px solid var(--m-rule-strong);padding:18px 0;color:var(--m-pine)}
 .session .top h2{font-size:clamp(22px,2vw,26px);letter-spacing:-.025em}
@@ -134,7 +136,7 @@
  .settings fieldset:first-child{margin-top:7px}
  .method>div{grid-template-columns:minmax(0,1fr);gap:15px}
  .heading{padding:16px 0 20px}
- .settings select,.settings input[type=number],.settings input[inputmode=decimal],.adjust input{font-size:16px}
+ .settings select,.settings form input[type=search],.settings input[type=number],.settings input[inputmode=decimal],.adjust input{font-size:16px}
  .settings .presets button,.grid .actions button{min-height:42px}
 }
 @media(max-width:420px){

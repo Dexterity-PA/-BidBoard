@@ -1,3 +1,4 @@
+import { formByAward, FORMS_PUBLISHED } from "./shared-forms";
 import type { Metadata } from "next";
 import { getVerification, type MeritListing } from "./catalog";
 import { getScholarshipTopic, TOPIC_BY_TYPE, topicPath } from "./topics";
@@ -12,7 +13,8 @@ export const PRIORITY_PUBLISHED = "2026-12-23";
 
 export function listingModifiedDate(listing: MeritListing): string | undefined {
   const reviewed = getVerification(listing)?.checkedAt;
-  return isIndividual(listing) && (!reviewed || reviewed < PRIORITY_PUBLISHED) ? PRIORITY_PUBLISHED : reviewed;
+  const published = formByAward.has(listing.id) ? FORMS_PUBLISHED : PRIORITY_PUBLISHED;
+  return isIndividual(listing) && (!reviewed || reviewed < published) ? published : reviewed;
 }
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
@@ -142,7 +144,11 @@ export function listingStructuredData(listing: MeritListing) {
   };
 }
 
-export function collectionStructuredData(path: string, title: string, description: string, listings: MeritListing[]) {
+type CollectionLink = { name: string; path: string };
+export function collectionStructuredData(
+  path: string, title: string, description: string,
+  listings: (MeritListing | CollectionLink)[], parent?: CollectionLink,
+) {
   const url = `${SITE_URL}${path}`;
   return {
     "@context": "https://schema.org",
@@ -156,8 +162,8 @@ export function collectionStructuredData(path: string, title: string, descriptio
         mainEntity: {
           "@type": "ItemList", numberOfItems: listings.length,
           itemListElement: listings.map((listing, index) => ({
-            "@type": "ListItem", position: index + 1, name: `${listing.name}, ${listing.provider}`,
-            url: `${SITE_URL}/scholarships/${listing.slug}`,
+            "@type": "ListItem", position: index + 1, name: "path" in listing ? listing.name : `${listing.name}, ${listing.provider}`,
+            url: "path" in listing ? SITE_URL + listing.path : `${SITE_URL}/scholarships/${listing.slug}`,
           })),
         },
       },
@@ -166,7 +172,8 @@ export function collectionStructuredData(path: string, title: string, descriptio
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Meritously", item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "Scholarships and competitions", item: `${SITE_URL}/scholarships` },
-          { "@type": "ListItem", position: 3, name: title, item: url },
+          ...(parent ? [{ "@type": "ListItem", position: 3, name: parent.name, item: SITE_URL + parent.path }] : []),
+          { "@type": "ListItem", position: parent ? 4 : 3, name: title, item: url },
         ],
       },
     ],
