@@ -22,9 +22,11 @@ export const FIELDS = {
 export const ACTIVITIES = {
   sports: "Athletics & sports",
   clubs: "Clubs & youth organizations",
+  youth: "4-H & FFA",
   creative: "Creative & performing arts",
   communications: "Debate, media & writing",
   radio: "Amateur radio",
+  flight: "Flight training",
   service: "Volunteering & service",
   projects: "Science & technical projects",
   hobbies: "Other interests & activities",

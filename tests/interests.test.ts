@@ -41,9 +41,25 @@ it("keeps majors and activities independent and combines with school choice and 
   expect(searchPath(parseSearch({field:"constructor",activity:["radio","clubs"]}))).toBe("/scholarships");
 });
 
+it("separates sport pilot training, marching band and athletic participation", () => {
+  const sports = new Set(rows({activity:"sports"}).map(row=>row.id));
+  for(const id of ["R2444","R2447","R3194"]) expect(sports.has(id)).toBe(false);
+  expect(rows({activity:"flight"}).map(r=>r.id)).toContain("R2444");
+  expect(rows({activity:"creative"}).map(r=>r.id)).toContain("R3194");
+  const clubs=new Set(rows({activity:"clubs"}).map(r=>r.id));
+  expect(rows({activity:"youth"}).every(r=>clubs.has(r.id))).toBe(true);
+  expect(rows({activity:"youth",state:"IA"}).length).toBeGreaterThan(10);
+});
+
 it("distinguishes international eligibility from exclusivity and flags additional restrictions", () => {
   const broad=rows({elig:"international-eligible"});
   const reserved=rows({elig:"international-only"});
+  const profile = { ...EMPTY_PROFILE, citizenship: "international" as const };
+  for (const id of ["C053", "R2646", "R2647", "S8209"]) expect(broad.some(r=>r.id===id)).toBe(true);
+  for (const id of ["C803", "P081", "S8237"]) {
+    expect(matchListing(byId.get(id)!, profile).verdict).toBe("no");
+    expect(broad.some(r=>r.id===id)).toBe(false);
+  }
   expect(reserved.length).toBeGreaterThan(20);
   expect(broad.length).toBeGreaterThan(reserved.length);
   expect(broad.map(r=>r.id)).toEqual(LISTINGS.filter(admitsInternational).map(r=>r.id));

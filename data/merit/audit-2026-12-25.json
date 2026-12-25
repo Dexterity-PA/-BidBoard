@@ -11,7 +11,7 @@
     "newListings": 6452,
     "recheckedExisting": 32,
     "carriedForwardReviews": 768,
-    "changedListings": 6565,
+    "changedListings": 6601,
     "outcomes": {
       "verified": 6693,
       "partial": 556,
@@ -129,7 +129,43 @@
         "P043",
         "P318",
         "P305",
-        "P169"
+        "P169",
+        "C015",
+        "C016",
+        "C018",
+        "C019",
+        "C022A",
+        "C022B",
+        "C025",
+        "C029",
+        "C036",
+        "C039",
+        "C040A",
+        "C040B",
+        "C045",
+        "C053",
+        "C063B",
+        "C070",
+        "C072",
+        "C076",
+        "C077A",
+        "C077B",
+        "C087",
+        "C089",
+        "C096",
+        "C520",
+        "P638",
+        "P639",
+        "P641",
+        "S8209",
+        "P081",
+        "P121",
+        "C728",
+        "C803",
+        "C804",
+        "C805",
+        "S8237",
+        "S8238"
       ],
       "previouslyReviewed": 5723
     }
@@ -1699,7 +1735,8 @@
       "changes": [
         "Resolved old Honors/financial-aid stipend mismatch through updated Honors figures.",
         "Replaced stale February 2026 interviews with explicitly published February 26-27, 2027.",
-        "Reconfirmed Early Action and biographical statement/video requirements on the separate current high-school Honors page; preserved these application requirements."
+        "Reconfirmed Early Action and biographical statement/video requirements on the separate current high-school Honors page; preserved these application requirements.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [
         "November 1 Fellowship cutoff is published as annual/undated, not explicitly November 1, 2026.",
@@ -1707,7 +1744,7 @@
         "The general financial-aid page returned HTTP 403 during detailed reread, so the previously recorded general F-1 condition was not freshly resolved for this named Fellowship."
       ],
       "publicNote": "November 1 Fellowship cutoff is published as annual/undated, not explicitly November 1, 2026. Current stipend amounts are published without a 2027 award-year label; no future-year amounts inferred. The general financial-aid page returned HTTP 403 during detailed reread, so the previously recorded general F-1 condition was not freshly resolved for this named Fellowship.",
-      "finalRecordHash": "12d09bfe4197ccb2a9ac57a10ce55429a58f54c867868df5f847bdf290635542"
+      "finalRecordHash": "298e71018d3eea6ffeda424085ed3761bc17c5b93fd9cf6ad068c5f52a70088f"
     },
     "C016": {
       "id": "C016",
@@ -1789,13 +1826,14 @@
       },
       "changes": [
         "Replaced historical unconfirmed Presidential identity with current official Academic Merit Scholarships identity.",
-        "Supported value/annual good-standing renewal; retained math cycle-year gap."
+        "Supported value/annual good-standing renewal; retained math cycle-year gap.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [
         "Rothwell Stephens January 15 exam/admission cutoff and March 15 notice have no explicit Fall 2027 year."
       ],
       "publicNote": "Rothwell Stephens January 15 exam/admission cutoff and March 15 notice have no explicit Fall 2027 year. General academic merit maximum duration is not stated; published renewal is annual good standing.",
-      "finalRecordHash": "397a3a4e3e5bb77b89ba6b70d4966ae3d0b38eb0d526ad3d47a8f2a6a6356b12"
+      "finalRecordHash": "a57035bb7bd24d066d983d232f9a92941b2765c99d992639f5465fa231df2e20"
     },
     "C017A": {
       "id": "C017A",
@@ -2086,14 +2124,15 @@
       "changes": [
         "Corrected international nomination from November 1 to November 16; kept admission deadline separate.",
         "Corrected international interview description to early-March video interviews.",
-        "Preserved official domestic deadline conflict instead of inventing one definitive date."
+        "Preserved official domestic deadline conflict instead of inventing one definitive date.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [
         "Domestic process still says November 1 at 5 p.m. Eastern, while deadline page/2026 portal say November 2.",
         "International November 16 nomination year and February domestic interview year are not explicit."
       ],
       "publicNote": "Domestic process still says November 1 at 5 p.m. Eastern, while deadline page/2026 portal say November 2. International November 16 nomination year and February domestic interview year are not explicit.",
-      "finalRecordHash": "43a3c781108160e734e1d741bedd2cd0dd4538c51cbc70dd7a82fc8b4764f971"
+      "finalRecordHash": "8f35cf1c888c92dca7062e6d767d5af82a48065ba63e3845a94ca0f893a3fd24"
     },
     "C019": {
       "id": "C019",
@@ -2199,7 +2238,8 @@
             "https://stampsscholars.nd.edu/",
             "https://admissions.nd.edu/apply/application-overview/"
           ]
-        }
+        },
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "Notre Dame Stamps covers tuition, fees and specified additional expenses, plus a $12,000 enrichment fund. All Restrictive Early Action and Regular Decision applicants are considered automatically; invited next steps are sent individually.",
@@ -2226,7 +2266,7 @@
         ],
         "remainingReason": "All displayed claims are supported by current Notre Dame pages; invited steps will be communicated to candidates."
       },
-      "finalRecordHash": "c534d7626c994f801118225844c07f02c6a71a7cb5ed90a7f300084d2e181a9d"
+      "finalRecordHash": "a312d5c616809492eb844c9ab2b990f59c3199c7650fdd007d7615f90dff2bff"
     },
     "C020A": {
       "id": "C020A",
@@ -2467,10 +2507,12 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [],
       "publicNote": "Kentucky confirms Fall 2027 application requirements and renewal rules. Apply by December 1, 2026.",
-      "finalRecordHash": "28dc92cb122c096977aa1eaed5864250d3c05e3e93cfb0b49a7417a4fd155128"
+      "finalRecordHash": "71f6ebca9acc844a7f73188182849d3c1eb383afcec5554879be840e1e8899d3"
     },
     "C022B": {
       "id": "C022B",
@@ -2573,7 +2615,8 @@
           "sourceUrls": [
             "https://studentsuccess.uky.edu/financial-aid-and-scholarships/academic-scholarships/incoming-freshmen-scholarships"
           ]
-        }
+        },
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "For 2027-28, Singletary covers UK tuition and listed fees, plus a housing and dining stipend during the first two years if the scholar lives in a UK residence hall. UK has not published a dollar figure for that stipend.",
@@ -2592,7 +2635,7 @@
         ],
         "remainingReason": "All material displayed benefit and application claims are supported; exact stipend amount is not stated by UK and no amount is implied."
       },
-      "finalRecordHash": "16c05addb6ec6620cc31eeae94efe1042df39f99f54a6cb81ae93283ed998946"
+      "finalRecordHash": "a912e3787116c0befe251bd61c12f118b8a6aa5573f5aa26f47d29323bce9112"
     },
     "C024A": {
       "id": "C024A",
@@ -3083,11 +3126,12 @@
         }
       },
       "changes": [
-        "Verified and clarified the explicit standing/annual deadline policy; retained deadlineDate null instead of inventing a future calendar-year date."
+        "Verified and clarified the explicit standing/annual deadline policy; retained deadlineDate null instead of inventing a future calendar-year date.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "Published award terms and application steps verified. Deadlines are stated as recurring policy unless the official application explicitly supplies a cycle date.",
-      "finalRecordHash": "93acc89a33bb005a9c234ba51a9b36bb7354d2b2d67090ddf17c90518094e530"
+      "finalRecordHash": "853c1321dae8e09b58e9270584dcb0ebe12532d3c6e96dda3b89c4c28d4fedd2"
     },
     "C026": {
       "id": "C026",
@@ -3456,7 +3500,8 @@
           "sourceUrls": [
             "https://www.bc.edu/bc-web/sites/fachex/incoming-students.html"
           ]
-        }
+        },
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "For Fall 2027, apply to BC by November 1, 2026 for Gabelli consideration. No separate scholarship application is required. Finalists receive their campus evaluation details by invitation.",
@@ -3483,7 +3528,7 @@
         ],
         "remainingReason": "All material displayed claims are supported; exact invited finalist schedule is supplied privately."
       },
-      "finalRecordHash": "6d23cee6312b82bc3885b7c0e5d5383266a880f92a856a22e185219820f1ca56"
+      "finalRecordHash": "90d75519f811bf191b062ec71673964a14d07ab3aa26641d722c66adc480f70f"
     },
     "C030": {
       "id": "C030",
@@ -4413,13 +4458,15 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [
         "Stamps-specific duration and renewal rules are not published.",
         "The Fall 2027 Freshman Scholarship Application closes January 10, 2027, but international Stamps nomination timing remains unpublished."
       ],
       "publicNote": "Official award/program sources confirm the listed current program. Up to full cost of attendance after other awards, plus a $12,000 enrichment fund for approved educational activities. Current Stamps-specific duration and academic renewal thresholds are not published on the award pages. For Fall 2027, submit the Freshman Scholarship Application by January 10, 2027, after applying for admission. International candidates should also follow the Stamps nomination route with the global office; its internal timetable is not published. Apply for admission, then complete the separate Freshman Scholarship Application. International candidates should contact the global office for review for nomination by the Senior International Officer. First-time freshmen entering Ole Miss in fall with exceptional academics and leadership. International candidates are eligible through the nomination route; no hard admission test/GPA cutoff is specified for Stamps. Other awards are coordinated within the attendance-cost package. The international page confirms Stamps full attendance costs and enrichment; its generic four-year international merit renewal text is not clearly assigned to Stamps. Confirm the award-specific renewal contract.",
-      "finalRecordHash": "b77c5682079a3c8892ada0de56ffb8fed54ded29ca2c5e9332c2ab0f910347e6"
+      "finalRecordHash": "d6b5aeb283600b450ef47233e5330cb2f671c9b1260e54cfd00f58195e497e33"
     },
     "C037A": {
       "id": "C037A",
@@ -4849,14 +4896,15 @@
         }
       },
       "changes": [
-        "Resolved the duration conflict using the explicit ten-semester merit extension; retained the renewal and current-cycle gaps."
+        "Resolved the duration conflict using the explicit ten-semester merit extension; retained the renewal and current-cycle gaps.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [
         "December 1 and the admitted-student interview process are not explicitly assigned to the Fall 2027 cycle.",
         "Presidential-specific numerical renewal GPA is not published; the individual award requirements govern."
       ],
       "publicNote": "Official award/program sources confirm the listed current program. The stated financial aid extension and repeated ten-semester Presidential award amount resolve the apparent four-year/ten-semester duration conflict. December 1 (recurring) Submit freshman admission and all required materials, then the separate Presidential application in Billiken Gateway by the published priority date. Its materials include a 500-word leadership essay, résumé and two recommendations. Selected candidates are invited to interview; follow the current invitation for interview format and visit details. Entry GPA, first-year status and international admission are supported, but the numerical Presidential renewal GPA remains unpublished.",
-      "finalRecordHash": "aa5090fbd9fa75d71345e9c4596d308e8dc43e6c21ef303d7ce7a7777be941a0"
+      "finalRecordHash": "67ba35ac2860d25658081466a3c65b6cc07ebb77f6c3173ec058dca16edfa70f"
     },
     "C040A": {
       "id": "C040A",
@@ -4948,10 +4996,12 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [],
       "publicNote": "WashU confirms the 2027 deadlines, full/partial tuition terms and annual academic-progress renewal. Finalists must attend virtual events and an interview.",
-      "finalRecordHash": "0547d54f9a700a52e501ccb28174ed37d65a464b11d0f70a661363fad4870a32"
+      "finalRecordHash": "8e943471b12c36b8694d544c5e751e2f6a634002d9887abcca0e21f421939690"
     },
     "C040B": {
       "id": "C040B",
@@ -5043,10 +5093,12 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [],
       "publicNote": "WashU confirms the 2027 deadlines, full/partial tuition terms and annual academic-progress renewal. Finalists must attend virtual events and an interview.",
-      "finalRecordHash": "f4ab820054568f78b5d2f9223541e3e73e09c3821a5a6da3152dd16fd91a7945"
+      "finalRecordHash": "5b07e9a7a86575449648bf2b5567fa28fb71d601d6d423fe053ab8d93d2b1ee6"
     },
     "C040C": {
       "id": "C040C",
@@ -5732,7 +5784,8 @@
           "sourceUrls": [
             "https://www.buffalo.edu/honors/funding-aid/prospective-students.html"
           ]
-        }
+        },
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "For Fall 2027, first apply to UB, then submit the Presidential application through your applicant status page by January 4, 2027. The award amount depends on residency and the individual offer.",
@@ -5757,7 +5810,7 @@
         ],
         "remainingReason": "All material public award and applicant steps are supported."
       },
-      "finalRecordHash": "1d8227d956fe575952a6dd333f28921f799ae3e1fcddb10ddbf36743f429b21b"
+      "finalRecordHash": "1bd8dd92d2955dfbf41986194a2c4251c996bc8099e3afad36591fb983f1a74c"
     },
     "C046": {
       "id": "C046",
@@ -6980,11 +7033,12 @@
         }
       },
       "changes": [
-        "Resolved the recommendation contradiction: exactly one leadership letter submitted through the recommender’s unique link."
+        "Resolved the recommendation contradiction: exactly one leadership letter submitted through the recommender’s unique link.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "Official award/program sources confirm the listed current program. Eight semesters of full tuition, room, board, and most mandatory fees, with funding for up to three summer experiences, conferences, and up to two semesters abroad. Renewal requires a 3.0 GPA at the end of the first year and 3.30 at the end of each subsequent academic year, plus required program participation. Early notification application: October 15, 2026. Regular application: November 15, 2026. Group activities December 2026–February 2027; semifinalist interviews February 2027; finalist interviews early March 2027; recipient campus visits March 31–April 3, 2027. Apply separately to Duke and/or UNC by each university’s admission deadline. FAQ lists midnight on November 15 without a time zone. The FAQ now consistently specifies exactly one recommendation and its deadline sentence refers to a single letter. A fresh direct HTTP request succeeded after the web fetcher returned an access error. The former both-letters conflict is resolved. First-year undergraduate applicants who have not matriculated at another university; transfer and graduate applicants are ineligible. All citizenships and nationalities may apply; international applicants must be able to obtain a U.S. study visa. No preferred state of residence or required major. A gap-year student already admitted to Duke or UNC must wait until matriculation to apply through the current-student route. Scholars matriculate at one university, take at least five courses at the sister institution, and participate in campus switch, retreats, community events, and Community Summer. Admission to either university is required to receive its award; school-specific finalist invitations apply. Applying ED elsewhere is allowed, but notify Robertson if admitted under a binding commitment.",
-      "finalRecordHash": "2054096f9ea8bbc677f65db65232c61e509a0e626cfa60dac3e5667a789c6cdd"
+      "finalRecordHash": "73ed07eb782251ae7ed66484d57cb56144697a3e479ba56c3bbcca19f9bd0f15"
     },
     "C054": {
       "id": "C054",
@@ -8596,10 +8650,12 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [],
       "publicNote": "Fall 2027 requirements, renewal GPA, covered costs, and key exclusions were confirmed. SAT or ACT scores are required for this award.",
-      "finalRecordHash": "dd69b3675ae68f06bc41c291f499b6e15b9c59b2f6b437f566dffb54e4407d09"
+      "finalRecordHash": "d42e57932bb0d92775520ef1022707fcd7cc729953fe22331148e0fbd6da23ce"
     },
     "C064A": {
       "id": "C064A",
@@ -9386,7 +9442,8 @@
           "sourceUrls": [
             "https://www.villanova.edu/university/research-scholarship/crf/presidential-scholars/faq.html"
           ]
-        }
+        },
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "For Fall 2027, apply to Villanova by January 15, 2027. Initial Presidential consideration is automatic; selected applicants receive supplemental deadlines and interview instructions in their portal.",
@@ -9405,7 +9462,7 @@
         ],
         "remainingReason": "All material displayed claims confirmed; individualized invited stage dates are supplied through applicant portal."
       },
-      "finalRecordHash": "473c30a9adc3a9a54439683dfa2a4a103e1f5a9bc2c42068154e98bcc7e09a56"
+      "finalRecordHash": "390dddb9611efe2c8ff6a0fae8da47e9cda03c4bdc21e2dcb9f10a8d830581fa"
     },
     "C071": {
       "id": "C071",
@@ -9597,12 +9654,14 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [
         "Clemson's general Named Scholarship FAFSA statement is not reconciled with National Scholars' two-application instructions and international eligibility."
       ],
       "publicNote": "Clemson's general Named Scholarship FAFSA statement is not reconciled with National Scholars' two-application instructions and international eligibility.",
-      "finalRecordHash": "ee0132cd953fab5c3b29d8f0d1bb2740ee47c3854966b92fc6c27346c9721ec0"
+      "finalRecordHash": "1e0072d7a4d4fb37e651b6fcc8a32dd04bc16ec31beaef544af6aca466d3406f"
     },
     "C073": {
       "id": "C073",
@@ -10013,11 +10072,12 @@
         }
       },
       "changes": [
-        "Verified and clarified the explicit standing/annual deadline policy; retained deadlineDate null instead of inventing a future calendar-year date."
+        "Verified and clarified the explicit standing/annual deadline policy; retained deadlineDate null instead of inventing a future calendar-year date.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "Published award terms and application steps verified. Deadlines are stated as recurring policy unless the official application explicitly supplies a cycle date.",
-      "finalRecordHash": "b1df5abc5fd4878563a0d11a93207ed0ef5db789f0081fcde94162cfe4b33583"
+      "finalRecordHash": "4217d908436968974eaf5ff1212a7217c76afa898476c1630272486e8b4ea361"
     },
     "C077A": {
       "id": "C077A",
@@ -10132,7 +10192,9 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [],
       "publicNote": "Apply in MyAppVU by December 1, 2026. This award covers full tuition and includes a one-time summer stipend; Vanderbilt does not state the stipend amount. Renewal requires at least a 3.0 GPA.",
       "deepReview": {
@@ -10150,7 +10212,7 @@
         ],
         "remainingReason": "All material displayed claims supported; the unstated stipend amount is disclosed."
       },
-      "finalRecordHash": "647daa1e5e3e3b3966cf40c56c1487ec7631e9cd888ca1890873b13f1173dad5"
+      "finalRecordHash": "4a4121d272105f4477a97b8d814208e367301dabdeb8bc523df35c2caad21a89"
     },
     "C077B": {
       "id": "C077B",
@@ -10257,7 +10319,9 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [],
       "publicNote": "Prospective first-year applicants apply in MyAppVU by December 1, 2026. The award covers tuition, required fees and campus housing value, plus a summer service stipend whose amount is not stated. Finalists interview by invitation.",
       "deepReview": {
@@ -10276,7 +10340,7 @@
         ],
         "remainingReason": "All material displayed claims supported; stipend amount is disclosed as unstated."
       },
-      "finalRecordHash": "13f05479b003ace5774ede938fd17c314bb1cbb606f72e6d6673221c16339281"
+      "finalRecordHash": "2e7cd01d24bf24b6ed3f5bfb9a6a8a712e32d577eec975189e5cf3ad27206896"
     },
     "C078": {
       "id": "C078",
@@ -11755,7 +11819,8 @@
             "https://scholars.richmond.edu/prospective-scholars/index.html",
             "https://scholars.richmond.edu/prospective-scholars/selection/"
           ]
-        }
+        },
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "Submit Richmond admission by December 1, 2026 for automatic consideration. Finalists receive interview instructions in their portal. The award covers tuition, housing and food for up to eight full-time semesters; enrichment grants require a separate approved project.",
@@ -11781,7 +11846,7 @@
         ],
         "remainingReason": "All material displayed claims supported."
       },
-      "finalRecordHash": "dfe156753d4c3f4341715990a5473d35cca507d50b935b0add60cd436fe55d58"
+      "finalRecordHash": "4c0c84461a3057d95879ecda7c071ba1ea17830ac5507f4b0444d5b03f388c91"
     },
     "C088": {
       "id": "C088",
@@ -12011,7 +12076,8 @@
             "https://www.wlu.edu/admissions/the-johnson-scholarship",
             "https://www.wlu.edu/admissions/the-johnson-scholarship/application-instructions"
           ]
-        }
+        },
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [
         "Current Johnson-specific award duration and renewal conditions are not publicly established.",
@@ -12039,7 +12105,7 @@
         ],
         "remainingReason": "Award-specific renewal conditions and current QuestBridge non-finalist exception remain unconfirmed."
       },
-      "finalRecordHash": "c5088a843d1c8699a08f04db9802d26cdc7b3d99c4fdd4395a1fa0509555cfc6"
+      "finalRecordHash": "42f46056ff76caa4fad22abeaae5176eb0d09c8932fd09dc05f6d94887d6c325"
     },
     "C090A": {
       "id": "C090A",
@@ -12761,11 +12827,12 @@
         }
       },
       "changes": [
-        "Corrected stale February 1 ED II/RD aid priorities to January 15 ED II and February 15 RD using the visible current timeline, excluding hidden old HTML comments."
+        "Corrected stale February 1 ED II/RD aid priorities to January 15 ED II and February 15 RD using the visible current timeline, excluding hidden old HTML comments.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "Published award terms and application steps verified. Deadlines are stated as recurring policy unless the official application explicitly supplies a cycle date.",
-      "finalRecordHash": "e66d7d57f2cadf639d74428875589625d6bfb6b271bbc04b381346e979e5c6d1"
+      "finalRecordHash": "5c8e7a74883c1620327741c272f41010e58a08e825f95a43d01304236e8ad390"
     },
     "C097": {
       "id": "C097",
@@ -34352,10 +34419,12 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [],
       "publicNote": "Official sources confirm this program. The published award, application process, deadline and eligibility were checked.",
-      "finalRecordHash": "42cc79506b0cc8554a41c2ff2c8f760b422d004714ac7ee0f94427c1ce39d7cd"
+      "finalRecordHash": "aa50877c1c2ddf900e22513ac161f081694c0652e0e211d08d81dbd4862feef3"
     },
     "C521": {
       "id": "C521",
@@ -45455,10 +45524,12 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [],
       "publicNote": "Official sources confirm this program. The published award, application process, deadline and eligibility were checked.",
-      "finalRecordHash": "75b6ffb76d6f4e4420f37bd05f72e8a72b965011119ce447b8ce221ab7f0bd56"
+      "finalRecordHash": "263fed0202863670140782f8af8a67687388570ac13ad6ab243c60fa62075d96"
     },
     "P082": {
       "id": "P082",
@@ -48260,12 +48331,14 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [
         "The sponsor excludes international students but does not define whether permanent residents qualify."
       ],
       "publicNote": "The official rules exclude international students but do not define permanent-resident eligibility. Ask the sponsor if that distinction affects you.",
-      "finalRecordHash": "d04452fd22796dad284924cd303f80d4daeaa001dba4f8fd2cd75ce6e7b69d22"
+      "finalRecordHash": "2c71d8f50e67f7b34de3ef48adbe1d237078d172fa7cfee2e61d56b7bd20e12c"
     },
     "P122": {
       "id": "P122",
@@ -85623,13 +85696,15 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [
         "Next-cycle dates and unchanged award availability are not confirmed.",
         "Posted award amounts describe the closed prior cycle; next-cycle values are not published."
       ],
       "publicNote": "Current administrator rules read, supported values apply to posted closed cycle only.",
-      "finalRecordHash": "842a02e997615bbdccbcdc06e7c4776d086694a076519686cb98f4d8320c20f0"
+      "finalRecordHash": "92052c671039bedd598b7c8dbcdd5c1acfb5e5c607798095867c2d16199e0794"
     },
     "P639": {
       "id": "P639",
@@ -85683,13 +85758,15 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [
         "Next cycle and current-year award availability are unpublished.",
         "Posted award amounts describe the closed prior cycle; next-cycle values are not published."
       ],
       "publicNote": "Posted administrator rules are closed; do not infer applicant gender from program name.",
-      "finalRecordHash": "faa4ec30fd1ad3a768876cb27ec0d735fe3ff7fd35d346405c863386216e4047"
+      "finalRecordHash": "07249d3b9ef3370ebc85cbfc999919a09a3cbc812a9f8cb06ddd4295c2df62f8"
     },
     "P640": {
       "id": "P640",
@@ -85803,13 +85880,15 @@
           ]
         }
       },
-      "changes": [],
+      "changes": [
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
+      ],
       "unresolved": [
         "Next-cycle dates and unchanged award availability unpublished.",
         "Posted award amounts describe the closed prior cycle; next-cycle values are not published."
       ],
       "publicNote": "Current administrator rules no longer list disability status as an eligibility requirement.",
-      "finalRecordHash": "2dac9e309b79059b4e1d2a8cf2b99654343bf64c4e1aef7ff3e4fb5abf853df3"
+      "finalRecordHash": "8c531b606a3129702b3edabb377b09da7a8f02229752408178b5a4dc3297f724"
     },
     "P642": {
       "id": "P642",
@@ -92667,11 +92746,12 @@
         }
       },
       "changes": [
-        "Added for the 2027 scholarship search."
+        "Added for the 2027 scholarship search.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "Allegheny confirms the final application date, in-person interview and renewal rules. FAFSA eligibility is required. A typical GPA is not an application cutoff.",
-      "finalRecordHash": "8cb25deb096146b609e6566aed182a9c11e17b17c16a3aeb0bc3d81e4cd731ce"
+      "finalRecordHash": "860cc240be19f302f4846109d61f5ece520aabb9fa3a925da3ece11b69896fdc"
     },
     "C729": {
       "id": "C729",
@@ -94808,11 +94888,12 @@
         }
       },
       "changes": [
-        "Added for the 2027 scholarship search."
+        "Added for the 2027 scholarship search.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "Indiana State lists four competitive awards. The 2027–28 rules confirm the transfer GPA and four-semester limit. The tuition benefit is capped at the in-state rate.",
-      "finalRecordHash": "7eb8e9b7eb814b065e98fe0a2bfcae71473d7d462c8177b23e4586bf1402f159"
+      "finalRecordHash": "1def8bedffd34927d2e5da4a9aee24131b010c20ba55c4079bce64320ef368b8"
     },
     "C804": {
       "id": "C804",
@@ -94874,11 +94955,12 @@
         }
       },
       "changes": [
-        "Added for the 2027 scholarship search."
+        "Added for the 2027 scholarship search.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "The university separates its admission and scholarship deadlines. The 2027–28 award rules confirm the tuition limit, GPA for renewal and first-year meeting requirement.",
-      "finalRecordHash": "8f0084d0290cccc917c448e008c84e22a0722566207609c74207f8603ffcbb77"
+      "finalRecordHash": "b6db45a18cd39e94d47608a07b0158afd2598ccd2986c414131cc292f9bb27ba"
     },
     "C805": {
       "id": "C805",
@@ -94940,11 +95022,12 @@
         }
       },
       "changes": [
-        "Added for the 2027 scholarship search."
+        "Added for the 2027 scholarship search.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "The 2027–28 university page and award rules confirm admission-based review, the annual amount and the conditions for two additional years.",
-      "finalRecordHash": "8bf53078db3de56d43174438aeb8ce2051acc7951e40aab863e1ac4761d9f7d4"
+      "finalRecordHash": "ab3e5f80e9e3799c750c21f954a4a54256cf8c58fb020f9bec6b8c3c326a41d8"
     },
     "C806": {
       "id": "C806",
@@ -421727,11 +421810,12 @@
         }
       },
       "changes": [
-        "Added after a current source review."
+        "Added after a current source review.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "The state office confirms the January 4 to March 12, 2027 window, ten $5,000 awards, eligible school levels and programs, F-1 rule, disqualifications and no repeats. Its 2027 rubric gives three equally weighted written questions and word counts.",
-      "finalRecordHash": "34775b2354169e05a4999bda9f5623811cd6bbc681bb9b808612fe13ed5d64c2"
+      "finalRecordHash": "e6c93f1fe7cae652b28e53908b92def0d4fe3d0671db30d7ba2ea2cf80f4d85d"
     },
     "S8210": {
       "id": "S8210",
@@ -422011,11 +422095,12 @@
         }
       },
       "changes": [
-        "Added after a current source review."
+        "Added after a current source review.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "The Governor’s Office poster and current application identify January 31, 2027, 100 uncompensated hours in the prior year, FAFSA-based need, service responses and signed verification. FAQs give acceptance, homeschool and full-time rules, $1,500 tuition split, matching reductions, no deferral and no midyear transfer.",
-      "finalRecordHash": "a6a530a4ba5ab7592445892c6ad789b36a5798bbfd6103bd97f65ad0b2d3a105"
+      "finalRecordHash": "d6d2a8f6ba5ca786d8615e67dd8af893f69a27f6b78a0b0c43798a0af7e82286"
     },
     "S8238": {
       "id": "S8238",
@@ -422077,11 +422162,12 @@
         }
       },
       "changes": [
-        "Added after a current source review."
+        "Added after a current source review.",
+        "Indexed the international applicant rule already stated in the reviewed eligibility criteria."
       ],
       "unresolved": [],
       "publicNote": "The Department of Revenue gives the December 1 to January 31, 2027 cycle, five one-time $2,000 awards, 2027 senior and Montana fall enrollment conditions, validator, artwork, 250-word statement, originality rules, panel scoring and no deferral.",
-      "finalRecordHash": "e2f666f77935a86ad502facd56abe221272691a2e7a11f1526a24066cafbbcfa"
+      "finalRecordHash": "a09fcde4c81115dbcdaa023493a8cfe73b2a6658026cb0156b13cea0569f5075"
     },
     "S8253": {
       "id": "S8253",
@@ -519661,7 +519747,7 @@
       ],
       "unresolved": [],
       "publicNote": "The 2027 Paul Cole entry lists $1,000 and the November 2 to February 17 window without calendar years for those dates. The program page confirms accreditation options, SNMMI-TS membership, financial information, recent 12-credit transcript or high school record, personal statement and director evaluation.",
-      "finalRecordHash": "baf6624a36e440177ae7aaf19af0428c60c3b67db9a2afa70a8eaa33d0338c58"
+      "finalRecordHash": "d0f2fe5b4b7480472701af686ea816bfca0938246077cd00965ff78a1c2a8a15"
     },
     "R2647": {
       "id": "R2647",
@@ -519717,7 +519803,7 @@
       ],
       "unresolved": [],
       "publicNote": "The GCSAA competition page gives the March 1 to May 1 policy, $500–$6,000 tiers, travel benefit, student membership, program length, first-year credits, exclusions and selection criteria. It lists all transcripts, both reports and essay topics. Tiers are combined.",
-      "finalRecordHash": "5ab7dd3f504a62d4dd107789cbaefa40970e4bfb7559acc2ad1ec61d82b19289"
+      "finalRecordHash": "a50730e81108e964c112fc3b2328cd059d236eda0f30849fb46b21a20b5343b1"
     },
     "R2648": {
       "id": "R2648",
@@ -539886,6 +539972,11 @@
           "url": "https://edta.secure-platform.com/a/solicitations/1679/home",
           "accessedAt": "2026-12-25",
           "method": "Official sponsor or application materials reviewed"
+        },
+        {
+          "url": "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/",
+          "accessedAt": "2026-12-25",
+          "method": "Official sponsor or application materials reviewed"
         }
       ],
       "checks": {
@@ -539894,7 +539985,8 @@
           "note": "Educational Theatre Foundation — Amy Bennett Musical Theatre Scholarship",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "value": {
@@ -539902,7 +539994,8 @@
           "note": "One $4,000 award.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "deadline": {
@@ -539910,7 +540003,8 @@
           "note": "December 1, 2026 through April 30, 2027.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "application": {
@@ -539918,15 +540012,17 @@
           "note": "Complete the joint Thespy finalist scholarship application through EdTA. Check the signed-in prompts for supporting materials. Scholarship finalists interview virtually or at the International Thespian Festival.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "eligibility": {
           "status": "supported",
-          "note": "Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Compete in solo musical theatre and plan to study musical theatre in college. The foundation values humility, joy and enthusiasm for the arts.",
+          "note": "Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Compete in solo musical theatre and plan to study musical theatre in college. The foundation values humility, joy and enthusiasm for the arts. Finalists must be inducted members of an active, chartered Thespian troupe and have a current membership or induction in the competition year.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         }
       },
@@ -539935,7 +540031,7 @@
       ],
       "unresolved": [],
       "publicNote": "Amy Bennett Musical Theatre Scholarship. The dedicated Thespy finalist page gives current 2027 dates and supersedes the overview’s general timing. It confirms individual category, interview, annual amount and joint application. Further form prompts require login. One $4,000 award. December 1, 2026 through April 30, 2027. Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Compete in solo musical theatre and plan to study musical theatre in college. The foundation values humility, joy and enthusiasm for the arts. Complete the joint Thespy finalist scholarship application through EdTA. Check the signed-in prompts for supporting materials. Scholarship finalists interview virtually or at the International Thespian Festival. Festival attendance is optional. Winners are announced during the festival. The foundation does not promise automatic renewal.",
-      "finalRecordHash": "8bcc2cb55c535f24d03065f857a05e10a17ec087e2cffbb61414dd186de89bab"
+      "finalRecordHash": "ac480a3d0c61e6f3b00c4cacb2647dfa7d7e057bf9b4560eea62a2c389f6b586"
     },
     "R3148": {
       "id": "R3148",
@@ -539952,6 +540048,11 @@
           "url": "https://edta.secure-platform.com/a/solicitations/1679/home",
           "accessedAt": "2026-12-25",
           "method": "Official sponsor or application materials reviewed"
+        },
+        {
+          "url": "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/",
+          "accessedAt": "2026-12-25",
+          "method": "Official sponsor or application materials reviewed"
         }
       ],
       "checks": {
@@ -539960,7 +540061,8 @@
           "note": "Educational Theatre Foundation — Grace Kelly Scholarships",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "value": {
@@ -539968,7 +540070,8 @@
           "note": "Five college scholarships of $6,000 for four-year study with mentorship. Five separate $1,000 training awards are available to younger students.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "deadline": {
@@ -539976,7 +540079,8 @@
           "note": "December 1, 2026 through April 30, 2027.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "application": {
@@ -539984,15 +540088,17 @@
           "note": "Complete the joint Thespy finalist scholarship application through EdTA. Check the signed-in prompts for supporting materials. Scholarship finalists interview virtually or at the International Thespian Festival.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "eligibility": {
           "status": "supported",
-          "note": "Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. For the college award, qualify in solo or duet performance or technical design or construction. Short film, playwriting, stage management and theatre marketing are excluded. Rising sophomores, juniors and seniors qualify for the training option only.",
+          "note": "Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. For the college award, qualify in solo or duet performance or technical design or construction. Short film, playwriting, stage management and theatre marketing are excluded. Rising sophomores, juniors and seniors qualify for the training option only. Finalists must be inducted members of an active, chartered Thespian troupe and have a current membership or induction in the competition year.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         }
       },
@@ -540001,7 +540107,7 @@
       ],
       "unresolved": [],
       "publicNote": "Grace Kelly Scholarships. The dedicated Thespy finalist page gives current 2027 dates and supersedes the overview’s general timing. It confirms individual category, interview, annual amount and joint application. Further form prompts require login. Five college scholarships of $6,000 for four-year study with mentorship. Five separate $1,000 training awards are available to younger students. December 1, 2026 through April 30, 2027. Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. For the college award, qualify in solo or duet performance or technical design or construction. Short film, playwriting, stage management and theatre marketing are excluded. Rising sophomores, juniors and seniors qualify for the training option only. Complete the joint Thespy finalist scholarship application through EdTA. Check the signed-in prompts for supporting materials. Scholarship finalists interview virtually or at the International Thespian Festival. Festival attendance is optional. Winners are announced during the festival. The foundation does not promise automatic renewal.",
-      "finalRecordHash": "a37d17c6eb94c334ffe874353aaf0f2bb5d658e5213a7600dda85a9f747559a8"
+      "finalRecordHash": "c368bdf1f0ffdae47b98d6241ed988f4b1f0c35f322b15b27eb1e3dcc5b34e35"
     },
     "R3149": {
       "id": "R3149",
@@ -540018,6 +540124,11 @@
           "url": "https://edta.secure-platform.com/a/solicitations/1679/home",
           "accessedAt": "2026-12-25",
           "method": "Official sponsor or application materials reviewed"
+        },
+        {
+          "url": "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/",
+          "accessedAt": "2026-12-25",
+          "method": "Official sponsor or application materials reviewed"
         }
       ],
       "checks": {
@@ -540026,7 +540137,8 @@
           "note": "Educational Theatre Foundation — Marion Combs Career Inspiration Scholarship",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "value": {
@@ -540034,7 +540146,8 @@
           "note": "One $2,000 award for college or career preparation.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "deadline": {
@@ -540042,7 +540155,8 @@
           "note": "December 1, 2026 through April 30, 2027.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "application": {
@@ -540050,15 +540164,17 @@
           "note": "Complete the joint Thespy finalist scholarship application through EdTA. Check the signed-in prompts for supporting materials. Scholarship finalists interview virtually or at the International Thespian Festival.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "eligibility": {
           "status": "supported",
-          "note": "Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Any finalist category qualifies. Plan a career in theatre.",
+          "note": "Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Any finalist category qualifies. Plan a career in theatre. Finalists must be inducted members of an active, chartered Thespian troupe and have a current membership or induction in the competition year.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         }
       },
@@ -540067,7 +540183,7 @@
       ],
       "unresolved": [],
       "publicNote": "Marion Combs Career Inspiration Scholarship. The dedicated Thespy finalist page gives current 2027 dates and supersedes the overview’s general timing. It confirms individual category, interview, annual amount and joint application. Further form prompts require login. One $2,000 award for college or career preparation. December 1, 2026 through April 30, 2027. Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Any finalist category qualifies. Plan a career in theatre. Complete the joint Thespy finalist scholarship application through EdTA. Check the signed-in prompts for supporting materials. Scholarship finalists interview virtually or at the International Thespian Festival. Festival attendance is optional. Winners are announced during the festival. The foundation does not promise automatic renewal.",
-      "finalRecordHash": "2a04ddf95ca63300dcf84375c0cbd0595fda70c295acc370ee544f71a0a34394"
+      "finalRecordHash": "9b6627c0588f62c5a3683b994624493146884ba6d6abc8362cbbc20655d451bd"
     },
     "R3150": {
       "id": "R3150",
@@ -540084,6 +540200,11 @@
           "url": "https://edta.secure-platform.com/a/solicitations/1679/home",
           "accessedAt": "2026-12-25",
           "method": "Official sponsor or application materials reviewed"
+        },
+        {
+          "url": "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/",
+          "accessedAt": "2026-12-25",
+          "method": "Official sponsor or application materials reviewed"
         }
       ],
       "checks": {
@@ -540092,7 +540213,8 @@
           "note": "Educational Theatre Foundation — Thornton Wilder Playwriting Scholarship",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "value": {
@@ -540100,7 +540222,8 @@
           "note": "One $1,500 award.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "deadline": {
@@ -540108,7 +540231,8 @@
           "note": "December 1, 2026 through April 30, 2027.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "application": {
@@ -540116,15 +540240,17 @@
           "note": "Complete the joint Thespy finalist scholarship application through EdTA. Check the signed-in prompts for supporting materials. Scholarship finalists interview virtually or at the International Thespian Festival.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         },
         "eligibility": {
           "status": "supported",
-          "note": "Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Qualify in the playwriting category. The award recognizes outstanding student playwrights.",
+          "note": "Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Qualify in the playwriting category. The award recognizes outstanding student playwrights. Finalists must be inducted members of an active, chartered Thespian troupe and have a current membership or induction in the competition year.",
           "sourceUrls": [
             "https://foundation.schooltheatre.org/scholarships/thespy-scholarships/",
-            "https://edta.secure-platform.com/a/solicitations/1679/home"
+            "https://edta.secure-platform.com/a/solicitations/1679/home",
+            "https://schooltheatre.org/thespys/rules-and-rubrics/official-rules-2026-27/"
           ]
         }
       },
@@ -540133,7 +540259,7 @@
       ],
       "unresolved": [],
       "publicNote": "Thornton Wilder Playwriting Scholarship. The dedicated Thespy finalist page gives current 2027 dates and supersedes the overview’s general timing. It confirms individual category, interview, annual amount and joint application. Further form prompts require login. One $1,500 award. December 1, 2026 through April 30, 2027. Graduating high school seniors who earned a superior overall rating at their chapter qualifier and qualify for final adjudication in the International Thespian Excellence Awards. Qualify in the playwriting category. The award recognizes outstanding student playwrights. Complete the joint Thespy finalist scholarship application through EdTA. Check the signed-in prompts for supporting materials. Scholarship finalists interview virtually or at the International Thespian Festival. Festival attendance is optional. Winners are announced during the festival. The foundation does not promise automatic renewal.",
-      "finalRecordHash": "fbcfb712e46b5eecf1a064a5866b84cbf4b43c0cccc717212bd4fcadd1c86387"
+      "finalRecordHash": "c640b6c864e0a77bb6f98ce0b8f57149b6b1cdbee410fcf2955189bb7f86580f"
     },
     "R3151": {
       "id": "R3151",

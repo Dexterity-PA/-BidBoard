@@ -23,6 +23,11 @@ describe("college choice", () => {
     expect(schoolUse({ ...examples[0], id: "unreviewed-contest", type: "competition" })).toBe("unknown");
   });
 
+  it("keeps transfer awards with unstated payment rules separate from campus-only awards", () => {
+    expect(schoolUse(catalog.get("C2030")!)).toBe("unknown");
+    expect(schoolUse(catalog.get("C2035")!)).toBe("specific");
+  });
+
   it("separates two funds at the same foundation and recognizes a two-university program", () => {
     expect(examples[0].provider).toBe(examples[1].provider);
     expect(examples.map(schoolUse)).toEqual(["general", "specific", "limited", "unknown"]);

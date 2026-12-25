@@ -243,7 +243,7 @@ export default function CatalogBrowser({
             <option value="">All activities</option>
             {Object.entries(ACTIVITIES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
-          {(field || activity) && <p className="m-muted">Includes sponsor preferences. Check which criteria are required.</p>}
+          {(field || activity) && <p className="m-fine">Includes preferences. Check which criteria are required.</p>}
         </div>
         {topics.length > 0 && <div className="m-filter-group">
           <label className="m-filter-label" htmlFor="topic">Collection</label>
