@@ -1,3 +1,4 @@
+import { admitsInternational, byActivity, byField, byRegion, hasActivity, hasField } from "./interests";
 import { publicPrograms, statewidePrograms } from "./state-programs";
 import { schoolUse } from "./college-use";
 import { coverageHint, LISTINGS, type MeritListing, type MeritType } from "./catalog";
@@ -97,7 +98,7 @@ export const SCHOLARSHIP_TOPICS: ScholarshipTopic[] = [
       "Read the funding details carefully, including covered expenses and any financial-need forms required by the institution.",
       "Confirm the current application route and deadline directly with the provider if its international-student rules are unclear.",
     ],
-    includes: (listing) => listing.tags.includes("international-eligible"),
+    includes: admitsInternational,
   },
   {
     slug: "stem-scholarships",
@@ -434,6 +435,102 @@ export const SCHOLARSHIP_TOPICS: ScholarshipTopic[] = [
       "Check the college credit load, annual GPA and service commitments you must meet to keep funding.",
     ],
     includes: listing => publicPrograms.has(listing.id),
+  },
+  {
+    slug: "scholarships-by-major",
+    title: "Scholarships by major and career",
+    description: "Find undergraduate scholarships by intended major, technical program or career goal. Compare field requirements, application steps and deadlines.",
+    introduction: "Start with the field you want to study. Some awards accept a career plan from a high school senior. Others require a declared major, completed courses or enrollment in a particular program. Use the major or career filter to narrow this list.",
+    guidance: [
+      "Check whether your field is required, preferred or one of several accepted paths.",
+      "Look for department admission deadlines and required credits before starting an essay.",
+      "Ask what happens to future payments if you change majors or transfer.",
+    ],
+    includes: byField,
+  },
+  {
+    slug: "extracurricular-scholarships",
+    title: "Extracurricular scholarships",
+    description: "Find scholarships tied to clubs, sports, music, community service and other activities. Check participation rules, required proof and deadlines.",
+    introduction: "A season on a team, a radio license or a long-running volunteer project can open different scholarship applications. Some sponsors require formal membership. Others consider an activity alongside grades, financial need or service.",
+    guidance: [
+      "Check how long you must have participated and whether your chapter or team must nominate you.",
+      "Save exact dates, hours and one example of your contribution. Ask your adviser to confirm them early.",
+      "Check whether the award requires continued participation in college or a related major.",
+    ],
+    includes: byActivity,
+  },
+  {
+    slug: "regional-scholarships",
+    title: "Regional scholarships across counties and states",
+    description: "Explore scholarships for students in multiple counties or states. Check school districts, service territories and participating colleges before applying.",
+    introduction: "A regional award might follow a utility district, a foundation’s service area or a group of states. Search for your state, then read the boundaries carefully. Only some schools, towns or customers within that area may qualify.",
+    guidance: [
+      "Compare your home address and your school’s address with the sponsor’s list.",
+      "Check whether a parent’s employment, household membership or chapter affiliation matters.",
+      "Confirm where you can enroll. A regional sponsor may let you take an award to a college outside the region.",
+    ],
+    includes: byRegion,
+  },
+  {
+    slug: "international-only-scholarships",
+    title: "Scholarships reserved for international students",
+    description: "Compare college awards specifically for international applicants. Check student status, country restrictions, admission dates and renewal requirements.",
+    introduction: "These sponsors reserve their awards for international applicants. Their definitions vary. Check whether your status, home country, current school and entry term meet the published rules. The broader international collection also includes scholarships open to domestic students.",
+    guidance: [
+      "Check whether the sponsor uses citizenship, visa status or the tuition category assigned by your college.",
+      "Confirm whether transfer students qualify and which admission round controls the scholarship decision.",
+      "Compare tuition after the award with remaining fees, housing and insurance. Check the renewal conditions before planning a second year.",
+    ],
+    includes: listing => listing.tags.includes("international-only"),
+  },
+  {
+    slug: "student-athlete-scholarships",
+    title: "Scholarships for student athletes",
+    description: "Find scholarships that consider high school sports, team participation and athletic service. Compare local eligibility and coach recommendation requirements.",
+    introduction: "Look at awards that recognize what you contributed to a team. Local sponsors may consider sportsmanship, sustained participation or a specific sport. Some ask you to continue playing after high school.",
+    guidance: [
+      "Check the sport, team level and number of seasons required.",
+      "Ask whether a coach must submit a nomination or verify a varsity letter.",
+      "Confirm with the college how outside aid affects your existing award package.",
+    ],
+    includes: listing => hasActivity(listing, "sports"),
+  },
+  {
+    slug: "education-teaching-scholarships",
+    title: "Education and teaching scholarships",
+    description: "Explore scholarships for future teachers. Compare certification programs, subject specialties, student teaching and commitments after graduation.",
+    introduction: "An award for future educators may support a particular grade level, subject or community. Check whether the sponsor accepts an intended education major or expects admission to a teacher preparation program.",
+    guidance: [
+      "Compare the license or credential you plan to pursue with the program rules.",
+      "Check whether the sponsor covers a student teaching semester.",
+      "Read the location, duration and repayment terms of any teaching commitment before accepting.",
+    ],
+    includes: listing => hasField(listing, "education"),
+  },
+  {
+    slug: "computing-scholarships",
+    title: "Computer science and technology scholarships",
+    description: "Browse computer science, information technology, data and cybersecurity awards. Check degree requirements, technical experience and application steps.",
+    introduction: "A computer science department, an engineering school and a technical college may offer similar courses under different degree names. Compare the exact program name and credential with the sponsor’s accepted fields.",
+    guidance: [
+      "Check whether certificates and associate degrees qualify alongside bachelor’s programs.",
+      "If a project is required, identify your contribution and confirm what source files the judges can review.",
+      "Check for required internships, security clearance conditions or work commitments.",
+    ],
+    includes: listing => hasField(listing, "computing"),
+  },
+  {
+    slug: "skilled-trades-scholarships",
+    title: "Skilled trades and construction scholarships",
+    description: "Compare scholarships for skilled trades and technical training. Check eligible certificates, apprenticeships, tools, tuition and enrollment rules.",
+    introduction: "Look for the credential you plan to earn, from a welding certificate to a construction degree. A sponsor may accept a technical college, union apprenticeship or industry training provider. Confirm which route qualifies before you pay a deposit.",
+    guidance: [
+      "Ask your training provider whether its program and start date meet the award rules.",
+      "Check whether tools, safety equipment, exams and required fees are covered.",
+      "Confirm who receives the payment and whether you must provide enrollment or employment records.",
+    ],
+    includes: listing => hasField(listing, "trades"),
   },
   {
     slug: "general-scholarships",

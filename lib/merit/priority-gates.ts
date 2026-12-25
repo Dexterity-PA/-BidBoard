@@ -1,3 +1,4 @@
+import { admitsInternational } from "./interests";
 import { schoolUse } from "./college-use";
 import { formatISODate, type MeritListing } from "./listing";
 import { matchListing, type Profile } from "./match";
@@ -372,8 +373,11 @@ export function priorityGates(row: MeritListing, profile: Profile, stage: Stage,
   }
 
   if (profile.state && row.tags.includes("state:" + profile.state)) result.strengths.push(profile.state + " residency matches");
-  if (profile.citizenship && (row.citizenship === "citizen" || row.citizenship === "citizen-or-pr" ||
-      row.tags.includes("international-only") || row.tags.includes("us-citizen-only"))) {
+  if (profile.citizenship === "international" && admitsInternational(row)) {
+    result.strengths.push("International applicants considered");
+    result.checks.push("Eligible countries, visa or residence status and enrollment rules");
+  } else if (profile.citizenship && (row.citizenship === "citizen" || row.citizenship === "citizen-or-pr" ||
+      row.tags.includes("us-citizen-only"))) {
     result.strengths.push("Citizenship status matches");
   }
   if (profile.gpa !== null && row.minGpa != null && row.gpaScale === "uw" && profile.gpa >= row.minGpa) {

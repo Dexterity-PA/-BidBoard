@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import Planner from "@/app/scholarships/prioritize/Planner";
 import { browseListings } from "@/lib/merit/browse-data";
@@ -25,7 +25,7 @@ it("moves only the award with a usable draft up, remembers its new workload and 
   const view = renderPlan();
   const time = await screen.findByLabelText("Custom minutes");
   expect((time as HTMLInputElement).value).toBe("120");
-  expect(location.hash).toBe("");
+  await waitFor(() => expect(location.hash).toBe(""));
   expect(first()).toBe("O1411");
   fireEvent.click(card("O1412").getByText(/Why this order/));
   fireEvent.click(card("O1412").getByLabelText(/Essay drafts/));

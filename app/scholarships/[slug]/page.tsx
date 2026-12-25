@@ -1,3 +1,4 @@
+import { related } from "@/lib/merit/related";
 import { SCHOOL_USE, schoolUse } from "@/lib/merit/college-use";
 import { formByAward, formPath } from "@/lib/merit/shared-forms";
 import { ArrowUpRight, Folders, ListChecks } from "lucide-react";
@@ -10,7 +11,7 @@ import SaveMeritButton from "@/components/merit/SaveMeritButton";
 import MatchNote from "@/components/merit/MatchNote";
 import DeadlineExport from "@/components/merit/DeadlineExport";
 import TimeEstimate from "@/components/merit/TimeEstimate";
-import { deadlineLabel, deadlineOrder, expiredBeforeDate, listedDeadlineState } from "@/lib/merit/deadline-status";
+import { deadlineLabel, listedDeadlineState } from "@/lib/merit/deadline-status";
 import { SiteFooter, SiteHeader } from "@/components/merit/SiteChrome";
 import { listingDescription, listingTitle, listingStructuredData, pageMetadata, serializeJsonLd } from "@/lib/merit/seo";
 import { getScholarshipTopic, SCHOLARSHIP_TOPICS, TOPIC_BY_TYPE, topicPath } from "@/lib/merit/topics";
@@ -27,7 +28,6 @@ import {
   requirements,
   timelineSteps,
   verificationState,
-  type MeritListing,
 } from "@/lib/merit/catalog";
 
 // Refresh date-sensitive labels without rendering every visit.
@@ -51,21 +51,11 @@ export async function generateMetadata({
   };
 }
 
-/** Up to three related listings: same type, sharing a state or program tag, soonest first. */
-function related(l: MeritListing): MeritListing[] {
-  const today = expiredBeforeDate();
-  const keyTags = l.tags.filter((t) => t.startsWith("state:") || t === "stamps" || t.startsWith("major:"));
-  const pool = LISTINGS.filter(
-    (o) => o.id !== l.id && o.type === l.type && (o.status === "live" || o.status === "mixed-need"),
-  );
-  const score = (o: MeritListing) =>
-    (o.provider === l.provider ? 3 : 0) + keyTags.filter((t) => o.tags.includes(t)).length * 2 + (coverageHint(o) && coverageHint(l) ? 1 : 0);
-  return pool
-    .map((o) => ({ o, s: score(o), order: deadlineOrder(o, today) }))
-    .sort((a, b) => a.order - b.order || b.s - a.s || (a.o.deadlineDate ?? "9999").localeCompare(b.o.deadlineDate ?? "9999"))
-    .slice(0, 3)
-    .map((x) => x.o);
-}
+// An application guide can link to its funds without being counted as one.
+const directoryRoutes = new Map([
+  ["P318", "R3125"], ["P071", "R3000"], ["P043", "R3133"], ["P305", "R3177"],
+  ["P536", "R2400"], ["P164", "R2416"],
+]);
 
 function hostOf(url: string) {
   try {
@@ -91,8 +81,10 @@ export default async function ListingPage({
   const steps = retired ? [] : timelineSteps(l);
   const needs = retired ? [] : requirements(l);
   const more = related(l);
-  const form = retired ? undefined : formByAward.get(l.id);
-  const areas = retired ? [] : STATE_GUIDES.filter(g => stateTags(l).includes(g.code));
+  const routeId = l.status === "directory" ? directoryRoutes.get(l.id) : l.id;
+  const form = retired || !routeId ? undefined : formByAward.get(routeId);
+  const places = stateTags(l);
+  const areas = retired ? [] : STATE_GUIDES.filter(g => places.includes(g.code));
   const collections = retired ? [] : SCHOLARSHIP_TOPICS.filter((entry) => entry.slug !== topic.slug && entry.includes(l));
   const verification = getVerification(l);
   const freshness = verificationState(verification?.checkedAt);
@@ -104,7 +96,8 @@ export default async function ListingPage({
   )}&body=${encodeURIComponent("What looks wrong or out of date?\n\n")}`;
   // Tags already covered by "What you'll need" are not repeated as badges.
   const REQ_TAGS = new Set(["automatic-consideration", "checkbox-opt-in", "separate-application", "honors-application", "nomination", "invitation-only", "recommendations", "essay", "essays", "short-essay", "video", "portfolio", "research-required", "speech", "interview", "finalist-round", "membership", "local-route", "acceptance-required", "fafsa-required", "fee"]);
-  const shownTags = l.tags.filter((t) => TAG_LABEL[t] && !REQ_TAGS.has(t));
+  const shownTags = l.tags.filter((t) => TAG_LABEL[t] && !REQ_TAGS.has(t) &&
+    !(t === "international-eligible" && l.tags.includes("international-only")));
   const statusClass = l.status === "mixed-need" ? "m-badge-need" : "m-badge-dir";
 
   return (

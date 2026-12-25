@@ -1,3 +1,4 @@
+import { admitsInternational, hasActivity, hasField } from "./interests";
 import { schoolUse } from "./college-use";
 import { daysUntil, hasUpcomingListedDate, stateTags } from "./listing";
 import { exportableDate } from "./award-calendar";
@@ -16,6 +17,8 @@ export function filterRows(rows: BrowseListing[], index: Map<string,string>, fil
   const words = searchWords(q);
   const wanted = MATERIAL_OPTIONS.find(option=>option.value===material);
   return rows.filter(l=>{
+    if (filters.field && !hasField(l, filters.field)) return false;
+    if (filters.activity && !hasActivity(l, filters.activity)) return false;
     if (filters.use && schoolUse(l) !== filters.use) return false;
     if (renewable && !l.tags.includes("renewable")) return false;
     if (dated && !exportableDate(l,today)) return false;
@@ -25,7 +28,7 @@ export function filterRows(rows: BrowseListing[], index: Map<string,string>, fil
     if (topic && !l.topics?.includes(topic)) return false;
     if (size && (l.tier ?? 1) < size) return false;
     if (how && !l.tags.includes(how)) return false;
-    if (elig && !l.tags.includes(elig)) return false;
+    if (elig && !(elig === "international-eligible" ? admitsInternational(l) : l.tags.includes(elig))) return false;
     if (state && !stateTags(l).includes(state)) return false;
     if (days) {
       if (!l.deadlineDate || !today) return false;

@@ -1,3 +1,5 @@
+import { admitsInternational, byActivity, byField, byRegion } from "./interests";
+import { statewidePrograms } from "./state-programs";
 import { schoolUse } from "./college-use";
 import { completed, type RecordsById } from "./outcomes";
 import { formByAward } from "./shared-forms";
@@ -20,6 +22,11 @@ export const SCOPES = {
   general: "General scholarships",
   specific: "College-specific scholarships",
   limited: "Limited college choice",
+  statewide: "Statewide awards",
+  regional: "Regional awards",
+  majors: "Major and career awards",
+  activities: "Extracurricular awards",
+  international: "Open to international students",
   scholarship: "Outside scholarships",
   "college-program": "College programs",
   competition: "Competitions",
@@ -152,9 +159,9 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
   const accessible = listedStage && (abroad ? route.worldwide || row.citizenship==="any" : !route.worldwide);
   const use = schoolUse(row);
   const restricted = use === "specific" || use === "limited";
-  const special = restricted || row.type === "college-program" || mismatch || row.tags.some(t=>
+  const special = row.tags.some(t => t === "international-only" || t.startsWith("activity:")) || restricted || row.type === "college-program" || mismatch || row.tags.some(t=>
     ["membership","family-membership","region-restricted","regional","school-restricted","service-obligation","invitation-only","college-restricted","team","nomination"].includes(t));
-  const abroadRule = abroad && !route?.worldwide && row.citizenship!=="any" && !row.tags.includes("international-eligible");
+  const abroadRule = abroad && !route?.worldwide && row.citizenship!=="any" && !admitsInternational(row);
   const lowerGpa = profile.gpa!==null && typeof row.minGpa==="number" && profile.gpa<row.minGpa;
   const otherMajor = profile.field!=="undecided" && row.tags.some(t=>t.startsWith("major:")) && !fieldMatch;
   const localMatch = nearby && !abroad && !restricted && (!special || fieldMatch || (row.tags.includes("state:"+profile.state) && !row.tags.some(t=>["school-restricted","membership","college-restricted","family-membership"].includes(t)))) &&
@@ -207,6 +214,11 @@ export function priorities(rows: BrowseListing[], p: Preferences, today:string, 
   const ids = new Set(p.ids);
   const results = rows.filter(row => {
     if (p.scope === "list") return ids.has(row.id);
+    if (p.scope === "statewide") return statewidePrograms.has(row.id);
+    if (p.scope === "regional") return byRegion(row);
+    if (p.scope === "majors") return byField(row);
+    if (p.scope === "activities") return byActivity(row);
+    if (p.scope === "international") return admitsInternational(row);
     if (p.scope === "explore") return row.type !== "college-program";
     if (p.scope === "general" || p.scope === "specific" || p.scope === "limited") return schoolUse(row) === p.scope;
     return p.scope === "all" || p.scope === row.type;
