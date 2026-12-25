@@ -1,3 +1,4 @@
+import { formByAward, formPath } from "@/lib/merit/shared-forms";
 import { ArrowUpRight, Folders, ListChecks } from "lucide-react";
 import { STATE_GUIDES } from "@/lib/merit/local-guides";
 import type { Metadata } from "next";
@@ -88,6 +89,7 @@ export default async function ListingPage({
   const steps = retired ? [] : timelineSteps(l);
   const needs = retired ? [] : requirements(l);
   const more = related(l);
+  const form = retired ? undefined : formByAward.get(l.id);
   const areas = retired ? [] : STATE_GUIDES.filter(g => stateTags(l).includes(g.code));
   const collections = retired ? [] : SCHOLARSHIP_TOPICS.filter((entry) => entry.slug !== topic.slug && entry.includes(l));
   const verification = getVerification(l);
@@ -232,6 +234,12 @@ export default async function ListingPage({
                 </div>
               </dl>
 
+              {form && <p className="m-notice">
+                {form.mode === "single" ? "One submission covers several awards." : "This application has shared steps. Check each award for extra work."}{" "}
+                <Link className="lp-inline-link" prefetch={false} href={formPath(form.provider)}>
+                  Compare all {form.ids.length} awards
+                </Link>
+              </p>}
               <TimeEstimate
                 listing={l}
                 deadlineState={deadlineState === "listed" && !deadlineConfirmed ? "unconfirmed" : deadlineState}

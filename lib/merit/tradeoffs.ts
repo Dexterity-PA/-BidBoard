@@ -119,6 +119,7 @@ export function tradeoff(a: Decision, b: Decision, minutes: number, goal: Prefer
       const advantage = first + " leads by " + delta + (delta === 1 ? " point." : " points.");
       switch (strongest) {
         case "Fee": return advantage + " Check the fee and any waivers for " + second + ".";
+        case "School or county mentioned": return advantage + " The eligibility text mentions your school or county.";
         case "Profile and prepared materials":
           return advantage + (preparedTask(lead, other)
             ? " Materials you already have affect the order." : " Your profile and preparation favor " + first + ".");

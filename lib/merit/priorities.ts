@@ -1,4 +1,6 @@
-import type { RecordsById } from "./outcomes";
+import { completed, type RecordsById } from "./outcomes";
+import { formByAward } from "./shared-forms";
+import { mentionsPlace } from "./local-interest";
 import { incompatible, finishFirst, hasExclusiveEntry } from "./priority-portfolio";
 import { exportableDate } from "./award-calendar";
 import { daysUntil, stateTags } from "./listing";
@@ -14,7 +16,7 @@ import specialChecks from "@/data/merit/priority-checks.json";
 export const GOALS = { balanced: "Balance time and award", quick: "Least work first", value: "Larger awards first", soon: "Nearest dates first" };
 export const SCOPES = { explore:"Scholarships and contests", scholarship: "Outside scholarships", "college-program": "College programs", competition: "Competitions", all: "Full catalogue", list: "My shortlist" };
 export type Preferences = {
-  profile: Profile; stage: Stage; ready: ReadyItem[]; minutes: number;
+  place?: string; profile: Profile; stage: Stage; ready: ReadyItem[]; minutes: number;
   scope: keyof typeof SCOPES; goal: keyof typeof GOALS; ids: string[];
   finishMore?:boolean; useHistory?:boolean; avoidFees?:boolean; avoidLetters?:boolean;
   byAward?: Record<string, Partial<Record<ReadyItem,boolean>>>;
@@ -60,7 +62,16 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
   const { profile, stage, minutes } = p;
   const ready=readyFor(row.id,p);
   const gate = priorityGates(row, profile, stage, today);
-  const { stop, hold } = barriers(row,today);
+  const { stop, hold: verificationHold } = barriers(row,today);
+  const form = formByAward.get(row.id);
+  const loggedForm = p.useHistory && log && form?.mode === "single" &&
+    form.ids.some(id => id !== row.id && log[id] && completed(log[id]));
+  // A submission for a sibling award is a reason to check coverage.
+  // Never infer that this particular award has been submitted or won.
+  const checkSubmission = !!loggedForm && !verificationHold && !stop && !p.confirmed.includes(row.id);
+  const hold = verificationHold || (checkSubmission
+    ? "Your time log shows this form was submitted for another award. Check that you selected this fund before starting again."
+    : undefined);
   const left = row.deadlineDate ? daysUntil(row.deadlineDate, today) : null;
   const effort = estimateEffort(row, ready);
   const reward = rewardSignal(row, !hold && !stop);
@@ -105,6 +116,7 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
     (profile.field==="math" && row.tags.includes("major:mathematics")) ||
     (profile.field==="arts" && row.tags.includes("major:art"))
   );
+  const namedPlace = !mismatch && !conflict && mentionsPlace(row.eligibility, p.place);
   const fit = (fieldMatch?4:0) + (nearby ? 4 : mismatch ? -6 : 0) + Math.min(3,aligned) + (hasMaterial ? 1 : 0);
   const benefit = reward.band * 2;
   const risk = confirmed ? 0 : Math.min(4,questions.length - (specific.has(row.id)?1:0)) + Math.min(2,effort.dependencies.length);
@@ -114,6 +126,7 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
     { label:"Approaching date", points:urgency },
     { label:"Published award band", points:benefit },
     { label:"Profile and prepared materials", points:fit },
+    { label:"School or county mentioned", points:namedPlace ? 4 : 0 },
     { label:"Checks and dependencies", points:-risk },
     { label:"Extra project work", points:extraWork ? -4 : 0 },
     { label:"Fee", points:row.tags.includes("fee") ? -3 : 0 },
@@ -134,7 +147,7 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
   const localMatch = nearby && !abroad && (!special || fieldMatch || (row.tags.includes("state:"+profile.state) && !row.tags.some(t=>["school-restricted","membership","college-restricted","family-membership"].includes(t)))) &&
     (stage==="any" || gate.strengths.some(s=>/seniors|undergraduate|transfer route|graduate students/i.test(s)));
   const reach = confirmed || p.scope==="list" ? 0 :
-    abroadRule ? 4 : lowerGpa || otherMajor ? 3 : p.scope==="all" && row.type==="college-program" ? 2 :
+    abroadRule ? 4 : lowerGpa || otherMajor ? 3 : namedPlace ? 0 : p.scope==="all" && row.type==="college-program" ? 2 :
     accessible || localMatch || (fieldMatch && !special) ? 0 :
     mismatch || (route && !listedStage) ? 3 : special ? 2 : 1;
   const order = [
@@ -146,6 +159,7 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
     abroadRule ? "Check residence and citizenship requirements." :
     lowerGpa ? "Your GPA is below a stated minimum. Check the scale." :
     otherMajor ? "Check whether your field is accepted." :
+    namedPlace ? "The eligibility text mentions your school or county. Check the exact rule." :
     accessible ? "The published student group fits this search. Check any extra conditions." :
     localMatch ? "Listed for your state. Check the school or district." :
     fieldMatch ? "Your field is listed." :
@@ -158,13 +172,14 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
     ...(route && listedStage && !hold && !conflict ? [route.reason] : []),
     ...(confirmed ? ["You checked the rules and timing."] : []),
     ...(fieldMatch?["A related field is listed. Verify your specific program."]:[]),
-    ...(nearby ? ["Listed for " + profile.state + ". Check local restrictions."] : []),
+    ...(namedPlace ? ["Your school or county appears in the eligibility rules. Check the exact restriction."] : []),
+    ...(nearby && !namedPlace ? ["Listed for " + profile.state + ". Check local restrictions."] : []),
     ...(mismatch ? ["Another region is listed. Check any exceptions."] : []),
     ...(hasMaterial ? ["Uses material you have ready."] : []),
     ...(urgency >= 3 && remaining >= 0 ? [remaining === 0 ? "Check today’s cutoff." : "Only " + remaining + (remaining === 1 ? " day" : " days") + " to the listed date."] : []),
     timeReason,
   ];
-  return {row,gate,effort,reward,factors,sortNote,override,cost,confirmed,skipped,conflict,hold,questions,lane,reach,extraWork,needsLetter,order,why,fits,left};
+  return {row,gate,effort,reward,factors,sortNote,override,cost,confirmed,skipped,conflict,hold,questions,lane,reach,extraWork,needsLetter,order,why,fits,left,namedPlace,checkSubmission};
 }
 
 export type Decision = ReturnType<typeof evaluate>;

@@ -7,6 +7,12 @@ describe("award summaries", () => {
     expect(maxDollarsFromValue("Winning teams receive $12,000, $8,000 or $4,500.")).toBe(12000);
   });
 
+  it("does not use a previous award as a current maximum", () => {
+    expect(maxDollarsFromValue("Amount varies with funding. ETCF reports a prior $1,000 award.")).toBe(0);
+    expect(maxDollarsFromValue("This year awards are $800. Last year the award was $1,200.")).toBe(800);
+    expect(maxDollarsFromValue("Previous recipients may reapply for $1,500.")).toBe(1500);
+  });
+
   it("keeps partial and variable coverage distinct from fixed full coverage", () => {
     expect(coverageFromValue("Awards range from $4,000 per year to full cost of attendance.")).toBe("Up to full cost");
     expect(coverageFromValue("Full tuition or half tuition, depending on the named award.")).toBe("Up to full tuition");

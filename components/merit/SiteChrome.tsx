@@ -44,6 +44,7 @@ const links = {
     ["/scholarships", "Browse all awards"],
     ["/scholarships/by-state", "By state"],
     ["/scholarships/providers", "Providers A–Z"],
+    ["/scholarships/shared-applications", "Shared applications"],
     ["/scholarships/updates", "Recently checked"],
     ["/scholarships/directory", "Full directory"],
   ],

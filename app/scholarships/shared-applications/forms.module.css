@@ -1,0 +1,51 @@
+.wrap { max-width: 1080px; overflow-wrap: anywhere; }
+.head { margin: 32px 0; max-width: 815px; }
+.head h1 { font: 450 clamp(34px, 4vw, 52px)/1.08 var(--m-serif); color: var(--m-pine); letter-spacing: -.03em; text-wrap: balance; }
+.head p { color: var(--m-muted); line-height: 1.55; margin: 12px 0; font-size: 17px; max-width: 69ch; }
+.controls, .bar, .controls label, .award label { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.controls input[type=search], .controls select { padding: 11px 14px; min-width: 0; font-size: 16px; min-height: 47px; color: var(--m-ink); border: 1px solid var(--m-rule-strong); border-radius: var(--m-control); background: var(--m-bg); }
+.controls input[type=search] { flex: 1 1 300px; }
+.wrap input[type=checkbox] { width: 18px; height: 18px; flex: none; accent-color: var(--m-green); }
+.controls label, .award label { font-size: 15px; gap: 9px; cursor: pointer; min-height: 42px; }
+.bar { font-size: 14px; color: var(--m-muted); min-height: 58px; padding: 10px 0; border-bottom: 1px solid var(--m-rule-strong); background: var(--m-bg); }
+.bar [role=status] { margin-right: auto; color: var(--m-ink); font-weight: 550; }
+.bar button, .empty button, .bar a:not(:global(.m-btn)) { color: var(--m-green); text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; }
+.empty { padding: 24px 0; }
+.list { padding: 0; margin: 0; list-style: none; }
+.route, .award { display: grid; grid-template-columns: 148px 1fr auto; align-items: center; gap: 8px 22px; padding: 21px 0; border-bottom: 1px solid var(--m-rule); }
+.route { color: var(--m-ink); text-decoration: none; }
+.route:hover .provider, .award h2 a:hover { color: var(--m-green); text-decoration: underline; text-underline-offset: 3px; }
+.date, .total, .award label { font-size: 14px; font-variant-numeric: tabular-nums; }
+.provider, .award h2 { font-weight: 580; letter-spacing: -.02em; font-size: 19px; line-height: 1.3; }
+.provider small, .date small { display: block; font-size: 14px; line-height: 1.45; color: var(--m-muted); font-weight: 400; margin-top: 4px; letter-spacing: 0; }
+.total, .award h2 a, .award summary { color: var(--m-green); font-weight: 550; }
+.total span { padding-left: 8px; }
+.award { align-items: start; grid-template-columns: 148px 1fr; padding: 26px 0; }
+.award label { margin-top: -9px; }
+.award article { padding-right: min(5vw, 60px); }
+.award strong, .award p { font-size: 15px; line-height: 1.55; margin-top: 8px; display: block; }
+.award strong { font-weight: 550; }
+.award p { color: var(--m-muted); }
+.award summary { cursor: pointer; font-size: 14px; padding-top: 12px; }
+@media (min-height: 540px) {
+  .selection { position: sticky; z-index: 2; top: 75px; }
+  .award { scroll-margin-top: 198px; }
+}
+@media (max-width: 700px) {
+  .head { margin: 24px 0; }
+  .head p { font-size: 16px; }
+  .bar { gap: 4px 14px; font-size: 13px; }
+  .controls { gap: 6px 14px; }
+  .controls input[type=search] { flex-basis: 100%; }
+  .controls select { flex: 1 1 135px; }
+  .route { grid-template-columns: 1fr auto; gap: 6px; }
+  .provider { grid-column: 1/-1; grid-row: 2; }
+  .date small { display: inline; }
+  .award { display: block; padding: 16px 0 22px; }
+  .award article { padding: 0; }
+  .award label { margin: 0; }
+  .selection { top: 64px; }
+  .selection [role=status] { flex-basis: 100%; }
+  .selection a:last-child { margin-left: auto; }
+}
+@media print { .controls, .selection, .award input { display: none; } }

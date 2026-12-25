@@ -8,6 +8,8 @@ const monthDay = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric
 // Some form administrators collect applications for separately named donors.
 // Require both the official source in each review and explicit form evidence.
 const externalDonors = new Map<string, { host: string; evidence: RegExp }>([
+  ["The Community Foundation of Shelby County — Skilled Training Scholarships", { host: "commfoun.com", evidence: /Choose Skilled Training Scholarships/i }],
+  ["Delaware Community Foundation — Trades and Certifications", { host: "delcf.org", evidence: /Trades Degrees\/Certifications/i }],
   ["Vermont Student Assistance Corporation", { host: "www.vsac.org", evidence: /Unified Scholarship Application in MyVSAC/ }],
   ["National Corn Growers Association", { host: "ncga.formstack.com", evidence: /NCGA(?:’s)? (?:scholarship )?form/i }],
   ["Greater Northwest Kansas Community Foundation", { host: "gnwkcf.org", evidence: /intake/i }],
@@ -39,6 +41,10 @@ describe("shared scholarship applications", () => {
       expect(group.ids).toEqual(["O3006", "O3007"]);
       expect(group.mode).toBe("single");
       expect(group.source).toBe("https://www.mwrailshippers.com/scholarships/scholarship-application/");
+    } else if (group.provider === "Community Foundation of South Lake") {
+      expect(group.ids).toEqual(["O4111", "O4112"]);
+      expect(group.mode).toBe("single");
+      expect(new URL(group.source).searchParams.get("form")).toBe("1870410");
     } else {
       expect(group.ids.length).toBeGreaterThanOrEqual(3);
     }
@@ -86,7 +92,7 @@ describe("shared scholarship applications", () => {
     expect(route.ids.toSorted()).toEqual(coded.map(r => r.id).toSorted());
     const codes = coded.map(r => r.apply.match(/^Select (\S+) on the Unified Scholarship Application/)?.[1]);
     expect(codes).not.toContain(undefined);
-    expect(new Set(codes).size).toBe(50);
+    expect(new Set(codes).size).toBe(65);
     expect(route.ids).not.toContain("S118");
     expect(route.mode).toBe("shared");
     expect(route.step).toMatch(/extra documents or essays/);

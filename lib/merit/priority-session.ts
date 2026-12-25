@@ -32,6 +32,7 @@ export function restorePlan(raw:string|null, hash:string, available: ReadonlySet
       }));
       p={
         ...(data.revision===revision && Object.keys(byAward).length?{byAward}:{}),
+        ...(typeof saved.place==="string" && saved.place.trim()?{place:saved.place.trim().slice(0,80)}:{}),
         ...(saved.finishMore===true?{finishMore:true}:{}),
         ...(saved.useHistory===true?{useHistory:true}:{}),
         ...(saved.avoidFees===true?{avoidFees:true}:{}),
