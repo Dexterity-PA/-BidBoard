@@ -1,3 +1,4 @@
+import { SCHOOL_USE, schoolUse } from "@/lib/merit/college-use";
 import { formByAward, formPath } from "@/lib/merit/shared-forms";
 import { ArrowUpRight, Folders, ListChecks } from "lucide-react";
 import { STATE_GUIDES } from "@/lib/merit/local-guides";
@@ -83,6 +84,7 @@ export default async function ListingPage({
   const l = getDetailListing(slug);
   if (!l) notFound();
 
+  const use = schoolUse(l);
   const retired = l.status === "excluded";
   const topic = getScholarshipTopic(TOPIC_BY_TYPE[l.type])!;
   const hint = retired ? null : coverageHint(l);
@@ -214,6 +216,17 @@ export default async function ListingPage({
                   <dt>{retired ? "Former award" : "Award"}</dt>
                   <dd>{l.value}</dd>
                 </div>
+                {!retired && (l.type !== "competition" || use !== "unknown") && l.status !== "directory" && (
+                  <div className="m-fact">
+                    <dt>Where you can use it</dt>
+                    <dd>
+                      <strong>{SCHOOL_USE[use].badge}</strong>
+                      <p>{SCHOOL_USE[use].detail}</p>
+                      {use !== "unknown" && <Link prefetch={false} className="m-arrow-link"
+                        href={"/scholarships?use=" + use + "&need=1"}>{use === "general" ? "More general scholarships" : use === "specific" ? "More college-specific awards" : "More awards with school restrictions"}</Link>}
+                    </dd>
+                  </div>
+                )}
                 <div className="m-fact">
                   <dt>{retired ? "Program dates" : steps.length ? "Timeline" : "Deadline"}</dt>
                   <dd>

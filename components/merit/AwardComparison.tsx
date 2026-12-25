@@ -1,5 +1,6 @@
 "use client";
 
+import { SCHOOL_USE, schoolUse } from "@/lib/merit/college-use";
 import Link from "next/link";
 import { createContext, memo, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { formatISODate, requirements, TYPE_LABEL, type MeritListing } from "@/lib/merit/listing";
@@ -208,6 +209,10 @@ export function AwardComparisonTray() {
               <span className={styles.type}>{TYPE_LABEL[listing.type]}</span>
             </th>)}</tr></thead>
             <tbody>
+              <tr><th scope="row">Where you can use it</th>{selected.map(listing => {
+                const choice = SCHOOL_USE[schoolUse(listing)];
+                return <td key={listing.id}><strong>{choice.badge}</strong><p>{choice.detail}</p></td>;
+              })}</tr>
               <tr><th scope="row">Award amount</th>{selected.map((listing) => <td key={listing.id}>{listing.value.trim() || "Amount not confirmed"}</td>)}</tr>
               <tr><th scope="row">Deadline</th>{selected.map((listing) => <td key={listing.id}>
                 {listing.deadlineDate ? <time dateTime={listing.deadlineDate} className={styles.date}>{formatISODate(listing.deadlineDate)}</time> : <strong className={styles.date}>Exact date not confirmed</strong>}

@@ -1,3 +1,4 @@
+import { STATE_PROGRAMS } from "./state-programs";
 import { LISTINGS, stateTags, type MeritListing } from "./catalog";
 import { STATES } from "./match";
 import { deadlineOrder, expiredBeforeDate } from "./deadline-status";
@@ -65,6 +66,49 @@ const NOTES: [string, string, string, string, string][] = [
     "At Valley City State, AgCountry is for upperclass business students concentrating in agribusiness. The Kautzmann award is for elementary education seniors. Ask your department to confirm your class standing for the award year."],
   ["WI", "O2391", "O2393", "Should you check your team or your school?",
     "The Kabanica award checks Wisconsin Youth Soccer Association membership for the season. Eau Claire Energy Cooperative lists specific participating schools and a technical college route. Confirm the organization your family or team belongs to before applying."],
+  // Additional state comparisons
+  ["AK", "S026", "S9206", "Does class standing change the plan?",
+    "The Alaska Performance Scholarship uses required coursework plus a qualifying GPA or test score. The UA Scholars Award starts with your school’s junior class ranking and works only within the University of Alaska system. Ask about designation before senior fall and track the university admission deadline separately from the APS filing deadline."],
+  ["AR", "S017", "S018", "Should I wait for a higher test score before applying in Arkansas?",
+    "The Arkansas Academic Challenge Scholarship has several qualifying routes, including a Diploma of Merit. The Governor’s Distinguished Scholarship requires a 3.5 GPA and a 32 ACT or 1410 SAT. If you earn a qualifying score after applying in SAMS, submit a new application before the earlier Distinguished deadline."],
+  ["CT", "S8808", "O1059", "Who needs to submit my Connecticut essay?",
+    "For the Quintin Johnstone Statewide High School Essay Contest, arrange a school sponsor or homeschool parent before you draft. Leave identifying details out of the essay. The Hill-Stead Student Essay Prize lets students in grades 10 through 12 enter directly and asks for identifying information alongside an interpretation of a listed artwork."],
+  ["DC", "S9203", "S9204", "Do you need a partner college match?",
+    "The DC CAP University Partner Scholars Program requires separate college applications and funds only your matched partner. The Educational Recognition Award gives eligible women a wider choice, including trade schools. Ask your counselor to verify your class standing and send the recommendation form to two people before the January deadline."],
+  ["DE", "S9200", "S9201", "Will your award follow you out of Delaware?",
+    "The Charles L. Hebner Memorial Scholarship can travel to an accredited college outside Delaware. The Career-Based Scholarship requires an eligible major at a Delaware college and a FAFSA. If you are comparing offers, check the exact business concentration and campus before you include workforce funding in your budget."],
+  ["HI", "S8106", "O2714", "How do business plans and service experience affect your options?",
+    "The Fukunaga Scholarship asks for a business career plan tied to Hawaiʻi or the Pacific Islands and a FAFSA summary. The HMSA Kaimana Scholarship Program looks for school involvement and service. If you graduate in 2027 and qualify for both, request your two Kaimana letters while preparing Fukunaga materials."],
+  ["LA", "S010", "S011", "How does a higher ACT score change my TOPS options?",
+    "For the standard school route, TOPS Honors and TOPS Excellence both require a 3.50 core GPA. Honors uses an ACT score of 27 while Excellence requires 31. Check your highest qualifying single test and ask your counselor to verify the 19 core units before you count on either award."],
+  ["MA", "S027", "S8701", "Can I use two MCAS awards at once?",
+    "The John and Abigail Adams Scholarship uses your first MCAS attempts and district ranking. The Stanley Z. Koplik Certificate of Mastery also requires accomplishments in two subjects. Ask the school coordinator to verify your records and request the Koplik application early. You can earn both honors but use only one tuition credit."],
+  ["ME", "S109", "S8710", "Which Maine scholarship asks for four references?",
+    "Clyde Russell requires four letters covering different parts of your record. The Mitchell Scholarship asks for one recommendation and the financial aid offer from your first-choice college. Request the Russell letters early, then mark the separate Mitchell dates for your application and financial aid letter."],
+  ["MN", "S8526", "O1164", "Does your campus or your membership determine where to apply?",
+    "Ask each prospective college whether it funds the Minnesota Academic Excellence Scholarship in your strongest subject and when it accepts applications. For the Minnesota Corn College Scholarship, check your Minnesota Corn Growers Association membership and prepare to explain your agricultural career plans before the January 10 deadline."],
+  ["MT", "S025", "S8200", "Which Montana application needs test scores?",
+    "The MUS Honor Scholarship uses class ranking and ACT or SAT results to award tuition waivers. The Montana STEM/Healthcare Scholarship checks math and science coursework and requires an approved major. If you qualify for both, ask your counselor for both certifications and upload your campus acceptance with each application."],
+  ["NE", "S8410", "S8411", "Which college choices keep these awards available?",
+    "The Susan T. Buffett Scholarship requires a listed Nebraska public college and a Student Aid Index below 10,000. The Loren Eiseley Memorial Scholarship accepts evidence of admission to an accredited college or university. If your shortlist includes private colleges, save your acceptance letter and start reading Eiseley’s essays."],
+  ["NH", "S8720", "S8721", "Does a New Hampshire high school establish eligibility?",
+    "The Impact of a School Counselor Scholarship asks for a New Hampshire high school and proof of postsecondary enrollment. The Governor’s Scholarship also tests residency and Pell eligibility. Ask campus financial aid how it verifies residency before relying on the higher New Hampshire Scholar amount."],
+  ["NJ", "S031", "S8800", "Should I use my high school rank or my college transcript?",
+    "NJ STARS starts with your exact high school rank and a degree at your home county college. NJ STARS II checks your associate degree GPA and family income when you transfer. Ask the four-year school whether it participates in TAG and send your final transcript after admission."],
+  ["NM", "S8306", "S019", "When do your grades start to count?",
+    "New Mexico Scholars looks at high school rank or entrance scores and family income. The Legislative Lottery Scholarship depends on college credits and grades. Before registering, ask your financial aid office which courses count and whether you qualify for tuition support during your first semester."],
+  ["NV", "S013", "S9208", "Which steps are your responsibility?",
+    "For the Governor Guinn Millennium Scholarship, traditional Nevada high schools report eligible graduates, who must then acknowledge the award. The David and Laura Miceli Nevada Scholarship requires a separate DAR application. Gather signed service records early and check that at least 40 volunteer hours fall within the year before you submit."],
+  ["OR", "O1002", "O1003", "Which Ford application matches your transfer plans?",
+    "Ford Transfer Scholars Program applicants must be under 25 and ready to transfer from community college to a four-year program in the fall. The Ford Opportunity Scholars Program also serves parents of any age and adults 25 or older. Check your age on March 1 and choose one Ford application."],
+  ["RI", "S8730", "S8731", "Do I have to be applying to college already?",
+    "Transform RI invites Rhode Island residents from all four years of high school to propose a project. The Environmental Studies Scholarship requires a Rhode Island resident already applying to, accepted by or enrolled in college. For the environmental award, arrange separate submissions from a parent and a reference."],
+  ["SD", "S8404", "S023", "Can you receive both scholarships if you graduate early?",
+    "Jump Start can pay $1,500 if you finish public high school in three years or less. The South Dakota Opportunity Scholarship has separate test and coursework routes. Ask your counselor to check both before scheduling senior classes, since even part of a fourth year rules out Jump Start."],
+  ["WV", "S014", "S9103", "Does a science major qualify me for both West Virginia programs?",
+    "Apply for the PROMISE Scholarship and file the FAFSA by March 1 even if you plan to retest. The WV STEM Scholarship has a separate application and requires qualifying work in West Virginia. Check the occupation list before accepting funding because a biology degree can qualify while a health care job cannot."],
+  ["WY", "S024", "S8206", "Can I use a Wyoming award outside the state?",
+    "The Hathaway Scholarship requires an eligible Wyoming college and uses academic tiers. The Wanna Ride Scholarship accepts training outside Wyoming if you can explain a real connection to the state. For an apprenticeship, ask your employer for a letter and line up two adult references outside your family."],
 ];
 
 export const STATE_GUIDES = NOTES.sort(([a],[b])=>a.localeCompare(b,"en")).map(([code, a, b, heading, intro]) => {
@@ -74,8 +118,9 @@ export const STATE_GUIDES = NOTES.sort(([a],[b])=>a.localeCompare(b,"en")).map((
   const awards = LISTINGS.filter(l => stateTags(l).includes(code));
   const examples = awards.filter(l => l.id === a || l.id === b);
   const title = name + " scholarships";
-  const description = "Compare " + name + " scholarship deadlines, award amounts and location rules. " + heading;
-  return { code, name, slug, path, awards, examples, heading, intro, title, description };
+  const programs = STATE_PROGRAMS.get(code)!;
+  const description = "Compare " + name + " statewide and local scholarships, deadlines and award amounts. " + heading;
+  return { code, name, slug, path, awards, examples, heading, intro, title, description, programs };
 });
 export function stateGuide(slug: string) {
   return STATE_GUIDES.find(g => g.slug === slug);

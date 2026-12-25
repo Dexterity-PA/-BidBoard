@@ -1,3 +1,4 @@
+import { schoolUse } from "./college-use";
 import { completed, type RecordsById } from "./outcomes";
 import { formByAward } from "./shared-forms";
 import { mentionsPlace } from "./local-interest";
@@ -14,7 +15,17 @@ import broadRoutes from "@/data/merit/priority-routes.json";
 import specialChecks from "@/data/merit/priority-checks.json";
 
 export const GOALS = { balanced: "Balance time and award", quick: "Least work first", value: "Larger awards first", soon: "Nearest dates first" };
-export const SCOPES = { explore:"Scholarships and contests", scholarship: "Outside scholarships", "college-program": "College programs", competition: "Competitions", all: "Full catalogue", list: "My shortlist" };
+export const SCOPES = {
+  explore: "Scholarships and contests",
+  general: "General scholarships",
+  specific: "College-specific scholarships",
+  limited: "Limited college choice",
+  scholarship: "Outside scholarships",
+  "college-program": "College programs",
+  competition: "Competitions",
+  all: "Full catalogue",
+  list: "My shortlist",
+};
 export type Preferences = {
   place?: string; profile: Profile; stage: Stage; ready: ReadyItem[]; minutes: number;
   scope: keyof typeof SCOPES; goal: keyof typeof GOALS; ids: string[];
@@ -139,12 +150,14 @@ export function evaluate(row: BrowseListing, p: Preferences, today:string, log?:
   const listedStage = route && (stage === "any" || route.stages.includes(stage) ||
     (stage==="transfer" && route.stages.includes("college")));
   const accessible = listedStage && (abroad ? route.worldwide || row.citizenship==="any" : !route.worldwide);
-  const special = row.type === "college-program" || mismatch || row.tags.some(t=>
+  const use = schoolUse(row);
+  const restricted = use === "specific" || use === "limited";
+  const special = restricted || row.type === "college-program" || mismatch || row.tags.some(t=>
     ["membership","family-membership","region-restricted","regional","school-restricted","service-obligation","invitation-only","college-restricted","team","nomination"].includes(t));
   const abroadRule = abroad && !route?.worldwide && row.citizenship!=="any" && !row.tags.includes("international-eligible");
   const lowerGpa = profile.gpa!==null && typeof row.minGpa==="number" && profile.gpa<row.minGpa;
   const otherMajor = profile.field!=="undecided" && row.tags.some(t=>t.startsWith("major:")) && !fieldMatch;
-  const localMatch = nearby && !abroad && (!special || fieldMatch || (row.tags.includes("state:"+profile.state) && !row.tags.some(t=>["school-restricted","membership","college-restricted","family-membership"].includes(t)))) &&
+  const localMatch = nearby && !abroad && !restricted && (!special || fieldMatch || (row.tags.includes("state:"+profile.state) && !row.tags.some(t=>["school-restricted","membership","college-restricted","family-membership"].includes(t)))) &&
     (stage==="any" || gate.strengths.some(s=>/seniors|undergraduate|transfer route|graduate students/i.test(s)));
   const reach = confirmed || p.scope==="list" ? 0 :
     abroadRule ? 4 : lowerGpa || otherMajor ? 3 : namedPlace ? 0 : p.scope==="all" && row.type==="college-program" ? 2 :
@@ -192,7 +205,12 @@ export function compareDecisions(a: Decision, b: Decision) {
 
 export function priorities(rows: BrowseListing[], p: Preferences, today:string, log?:RecordsById) {
   const ids = new Set(p.ids);
-  const results = rows.filter(row=>p.scope==="list" ? ids.has(row.id) : p.scope==="all" || (p.scope==="explore" && row.type!=="college-program") || p.scope===row.type)
+  const results = rows.filter(row => {
+    if (p.scope === "list") return ids.has(row.id);
+    if (p.scope === "explore") return row.type !== "college-program";
+    if (p.scope === "general" || p.scope === "specific" || p.scope === "limited") return schoolUse(row) === p.scope;
+    return p.scope === "all" || p.scope === row.type;
+  })
     .map(row=>evaluate(row,p,today,log)).sort(compareDecisions);
   return {
     start: results.filter(r=>r.lane==="start"),

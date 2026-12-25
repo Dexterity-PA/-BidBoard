@@ -37,8 +37,12 @@
   text-wrap: pretty;
 }
 .intro :global(.lp-search) { max-width: 504px; margin-top: 27px; }
+.schoolLinks { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; font-size: 14px; color: var(--m-green); font-weight: 550; }
+.schoolLinks a { display: flex; align-items: center; min-height: 38px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #bfc8bc; }
+.schoolLinks a:hover { text-decoration-color: currentColor; }
+@media (max-width: 480px) { .schoolLinks { font-size: 13px; gap: 0 12px; } }
 .budget, .budget h2, .durations { display: flex; align-items: center; }
-.budget { gap: 22px; margin-top: 13px; font-size: 14px; }
+.budget { gap: 22px; margin-top: 4px; font-size: 14px; }
 .budget h2 { gap: 7px; color: #43584e; }
 .durations { color: var(--m-green); font-weight: 550; }
 .durations a { display: flex; min-height: 44px; align-items: center; }

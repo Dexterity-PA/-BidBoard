@@ -1,0 +1,1216 @@
+[
+  {
+    "code": "AK",
+    "agency": "Alaska Commission on Postsecondary Education",
+    "url": "https://acpe.alaska.gov/Funding-Solutions/Alaska-Performance-Scholarship",
+    "tip": "Use the APS course checklist with your counselor to check the curriculum first. Compare your GPA and test scores for the highest qualifying tier, then verify that your college or training provider participates.",
+    "public": [
+      "S026",
+      "S9206"
+    ],
+    "independent": [
+      "O873",
+      "S9207"
+    ]
+  },
+  {
+    "code": "AL",
+    "agency": "Alabama Commission on Higher Education",
+    "url": "https://sp.ache.edu/student-financial-aid/",
+    "tip": "Check the Commission’s financial aid programs after filing the FAFSA. CollegeCounts has a separate application through the State Treasurer, so review that deadline as well.",
+    "public": [
+      "S9018"
+    ],
+    "independent": [
+      "S9000",
+      "S9001",
+      "S9012"
+    ]
+  },
+  {
+    "code": "AR",
+    "agency": "Arkansas Division of Higher Education",
+    "url": "https://sams.adhe.edu/Scholarship/",
+    "tip": "Use the state scholarship list to compare the two Governor’s Scholars programs. Check how your school reports your diploma and whether you need a new SAMS application after a higher test score.",
+    "public": [
+      "S017",
+      "S018",
+      "S9100",
+      "S9101"
+    ],
+    "independent": [
+      "S9119",
+      "S9120",
+      "S9121",
+      "S9122",
+      "S9123",
+      "S9124",
+      "S9125",
+      "S9126",
+      "S9127",
+      "S9128",
+      "S9129",
+      "S9130",
+      "S9131",
+      "S9132",
+      "S9133",
+      "S9134",
+      "S9135",
+      "S9136",
+      "S9137",
+      "S9138",
+      "S9139",
+      "S9140"
+    ]
+  },
+  {
+    "code": "AZ",
+    "agency": "Arizona Board of Regents",
+    "url": "https://azregents.edu/arizona-promise-program/",
+    "tip": "Check the Promise page for the three universities and Pell requirement. Use the College Ready AZ link to compare priority filing with each university’s admission and verification deadlines.",
+    "public": [
+      "S8305"
+    ],
+    "independent": [
+      "W001",
+      "O1063",
+      "O1202",
+      "P045",
+      "O1805",
+      "O1806",
+      "O1807",
+      "S8321",
+      "S8322",
+      "S8323",
+      "S8324",
+      "S8325",
+      "S8326",
+      "S8327",
+      "S8328",
+      "S8329",
+      "S8330"
+    ]
+  },
+  {
+    "code": "CA",
+    "agency": "California Student Aid Commission",
+    "url": "https://www.csac.ca.gov/cal-grant/award-cycles",
+    "tip": "Find the Cal Grant cycle that matches your school and transfer plans. If you are applying for a competitive award, confirm that the commission received your verified GPA alongside your financial aid application.",
+    "public": [
+      "S8104",
+      "S8105"
+    ],
+    "independent": [
+      "S8102",
+      "S8108",
+      "S8109",
+      "S8110",
+      "S8115",
+      "S8116",
+      "S8117"
+    ]
+  },
+  {
+    "code": "CO",
+    "agency": "Colorado Department of Higher Education",
+    "url": "https://highered.colorado.gov/state-aid-available",
+    "tip": "Use the department’s list to check which aid programs fit your circumstances. Ask your college which state programs it participates in and confirm its own application steps before filing.",
+    "public": [],
+    "independent": [
+      "S035",
+      "P506",
+      "O909",
+      "O1200",
+      "O1405",
+      "O2014",
+      "O2677",
+      "O2680",
+      "O2681",
+      "O5344",
+      "O5362",
+      "O5365",
+      "O5376",
+      "O5379",
+      "O7215",
+      "S8211"
+    ]
+  },
+  {
+    "code": "CT",
+    "agency": "Connecticut Office of Higher Education",
+    "url": "https://portal.ct.gov/ohe/knowledge-base/articles/for-students/connecticut-student-aid-programs",
+    "tip": "Check the Willis Need-Merit entry for its rank and test score routes. Ask your counselor to confirm the nomination deadline and ask the college to verify the current Student Aid Index limit.",
+    "public": [
+      "S034",
+      "S8807",
+      "S8809"
+    ],
+    "independent": [
+      "O1059",
+      "S8808"
+    ]
+  },
+  {
+    "code": "DC",
+    "agency": "Office of the State Superintendent of Education",
+    "url": "https://osse.dc.gov/service/scholarships-and-grants-students",
+    "tip": "Open the DC Tuition Assistance Grant and Mayor’s Scholars pages separately. Check your college against each program’s rules and confirm the award year before you use any posted dates.",
+    "public": [],
+    "independent": [
+      "S9203",
+      "S9204",
+      "S9205"
+    ]
+  },
+  {
+    "code": "DE",
+    "agency": "Delaware Higher Education Office",
+    "url": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/dheo-scholarships",
+    "tip": "Expand each scholarship in the state table to check its application and FAFSA rules. Sign in to the financial aid portal before the cutoff to make sure required records have arrived.",
+    "public": [
+      "S9200",
+      "S9201",
+      "S9202",
+      "S9209"
+    ],
+    "independent": [
+      "O4650",
+      "O4651",
+      "O4653",
+      "O4654",
+      "O4655",
+      "O4656",
+      "O4658",
+      "O4660",
+      "O4661",
+      "O4662",
+      "O4687",
+      "O4693",
+      "O4701",
+      "O4714",
+      "O4715",
+      "O4716",
+      "O4718",
+      "S9211",
+      "S9212",
+      "S9213"
+    ]
+  },
+  {
+    "code": "FL",
+    "agency": "Florida Department of Education, Office of Student Financial Assistance",
+    "url": "https://www.floridastudentfinancialaidsg.org/SAPHome/SAPHome/",
+    "tip": "Use the state portal to see which scholarships require the Florida Financial Aid Application. For Bright Futures, check your graduation year in the handbook and have your school document work or service hours.",
+    "public": [
+      "S001",
+      "S002",
+      "S316",
+      "S317",
+      "S9003",
+      "S9004",
+      "S9005"
+    ],
+    "independent": [
+      "P540",
+      "S306",
+      "S9002"
+    ]
+  },
+  {
+    "code": "GA",
+    "agency": "Georgia Student Finance Commission",
+    "url": "https://www.gafutures.org/hope-state-aid-programs/",
+    "tip": "Select the program for your credential before comparing GPAs. The Zell Miller Grant uses college grades for certificate and diploma programs, while the Zell Miller Scholarship has separate degree and academic rules.",
+    "public": [
+      "S003",
+      "S004",
+      "S8903"
+    ],
+    "independent": [
+      "O1158",
+      "S8905",
+      "S8906",
+      "S8907"
+    ]
+  },
+  {
+    "code": "HI",
+    "agency": "University of Hawaiʻi System",
+    "url": "https://hawaii.edu/costs/financial-aid",
+    "tip": "Use the campus links to reach the financial aid office that administers your award. Ask whether B Plus consideration requires the UH common application and how to submit your high school transcript.",
+    "public": [
+      "S8114"
+    ],
+    "independent": [
+      "O2714",
+      "O2701",
+      "S8106",
+      "S8107",
+      "S8111",
+      "S8113"
+    ]
+  },
+  {
+    "code": "IA",
+    "agency": "Iowa Department of Education",
+    "url": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants",
+    "tip": "Open the individual award pages to check which students need both the FAFSA and the Iowa Financial Aid Application. The Robert D. Blue Scholarship has its own application and asks for mailed supporting documents.",
+    "public": [
+      "S305",
+      "S8602"
+    ],
+    "independent": [
+      "O1160",
+      "O1163",
+      "O1810",
+      "S8607",
+      "S8616",
+      "S8617",
+      "S8618",
+      "S8619",
+      "S8620",
+      "S8621",
+      "S8622",
+      "S8623",
+      "S8624",
+      "S8625",
+      "S8626",
+      "S8627",
+      "S8628",
+      "S8629",
+      "S8630",
+      "S8631",
+      "S8632",
+      "S8633",
+      "S8634",
+      "S8635",
+      "S8636"
+    ]
+  },
+  {
+    "code": "ID",
+    "agency": "Idaho State Board of Education",
+    "url": "https://nextsteps.idaho.gov/scholarship-idaho",
+    "tip": "Create a Scholarship Idaho account with a personal email address. Check each program separately for the FAFSA deadline and log back in to accept any offer before it expires.",
+    "public": [
+      "S105",
+      "S8204",
+      "S8205"
+    ],
+    "independent": [
+      "S8260"
+    ]
+  },
+  {
+    "code": "IL",
+    "agency": "Illinois Student Assistance Commission",
+    "url": "https://www.isac.org/paying-college/find-isac-financial-aid-programs?field_program_type_target_id%5B0%5D=391",
+    "tip": "Start with the commission’s scholarship filter. For a teaching scholarship, check both the campus list and how many years you would owe in an eligible classroom before committing.",
+    "public": [
+      "P629"
+    ],
+    "independent": [
+      "O1800",
+      "O2003",
+      "S8500",
+      "S8501",
+      "S8502",
+      "S8503",
+      "S8504",
+      "S8505",
+      "S8506",
+      "S8507",
+      "S8508",
+      "S8509",
+      "S8510",
+      "S8511",
+      "S8512",
+      "S8513",
+      "S8514",
+      "S8515",
+      "S8516",
+      "S8517",
+      "S8518",
+      "S8519",
+      "S8520",
+      "S8521",
+      "S8522",
+      "S8523",
+      "S8524",
+      "S8525"
+    ]
+  },
+  {
+    "code": "IN",
+    "agency": "Indiana Commission for Higher Education",
+    "url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/",
+    "tip": "Check the Commission’s eligible institutions by program before accepting an offer. Future teachers should compare the postgraduation work commitments before choosing a scholarship.",
+    "public": [
+      "S313",
+      "S8600",
+      "S8601",
+      "S8637"
+    ],
+    "independent": [
+      "O3014",
+      "O1528",
+      "S8606"
+    ]
+  },
+  {
+    "code": "KS",
+    "agency": "Kansas Board of Regents",
+    "url": "https://kansasregents.gov/scholarships_and_grants",
+    "tip": "Open the information sheet for your scholarship before completing the state application. Kansas State Scholar designation depends on the ACT and seventh-semester grades, so confirm your school will report both.",
+    "public": [
+      "S033",
+      "S8407"
+    ],
+    "independent": [
+      "O1512",
+      "O1801",
+      "S8413",
+      "S8414",
+      "S8415",
+      "S8420",
+      "S8421"
+    ]
+  },
+  {
+    "code": "KY",
+    "agency": "Kentucky Higher Education Assistance Authority",
+    "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+    "tip": "Check your KEES grade and test records before graduation. Use the state’s renewal section to see how your college GPA and progress toward graduation affect future payments.",
+    "public": [
+      "S012",
+      "S8604",
+      "S8605",
+      "S8638",
+      "S8639",
+      "S8640"
+    ],
+    "independent": [
+      "O1528",
+      "O2756",
+      "O2757",
+      "S8610",
+      "S8611",
+      "S8612",
+      "S8613",
+      "S8614",
+      "S8615"
+    ]
+  },
+  {
+    "code": "LA",
+    "agency": "Louisiana Office of Student Financial Assistance",
+    "url": "https://losfa.laregents.edu/paying-for-college/scholarships-grants/",
+    "tip": "Compare TOPS with TOPS Tech before choosing classes. A counselor can check your core units, and the college can confirm whether your intended technical program qualifies.",
+    "public": [
+      "S010",
+      "S011",
+      "S9008",
+      "S9009",
+      "S9010"
+    ],
+    "independent": [
+      "S312",
+      "S9013",
+      "S9014",
+      "S9015",
+      "S9016",
+      "S9017"
+    ]
+  },
+  {
+    "code": "MA",
+    "agency": "Massachusetts Department of Higher Education",
+    "url": "https://www.mass.edu/osfa/programs/programs.asp",
+    "tip": "Check both Scholarships and Tuition Waivers. Ask each campus which tuition credits apply to your courses and which fees remain on the bill.",
+    "public": [
+      "S027",
+      "S028",
+      "S8700",
+      "S8701",
+      "S8702",
+      "S8703",
+      "S8704",
+      "S8705",
+      "S8706",
+      "S8707"
+    ],
+    "independent": [
+      "O1425"
+    ]
+  },
+  {
+    "code": "MD",
+    "agency": "Maryland Higher Education Commission, Office of Student Financial Assistance",
+    "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/descriptions.aspx",
+    "tip": "Choose your academic year on the state aid list before opening a program. Check the separate deadlines for the aid application and supporting documents, especially for the Guaranteed Access Grant.",
+    "public": [],
+    "independent": [
+      "S9105",
+      "S9107"
+    ]
+  },
+  {
+    "code": "ME",
+    "agency": "Finance Authority of Maine",
+    "url": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/",
+    "tip": "The Maine State Grant uses financial need. Check the Maine Scholarship Search separately for awards that consider school activities, work or service.",
+    "public": [],
+    "independent": [
+      "S109",
+      "S8710",
+      "S8711",
+      "S8712",
+      "S8713",
+      "S8714",
+      "S8715",
+      "S8716"
+    ]
+  },
+  {
+    "code": "MI",
+    "agency": "MI Student Aid, Michigan Department of Lifelong Education, Advancement, and Potential",
+    "url": "https://www.michigan.gov/mistudentaid/programs",
+    "tip": "Compare the high school graduation years on the state program pages before filing. If you are preparing to teach, check the service agreement and the separate fellowship application in MiSSG.",
+    "public": [
+      "S8527"
+    ],
+    "independent": [
+      "O1513",
+      "O1802",
+      "O2388",
+      "O3067",
+      "S8528"
+    ]
+  },
+  {
+    "code": "MN",
+    "agency": "Minnesota Office of Higher Education",
+    "url": "https://ohe.mn.gov/paying-college-grants-scholarships/grants-scholarships",
+    "tip": "Use the state list to check Minnesota grant eligibility, then ask each campus whether it has Academic Excellence Scholarship funding this year. The application and deadline depend on the institution.",
+    "public": [
+      "S8526"
+    ],
+    "independent": [
+      "O1164",
+      "O1524",
+      "O1811",
+      "O2002",
+      "O2005",
+      "S8533",
+      "S8534",
+      "S8535"
+    ]
+  },
+  {
+    "code": "MO",
+    "agency": "Missouri Department of Higher Education and Workforce Development",
+    "url": "https://dhewd.mo.gov/ppc/grants-scholarships",
+    "tip": "Check Bright Flight’s score table for your graduation year, then open the AP grant rules separately. The AP application needs a college certification even if your qualifying A+ or Access Missouri award is zero.",
+    "public": [
+      "S021",
+      "S315",
+      "S8405",
+      "S8406"
+    ],
+    "independent": [
+      "P544",
+      "S8400",
+      "S8412",
+      "O7620",
+      "O7670",
+      "O7675",
+      "O7692"
+    ]
+  },
+  {
+    "code": "MS",
+    "agency": "Mississippi Office of State Financial Aid",
+    "url": "https://www.msfinancialaid.org/students-parents/state-aid-for-undergraduate-students/",
+    "tip": "Compare the application date and document date for each Mississippi award. The Nissan scholarship has its own online application, and HELP requires the household worksheet even when you have filed the FAFSA.",
+    "public": [
+      "S015",
+      "S016",
+      "O1065",
+      "S9006",
+      "S9007"
+    ],
+    "independent": [
+      "O2767",
+      "O2768",
+      "S9011"
+    ]
+  },
+  {
+    "code": "MT",
+    "agency": "Montana University System",
+    "url": "https://www.mus.edu/Prepare/Pay/Scholarships/",
+    "tip": "Use the Montana University System list to compare eligible campuses before accepting admission. Check the separate tuition waiver rules if you earned National Merit Semifinalist recognition.",
+    "public": [
+      "S025",
+      "S8200",
+      "S8201",
+      "S8202",
+      "S8237",
+      "S8238"
+    ],
+    "independent": [
+      "O2337",
+      "O5303",
+      "O5310",
+      "O5312",
+      "O5313",
+      "O5337",
+      "S8220",
+      "S8221",
+      "S8222",
+      "S8223",
+      "S8224",
+      "S8225",
+      "S8226",
+      "S8227",
+      "S8228",
+      "S8229",
+      "S8230",
+      "S8231",
+      "S8232",
+      "S8233",
+      "S8234",
+      "S8235",
+      "S8236"
+    ]
+  },
+  {
+    "code": "NC",
+    "agency": "North Carolina State Education Assistance Authority",
+    "url": "https://www.ncseaa.edu/programs-2/",
+    "tip": "The state lists scholarships and forgivable loans separately. Check the FAFSA instructions for Next NC, and review the work commitment before considering Teaching Fellows or a loan for service.",
+    "public": [],
+    "independent": [
+      "O1814",
+      "O1815",
+      "O4808",
+      "O4819",
+      "O4826",
+      "O4852",
+      "O6712",
+      "O7122",
+      "S8904",
+      "S8908",
+      "S8909",
+      "S8910",
+      "S8911",
+      "S8912",
+      "S8913",
+      "S8914",
+      "S8917",
+      "S8918",
+      "S8919",
+      "S8920",
+      "S8921",
+      "S8922",
+      "S8923",
+      "S8924",
+      "S8925",
+      "S8926",
+      "S8927",
+      "S8928",
+      "S8929",
+      "S8930",
+      "S8931",
+      "S8932",
+      "S8933",
+      "S8934"
+    ]
+  },
+  {
+    "code": "ND",
+    "agency": "North Dakota University System",
+    "url": "https://ndus.edu/paying-for-college/state-grants-and-scholarships",
+    "tip": "Compare the North Dakota Scholarship and ND Scholars Program on the state page. The first requires a senior application, while the second ranks ACT or SAT scores from junior year.",
+    "public": [
+      "S022",
+      "S8401",
+      "S8402",
+      "S8403"
+    ],
+    "independent": [
+      "O3050",
+      "O3051",
+      "O3052",
+      "O3053",
+      "O3054"
+    ]
+  },
+  {
+    "code": "NE",
+    "agency": "Nebraska Coordinating Commission for Postsecondary Education",
+    "url": "https://ccpe.nebraska.gov/student-financial-aid",
+    "tip": "Choose the Career Scholarship link for your type of college. Before you apply, ask the aid office to confirm your exact program and whether your campus requires a FAFSA.",
+    "public": [
+      "S8408",
+      "S8432"
+    ],
+    "independent": [
+      "S8410",
+      "S8411",
+      "S8419"
+    ]
+  },
+  {
+    "code": "NH",
+    "agency": "New Hampshire College Tuition Savings Plan Advisory Commission",
+    "url": "https://gc.nh.gov/rules/state_agencies/csp100-700.html",
+    "tip": "Find Csp 400 in the commission rules for Governor’s Scholarship requirements. Ask your college which aid deadline it uses and how to verify your New Hampshire Scholar designation.",
+    "public": [
+      "S8720"
+    ],
+    "independent": [
+      "O2965",
+      "S8721",
+      "S8722"
+    ]
+  },
+  {
+    "code": "NJ",
+    "agency": "New Jersey Higher Education Student Assistance Authority",
+    "url": "https://www.hesaa.org/Pages/NJScholarships.aspx",
+    "tip": "Open the NJ STARS fact sheet for your high school class or the NJ STARS II sheet for your transfer year. Check your bill for fees bundled into tuition and track the separate NJFAMS completion deadline.",
+    "public": [
+      "S031",
+      "S8800"
+    ],
+    "independent": [
+      "O1104",
+      "O2009",
+      "S8801",
+      "S8802",
+      "S8803",
+      "S8804",
+      "S8805",
+      "S8806"
+    ]
+  },
+  {
+    "code": "NM",
+    "agency": "New Mexico Higher Education Department",
+    "url": "https://hed.nm.gov/financial-aid/scholarships",
+    "tip": "Compare New Mexico Scholars selection rules with the Lottery Scholarship’s college credit requirements. Ask financial aid which credits count before changing your class schedule.",
+    "public": [
+      "S019",
+      "S8306",
+      "S8307"
+    ],
+    "independent": [
+      "O5395",
+      "S8312",
+      "S8313",
+      "S8314",
+      "S8315",
+      "S8316",
+      "S8317",
+      "S8318",
+      "S8319",
+      "S8320"
+    ]
+  },
+  {
+    "code": "NV",
+    "agency": "Nevada State Treasurer’s Office",
+    "url": "https://nvigate.gov/programs/governor-guinn-millennium-scholarship/",
+    "tip": "Check the Millennium Scholarship course requirements as well as GPA or scores. If you attend school outside Nevada or study at home, follow the separate application link instead of relying on school reporting.",
+    "public": [
+      "S013",
+      "S9210"
+    ],
+    "independent": [
+      "O2683",
+      "S9208"
+    ]
+  },
+  {
+    "code": "NY",
+    "agency": "New York State Higher Education Services Corporation",
+    "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships",
+    "tip": "Use HESC’s scholarship list to compare how your school verifies academic standing. Before accepting a STEM award, read the service contract and check that your intended major and occupation both qualify.",
+    "public": [
+      "S029",
+      "S318"
+    ],
+    "independent": [
+      "S8812",
+      "S8813"
+    ]
+  },
+  {
+    "code": "OH",
+    "agency": "Ohio Department of Higher Education",
+    "url": "https://admission.ohio.gov/about/",
+    "tip": "Use the Governor’s Merit Scholarship section and student FAQs to check how your school nominates students. Even if a school nominates you, you must accept the offer through the state portal.",
+    "public": [
+      "S8603"
+    ],
+    "independent": [
+      "O1808",
+      "O2012",
+      "O2013",
+      "S8608",
+      "S8609"
+    ]
+  },
+  {
+    "code": "OK",
+    "agency": "Oklahoma State Regents for Higher Education",
+    "url": "https://secure.okcollegestart.org/Financial_Aid_Planning/Scholarships/_default.aspx",
+    "tip": "Start with the State Regents’ academic and career lists. Ask whether your university must nominate you or whether you can apply directly, and check your campus deadline first.",
+    "public": [
+      "S020",
+      "S8300",
+      "S8301",
+      "S8302",
+      "S8303",
+      "S8304",
+      "S8331"
+    ],
+    "independent": [
+      "S104",
+      "S8332"
+    ]
+  },
+  {
+    "code": "OR",
+    "agency": "Oregon Office of Student Access and Completion",
+    "url": "https://www.oregonstudentaid.gov/scholarships/",
+    "tip": "Search the OSAC scholarship catalog by school, career or county before starting the common application. Check each match for an extra essay or a separate financial aid requirement.",
+    "public": [],
+    "independent": [
+      "S103",
+      "O1002",
+      "O1003",
+      "O1106",
+      "O1107",
+      "S8103",
+      "S8112"
+    ]
+  },
+  {
+    "code": "PA",
+    "agency": "Pennsylvania Higher Education Assistance Agency",
+    "url": "https://www.pheaa.org/studentaid",
+    "tip": "After filing your FAFSA, follow PHEAA’s instructions for checking GrantUs. Complete outstanding items early and ask whether your college nominates students for Ready to Succeed.",
+    "public": [
+      "S8818"
+    ],
+    "independent": [
+      "O2866",
+      "S8810",
+      "S8811",
+      "S8814",
+      "S8815",
+      "S8816",
+      "S8817",
+      "S8819"
+    ]
+  },
+  {
+    "code": "RI",
+    "agency": "Rhode Island Office of the Postsecondary Commissioner",
+    "url": "https://riopc.edu/services/help-for-students/",
+    "tip": "Start with the state’s financial aid section. If you cannot complete FAFSA, check the alternative application guidance and confirm which programs accept it.",
+    "public": [],
+    "independent": [
+      "S8730",
+      "S8731"
+    ]
+  },
+  {
+    "code": "SC",
+    "agency": "South Carolina Commission on Higher Education",
+    "url": "https://www.che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+    "tip": "Ask your counselor or homeschool association to start the Palmetto Fellows application and confirm both deadlines. For LIFE and HOPE, check the state criteria for your type of college and ask its financial aid office to review your record.",
+    "public": [
+      "S007",
+      "S008",
+      "S009"
+    ],
+    "independent": [
+      "S8915"
+    ]
+  },
+  {
+    "code": "SD",
+    "agency": "South Dakota Board of Regents",
+    "url": "https://sdbor.edu/cost-aid/scholarships/",
+    "tip": "Follow the Board’s scholarship portal link to check the application timeline. If you plan to finish high school early, ask your counselor to confirm the two full-time semesters required for Jump Start.",
+    "public": [
+      "S023",
+      "S8404",
+      "S8416"
+    ],
+    "independent": [
+      "S8409",
+      "S8417",
+      "S8418",
+      "O2419",
+      "O2420",
+      "O2421",
+      "O2422",
+      "O2423",
+      "O2424",
+      "O2426",
+      "S8422",
+      "S8423",
+      "S8424",
+      "S8425",
+      "S8426",
+      "S8427",
+      "S8428",
+      "S8429",
+      "S8430",
+      "S8431"
+    ]
+  },
+  {
+    "code": "TN",
+    "agency": "Tennessee Higher Education Commission",
+    "url": "https://www.collegefortn.org/tennessee-financial-aid/",
+    "tip": "Check the application section for each award. The HOPE programs use FAFSA, while Ned McWherter and Middle College require their own applications in the state portal.",
+    "public": [
+      "S005",
+      "S006",
+      "S8900",
+      "S8901",
+      "S8902"
+    ],
+    "independent": [
+      "O6749",
+      "O6753",
+      "O6766",
+      "O6784",
+      "O6811",
+      "S8916"
+    ]
+  },
+  {
+    "code": "TX",
+    "agency": "Texas Higher Education Coordinating Board",
+    "url": "https://www.highered.texas.gov/student-financial-aid-programs/work-study-scholarships/",
+    "tip": "Use the state scholarship guidelines to check who certifies eligibility. For early graduation, ask when your counselor will submit Texas First verification and have your college check your transcript and state credit.",
+    "public": [
+      "S8308",
+      "S8309",
+      "S8310"
+    ],
+    "independent": [
+      "P501",
+      "S036",
+      "S302",
+      "S303",
+      "O1803",
+      "O2444",
+      "O2445",
+      "O2446",
+      "O2447",
+      "O3201",
+      "O3503",
+      "O5615",
+      "O5630",
+      "O5632",
+      "O5646",
+      "O5500",
+      "O5501",
+      "O5502",
+      "O5503",
+      "O5504",
+      "O5505",
+      "O5508",
+      "O5509",
+      "O5511",
+      "O5514",
+      "O5515",
+      "O5516",
+      "O5517",
+      "O5519",
+      "O5520",
+      "O5522",
+      "O5523",
+      "O5524",
+      "O5526",
+      "O5528",
+      "O5529",
+      "O5530",
+      "O5532",
+      "O5533",
+      "O5534",
+      "O5535",
+      "O5536",
+      "O5538",
+      "O5539",
+      "O5540",
+      "O5541",
+      "O5543",
+      "O5544",
+      "O5545",
+      "O5547",
+      "O5548",
+      "O5549",
+      "O5550",
+      "O5551",
+      "O5552",
+      "O5553",
+      "O5555",
+      "O5557",
+      "O5558",
+      "O5560",
+      "O5561",
+      "O5562",
+      "O5563",
+      "O5567",
+      "O5568",
+      "O5569",
+      "O5570",
+      "O5573",
+      "O5574",
+      "O5575",
+      "O5576",
+      "O5577",
+      "O5578",
+      "O5579",
+      "O5580",
+      "O5581",
+      "O5582",
+      "O5583",
+      "O5584",
+      "O5585",
+      "O5586",
+      "O5587",
+      "O5588",
+      "O5589",
+      "O5590",
+      "O5591",
+      "O5592",
+      "O5593",
+      "O5594",
+      "O5595",
+      "O5596",
+      "O5599",
+      "O5600",
+      "S8311"
+    ]
+  },
+  {
+    "code": "UT",
+    "agency": "Utah System of Higher Education",
+    "url": "https://ushe.edu/state-scholarships-aid/",
+    "tip": "On Utah’s state aid page, open the section for your graduation year. Ask your counselor to check your advanced course codes for Opportunity or your approved route for First Credential.",
+    "public": [
+      "S032",
+      "S8203",
+      "S8208",
+      "S8209"
+    ],
+    "independent": [
+      "S037",
+      "O2682",
+      "S8210"
+    ]
+  },
+  {
+    "code": "VA",
+    "agency": "Virginia’s Community Colleges",
+    "url": "https://www.vccs.edu/transfer-programs/#transfer-grants",
+    "tip": "Check the Transfer Grants section for the list of Virginia campuses that offer an extra incentive. Ask each four-year college about its own filing deadline and which majors qualify for the separate academic bonus.",
+    "public": [
+      "O1058",
+      "S9109",
+      "S9118"
+    ],
+    "independent": [
+      "O2752",
+      "O2753",
+      "O2754",
+      "O3008",
+      "O6582",
+      "S9106",
+      "S9110",
+      "S9111",
+      "S9112",
+      "S9113",
+      "S9114",
+      "S9115",
+      "S9116",
+      "S9117"
+    ]
+  },
+  {
+    "code": "VT",
+    "agency": "Vermont Student Assistance Corporation",
+    "url": "https://www.vsac.org/pay/student-aid-options/scholarships/vsac-assisted-scholarships",
+    "tip": "Use the current VSAC booklet to find codes for the Unified Scholarship Application. Check each code for separate certifications, extra essay topics or limits on where you may study.",
+    "public": [
+      "O4433"
+    ],
+    "independent": [
+      "O1708",
+      "O1709",
+      "O1711",
+      "O1714",
+      "O2250",
+      "O2251",
+      "O2254",
+      "O2258",
+      "O2259",
+      "O2262",
+      "O2266",
+      "O2273",
+      "O2274",
+      "O2275",
+      "O2280",
+      "O2281",
+      "O2283",
+      "O2285",
+      "O2287",
+      "O4436",
+      "O4438",
+      "O4439",
+      "O4440",
+      "O4445",
+      "O6400",
+      "O6401",
+      "O6403",
+      "O6405",
+      "O6410",
+      "O6411",
+      "O6413",
+      "O6416",
+      "O6417",
+      "O6422",
+      "O6423",
+      "O6424",
+      "O6427",
+      "O6429",
+      "O6430",
+      "O6433",
+      "O6437",
+      "O6439",
+      "O6441",
+      "O6442",
+      "O6446",
+      "O6447",
+      "O6448",
+      "O6449",
+      "O6450",
+      "O6451",
+      "O6452",
+      "O6453",
+      "O6454",
+      "O6455",
+      "O6456",
+      "O6457",
+      "O6459",
+      "O6462",
+      "O6465",
+      "O6466",
+      "O6473",
+      "O6474",
+      "O6475",
+      "O6476",
+      "O6477",
+      "O6478",
+      "O6479",
+      "O6480",
+      "O2271",
+      "S8740"
+    ]
+  },
+  {
+    "code": "WA",
+    "agency": "Washington Student Achievement Council",
+    "url": "https://wsac.wa.gov/sfa-overview",
+    "tip": "Open the American Indian Endowed Scholarship instructions to check the participating college list. The state aid overview also links to the Washington College Grant and residency guidance.",
+    "public": [
+      "S8100"
+    ],
+    "independent": [
+      "S300",
+      "S8101",
+      "P543",
+      "O1105",
+      "O860",
+      "O861",
+      "O1020",
+      "O1201",
+      "O2321",
+      "O2322",
+      "O2323",
+      "O2324",
+      "O2325",
+      "O2326",
+      "O2328",
+      "O2330",
+      "O2332",
+      "O2333"
+    ]
+  },
+  {
+    "code": "WI",
+    "agency": "Wisconsin Higher Educational Aids Board",
+    "url": "https://heab.state.wi.us/programs.html",
+    "tip": "Start with the state’s Academic and Technical Excellence listings. Ask your high school how it ranks seniors and when it needs your information, then check that your college participates in the award you pursue.",
+    "public": [
+      "S030",
+      "S8529"
+    ],
+    "independent": [
+      "O2391",
+      "O3064",
+      "O6023",
+      "O6024",
+      "S8530",
+      "S8531",
+      "S8532"
+    ]
+  },
+  {
+    "code": "WV",
+    "agency": "West Virginia Higher Education Policy Commission",
+    "url": "https://www.cfwv.com/financial-aid/",
+    "tip": "Create a WVSAM account, verify your email and choose New under My Applications for each scholarship. Check both your degree program and intended occupation before accepting a service award.",
+    "public": [
+      "S014",
+      "S9103",
+      "S9108"
+    ],
+    "independent": [
+      "S9104",
+      "O6585",
+      "O6592",
+      "O6595",
+      "O6597",
+      "O6600",
+      "O6601",
+      "O6602"
+    ]
+  },
+  {
+    "code": "WY",
+    "agency": "Wyoming Department of Education",
+    "url": "https://hathawayscholarship.org/",
+    "tip": "Follow the Hathaway eligibility path for your own school background. Check your curriculum and scores against the award tiers, then ask your chosen Wyoming college how to submit the final documents.",
+    "public": [
+      "S024"
+    ],
+    "independent": [
+      "S8206",
+      "S8207",
+      "S8253",
+      "S8250",
+      "S8251",
+      "S8252"
+    ]
+  }
+]

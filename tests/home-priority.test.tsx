@@ -38,7 +38,10 @@ it("keeps direct search, matching and the full catalog in reach", () => {
   expect(search.getAttribute("action")).toBe("/scholarships");
   expect(within(search).getByRole("searchbox", { name: "Search scholarships" }).getAttribute("name")).toBe("q");
   expect(screen.getByRole("link", { name: "Find my matches" }).getAttribute("href")).toBe("/scholarships?match=1");
-  const label = `Browse all ${LISTINGS.length.toLocaleString("en-US")} awards`;
+  const choices = within(screen.getByRole("navigation", { name: "Browse by college choice" }));
+  expect(choices.getByRole("link", { name: "General scholarships" }).getAttribute("href")).toBe("/scholarships?use=general&need=1");
+  expect(choices.getByRole("link", { name: "College-specific awards" }).getAttribute("href")).toBe("/scholarships?use=specific&need=1");
+  const label = `Browse all ${LISTINGS.length.toLocaleString("en-US")} listings`;
   expect(screen.getByRole("link", { name: label }).getAttribute("href")).toBe("/scholarships");
   expect(within(screen.getByRole("region", { name: "Featured awards" })).getAllByRole("link")).toHaveLength(3);
 });

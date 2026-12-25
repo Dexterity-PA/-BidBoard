@@ -13,7 +13,7 @@ import { PRIORITY_PATH } from "@/lib/merit/priority-path";
 export const metadata = pageMetadata(
   "/scholarships",
   "Browse merit scholarships and competitions | Meritously",
-  "Search college merit programs, national scholarships and competitions. Filter by deadline and eligibility, then compare requirements and estimated application time.",
+  "Find general scholarships or awards tied to one college. Filter by deadline and eligibility, then compare application requirements and estimated time.",
 );
 
 const topics = SCHOLARSHIP_TOPICS.map(({ slug, title }) => ({ slug, title }));
@@ -53,7 +53,7 @@ export default async function BrowsePage({
             <div>
               <h1 className="m-h2">Merit scholarships</h1>
               <p className="m-lede">
-                Search {browseListings.length.toLocaleString("en-US")} awards and compare up to three side by side.
+                Search {browseListings.length.toLocaleString("en-US")} listings and compare up to three side by side.
               </p>
             </div>
             <nav className="m-discovery-links" aria-label="More ways to browse">

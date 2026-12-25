@@ -53,3 +53,18 @@
 .focus summary {font-weight:600;cursor:pointer;color:var(--m-green)}
 .focus nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;font-size:15px;margin-top:16px}
 .focus a:hover {text-decoration:underline}
+
+.switcher { max-width:350px; }
+.copy .switcher button { min-height:40px; font-size:14px; }
+.map [data-level="0"], .legend [data-level="0"] { --fill: #e4e9e5; }
+.guideLinks { display:flex; flex-wrap:wrap; gap:10px 18px; padding:14px 0; border-bottom:1px solid #dbe6dc; font-size:14px; }
+.legend { flex-wrap: wrap; }
+
+.statewide { display: none; }
+.target:has([data-statewide="true"]) ~ .statewide { display: block; }
+.target:has([data-statewide="true"]) ~ .all { display: none; }
+.guideGrid { display: grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 32px; margin-top: 24px; }
+.guideGrid a { display:flex; align-items: center; justify-content: space-between; min-height: 54px; gap:10px; border-top: 1px solid var(--m-rule); }
+.guideGrid a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.guideGrid strong { font-size: 16px; font-weight: 550; color: var(--m-green); }
+.guideGrid span { color:var(--m-muted); font-size:13px; }

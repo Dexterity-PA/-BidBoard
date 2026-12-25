@@ -1,3 +1,4 @@
+import { schoolUse } from "./college-use";
 import { daysUntil, hasUpcomingListedDate, stateTags } from "./listing";
 import { exportableDate } from "./award-calendar";
 import { MATERIAL_OPTIONS, searchText, searchWords, type BrowserInitial, type BrowseListing } from "./search";
@@ -15,6 +16,7 @@ export function filterRows(rows: BrowseListing[], index: Map<string,string>, fil
   const words = searchWords(q);
   const wanted = MATERIAL_OPTIONS.find(option=>option.value===material);
   return rows.filter(l=>{
+    if (filters.use && schoolUse(l) !== filters.use) return false;
     if (renewable && !l.tags.includes("renewable")) return false;
     if (dated && !exportableDate(l,today)) return false;
     if (wanted?.value && !wanted.tags.some(tag => l.tags.includes(tag))) return false;

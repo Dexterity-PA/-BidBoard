@@ -1,3 +1,4 @@
+import { SCHOOL_USE, schoolUse } from "@/lib/merit/college-use";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
@@ -32,9 +33,21 @@ export default async function LocalAwards({params}: Props) {
   if (!g) notFound();
   const today = expiredBeforeDate();
   const rows = orderLocal(g.awards,today);
-  const local = rows.filter(l => stateTags(l).length === 1);
-  const regional = rows.filter(l => stateTags(l).length > 1);
-  const schema = collectionStructuredData(g.path,g.title,g.description,[...local,...regional]);
+  const { programs } = g;
+  const government = new Set(programs.public);
+  const independent = new Set(programs.independent);
+  const statewide = rows.filter(l => government.has(l.id));
+  const sponsors = rows.filter(l => independent.has(l.id));
+  const others = rows.filter(l => !government.has(l.id) && !independent.has(l.id));
+  const local = others.filter(l => stateTags(l).length === 1);
+  const regional = others.filter(l => stateTags(l).length > 1);
+  const sections = [
+    ["government", g.code === "DC" ? "District programs" : "State programs", statewide],
+    ["independent", g.code === "DC" ? "Independent D.C. scholarships" : "Independent statewide scholarships", sponsors],
+    ["local", "College and local awards", local],
+    ["regional", "Multi-state and regional awards", regional],
+  ] as const;
+  const schema = collectionStructuredData(g.path,g.title,g.description,sections.flatMap(([, , awards]) => awards));
   schema["@graph"][1].itemListElement!.splice(2,1,
     { "@type":"ListItem",position:3,name:"Scholarships by state",item:SITE_URL + "/scholarships/by-state" },
     { "@type":"ListItem",position:4,name:g.title,item:SITE_URL + g.path });
@@ -46,7 +59,7 @@ export default async function LocalAwards({params}: Props) {
       <nav aria-label="Breadcrumb" className="m-crumb"><Link href="/">Home</Link> / <Link href="/scholarships">Scholarships</Link> / <Link href="/scholarships/by-state">By state</Link> / <span aria-current="page">{g.name}</span></nav>
       <header className={styles.hero}>
         <div>
-          <div className={styles.kicker}><MapPin size={16} aria-hidden="true" />{rows.length} local and regional listings</div>
+          <div className={styles.kicker}><MapPin size={16} aria-hidden="true" />{rows.length} scholarship listings</div>
           <h1 className="m-h2">{g.title}</h1>
           <p>Compare residency requirements, school districts and deadlines. Some awards also consider financial need.</p>
           <nav className={styles.actions} aria-label="Local scholarship tools">
@@ -62,11 +75,26 @@ export default async function LocalAwards({params}: Props) {
         </aside>
       </header>
       <nav className={styles.jump} aria-label="Jump to awards">
-        <a href="#local">{g.name} listings ({local.length})</a>
-        {regional.length > 0 && <a href="#regional">Multi-state listings ({regional.length})</a>}
+        <a href="#statewide">{g.code === "DC" ? "District-wide" : "Statewide"} ({statewide.length + sponsors.length})</a>
+        {local.length > 0 && <a href="#local">College and local ({local.length})</a>}
+        {regional.length > 0 && <a href="#regional">Multi-state ({regional.length})</a>}
         {first?.deadlineDate && <a href={"#" + first.id}>Next listed date · {formatISODate(first.deadlineDate)}</a>}
       </nav>
-      {([["local", "Awards in " + g.name, local],["regional","Multi-state and regional awards",regional]] as const).map(([id,title,entries]) =>
+      <section className={styles.agency} id="statewide" aria-label="Official student aid">
+        <div>
+          <h2>{g.code === "DC" ? "District student aid" : "State student aid"}</h2>
+          <p>{programs.tip}</p>
+          <a className="lp-inline-link" target="_blank" rel="noopener noreferrer" href={programs.url}>
+            {programs.agency} <ArrowUpRight size={14} aria-hidden />
+          </a>
+        </div>
+        {(statewide.length + sponsors.length) > 0 &&
+          <Link prefetch={false} className="m-btn m-btn-ghost m-btn-sm"
+            href={searchPath({state:g.code,topic:"statewide-scholarships",includeNeed:true,hideClosed:false})}>
+            Compare {g.code === "DC" ? "D.C." : "statewide"} awards
+          </Link>}
+      </section>
+      {sections.map(([id,title,entries]) =>
         entries.length > 0 && <section key={id} id={id} className={styles.block}>
           <h2 className="m-h3">{title}</h2>
           <ul>{entries.map(l=>{
@@ -76,7 +104,7 @@ export default async function LocalAwards({params}: Props) {
                 {l.deadlineDate ? <><small>{deadlineLabel(l,today)}</small><time dateTime={l.deadlineDate}>{formatISODate(l.deadlineDate)}</time></> : "Check timing"}
               </div>
               <div>
-                <small>{l.provider} · {TYPE_LABEL[l.type]}{l.status==="mixed-need" && " · Merit + need"}</small>
+                <small>{l.provider} · {(l.type === "competition" && schoolUse(l) === "unknown") || l.status === "directory" ? TYPE_LABEL[l.type] : SCHOOL_USE[schoolUse(l)].badge}{l.status==="mixed-need" && " · Merit + need"}</small>
                 <h3><Link href={"/scholarships/"+l.slug} prefetch={false}>{l.name}</Link></h3>
                 <p>{l.value}</p>
                 <details>

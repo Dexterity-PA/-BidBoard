@@ -1,5 +1,6 @@
 "use client";
 
+import { SCHOOL_USE, schoolUse } from "@/lib/merit/college-use";
 import Link from "next/link";
 import { formPath } from "@/lib/merit/shared-forms";
 import { useState } from "react";
@@ -84,7 +85,7 @@ export default function DecisionCard(props:Props) {
       <span>{number}</span><strong>{block.task}</strong><b>{formatMinutes(block.minutes)}</b>
     </div>}
     <div className={styles.content}>
-      <div className={styles.provider}>{r.provider}</div>
+      <div className={styles.provider}>{r.provider}{(r.type !== "competition" || schoolUse(r) !== "unknown") && " · " + SCHOOL_USE[schoolUse(r)].badge}</div>
       <h3 id={"award-"+r.id}><Link href={href} prefetch={false}>{r.name}</Link></h3>
       <div className={styles.facts}>
         <strong>{d.reward.label}</strong>

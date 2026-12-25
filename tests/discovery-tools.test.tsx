@@ -28,6 +28,12 @@ it("links every state and D.C. to its actual awards and includes each in structu
     expect(new Set(links)).toEqual(new Set(LISTINGS.filter(l => stateTags(l).includes(code)).map(l => l.slug)));
     expect(tiles.some(tile => tile.getAttribute("href") === "#" + code)).toBe(true);
   }
+  const switcher = within(screen.getByRole("group", { name: "Map coverage" }));
+  fireEvent.click(switcher.getByRole("button", { name: "Statewide only" }));
+  expect(tiles.every(tile => tile.getAttribute("href")?.endsWith("#statewide"))).toBe(true);
+  expect(tiles.find(tile => tile.textContent === "DC")?.getAttribute("href")).toBe("/scholarships/by-state/district-of-columbia#statewide");
+  fireEvent.click(switcher.getByRole("button", { name: "All listings" }));
+  expect(tiles.every(tile => tile.getAttribute("href") === "#" + tile.textContent)).toBe(true);
   const schema = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);
   const items = schema["@graph"][0].mainEntity.itemListElement;
   const urls = items.map((item:{url:string}) => item.url);

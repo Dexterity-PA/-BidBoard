@@ -7,6 +7,13 @@
     "source": "https://wku.academicworks.com/"
   },
   {
+    "provider": "Westerville Community Scholarship Application Gateway",
+    "ids": ["O6178", "O6179", "O6180", "O6181", "O6182", "O6183", "O6184", "O6185", "O6186", "O6187", "O6188", "O6189", "O6190", "O6191", "O6192", "O6193", "O6194", "O6195", "O6196", "O6197", "O6198", "O6199", "O6200", "O6201", "O6202", "O6203", "O6204", "O6205", "O6206", "O6207", "O6208", "O6209", "O6210", "O6211", "O6212", "O6213", "O6214", "O6215", "O6216", "O6217", "O6218", "O6219", "O6220", "O6221", "O6222", "O6223", "O6224", "O6225", "O6226", "O6227"],
+    "mode": "shared",
+    "step": "Submit the Westerville application by January 8, 2027 at 3 p.m. EST. Prepare a 300–500 word Future Plans essay, a three-year résumé and a recommendation from a teacher, administrator or other nonrelative outside school counseling. Check every selected award for extra essays, references, aid documents or service proof.",
+    "source": "https://scholarships.westervilleparentcouncil.com/scholarships"
+  },
+  {
     "provider": "American Society of Radiologic Technologists Foundation",
     "ids": ["O2500", "O2501", "O2502", "O2503", "O2504", "O2505", "O2506", "O2507", "O2508", "O2509", "O2510", "O2511", "O2512", "O2513", "O2514", "O2515", "O2516", "O2517", "O2518", "O2519", "O2520", "O2521", "O2522", "O2523", "O2524", "O2525"],
     "mode": "single",
@@ -14,10 +21,17 @@
     "source": "https://www.asrt.org/foundation/programs/scholarship-faq"
   },
   {
-    "provider": "Community Foundation Serving Western Virginia",
-    "ids": ["O1609", "O1610", "O1611"],
+    "provider": "Humble ISD Education Foundation",
+    "ids": ["O5649", "O5650", "O5651", "O5652", "O5653", "O5654", "O5655", "O5656", "O5657", "O5658", "O5659", "O5660", "O5661", "O5662", "O5663", "O5664", "O5665", "O5666", "O5667", "O5668", "O5669", "O5670", "O5671", "O5672", "O5673", "O5674", "O5675", "O5676", "O5677", "O5678", "O5679", "O5680", "O5681", "O5682", "O5683", "O5684", "O5685", "O5686", "O5687", "O5688", "O5689", "O5690", "O5691", "O5692", "O5693", "O5694", "O5695", "O5696", "O5697", "O5698", "O5699"],
     "mode": "shared",
-    "step": "Submit the universal application with transcripts, a résumé and three essay answers by January 13 at 5 p.m. Check matches for extras. Students at schools in Roanoke Valley or Wythe or Smyth County need two letters.",
+    "step": "Use the Humble ISD SmarterSelect portal. Upload a test score, request the official transcript and character evaluation, and complete each award’s additional prompts and documents. Submit by January 10 because January 11 deadlines range from 12:00 a.m. to 11:59 p.m. CST. Check each form’s exact time.",
+    "source": "https://humbleisdfoundation.org/how-we-help/students/scholarship-opportunities.html"
+  },
+  {
+    "provider": "Community Foundation Serving Western Virginia",
+    "ids": ["O1609", "O1610", "O1611", "O6500", "O6501", "O6502", "O6503", "O6505", "O6507", "O6510", "O6511", "O6512", "O6513", "O6514", "O6515", "O6516", "O6518", "O6519", "O6520", "O6521", "O6522", "O6523", "O6524", "O6525", "O6526", "O6527", "O6528", "O6529", "O6530", "O6532", "O6533", "O6535", "O6536", "O6538", "O6540", "O6541", "O6542", "O6543", "O6545", "O6546", "O6547", "O6549", "O6550", "O6551", "O6552", "O6555", "O6556", "O6557", "O6558", "O6559", "O6560", "O6561", "O6562", "O6563", "O6564", "O6565", "O6566", "O6567", "O6569", "O6570", "O6571", "O6572", "O6575", "O6577", "O6578", "O6579", "O6580", "O6581", "O6582"],
+    "mode": "shared",
+    "step": "Complete the universal application and matched supplements by January 13 at 5 p.m. Include transcripts, a résumé, financial information and three essays. Students at schools in the Roanoke Valley or Wythe or Smyth County need two letters. Third parties must submit letters and transcripts by January 16.",
     "source": "https://www.cfwesternva.org/student-online-application-instructions/"
   },
   {
@@ -56,6 +70,13 @@
     "source": "https://umbc.academicworks.com/"
   },
   {
+    "provider": "Greater Denfeld Foundation",
+    "ids": ["O5900", "O5901", "O5902", "O5903", "O5904", "O5905", "O5906", "O5907", "O5908", "O5909", "O5910", "O5911", "O5912", "O5913", "O5914", "O5915", "O5916", "O5917"],
+    "mode": "single",
+    "step": "Submit the Greater Denfeld Foundation scholarship form once by January 15. Include financial information for the Myles and Maki scholarships.",
+    "source": "https://denfeldfdn.com/apply/"
+  },
+  {
     "provider": "Texas Woman’s University",
     "ids": ["C1071", "C1072", "C1073", "C2156"],
     "mode": "shared",
@@ -63,15 +84,29 @@
     "source": "https://twu.edu/scholar-programs/how-to-apply/"
   },
   {
+    "provider": "Louisiana Restaurant Association Education Foundation",
+    "ids": ["S9013", "S9014", "S9015", "S9016"],
+    "mode": "shared",
+    "step": "Submit one LRAEF application with short answers, two letters and an official fall transcript by January 20 at 11:59 p.m. CST. Send spring grades when posted and supply applicable ProStart certification by graduation. Recipients must attend the New Orleans event.",
+    "source": "https://www.lra.org/scholars/"
+  },
+  {
+    "provider": "San Diego Foundation",
+    "ids": ["O5193", "O5194", "O5195", "O5196", "O5197", "O5198", "O5199", "O5200", "O5201", "O5202", "O5203", "O5204", "O5205", "O5206", "O5207", "O5208", "O5209", "O5210", "O5211", "O5212", "O5213", "O5214", "O5215", "O5216", "O5217", "O5218", "O5219", "O5220", "O5221", "O5222", "O5223", "O5224", "O5225", "O5226", "O5227", "O5228", "O5229", "O5230", "O5231", "O5232", "O5233", "O5234", "O5235", "O5236", "O5237", "O5238", "O5239", "O5240", "O5241", "O5242", "O5243", "O5244", "O5245", "O5246", "O5247", "O5248", "O5249", "O5250", "O5251", "O5252", "O5253", "O5254", "O5255", "O5256", "O5257", "O5258", "O5259", "O5260", "O5261", "O5262", "O5263", "O5264", "O5265", "O5266", "O5267", "O5268", "O5269", "O5270", "O5271", "O5272", "O5273", "O5274", "O5275", "O5276", "O5277", "O5278", "O5279", "O5280", "O5281", "O5282", "O5283", "O5284", "O5285", "O5286", "O5287", "O5288", "O5289", "O5290", "O5291", "O5292", "O5293", "O5294", "O5295", "O5296", "O5297", "O5298", "O5299"],
+    "mode": "shared",
+    "step": "Submit the SDF common form by January 26 at 2 p.m. Pacific with aid information and personal statements. Answer each matched prompt and upload supporting files. Request any letters through the portal so they arrive by the same deadline.",
+    "source": "https://www.sdfoundation.org/students/common-scholarship-application/"
+  },
+  {
     "provider": "Ventura County Community Foundation",
-    "ids": ["O2338", "O2339", "O2340", "O2341", "O2342", "O2343", "O2344", "O2345", "O2346", "O2347"],
+    "ids": ["O2338", "O2339", "O2340", "O2341", "O2342", "O2343", "O2344", "O2345", "O2346", "O2347", "O5100", "O5101", "O5102", "O5103", "O5104", "O5105", "O5106", "O5107", "O5108", "O5109", "O5110", "O5111", "O5112", "O5113"],
     "mode": "shared",
     "step": "Submit the general form and PDF transcript, then open Other Opportunities and finish each fund’s essay by January 29. Request two references early, including a teacher or counselor. Their questionnaires are due February 5.",
     "source": "https://vccf.org/scholarships/students/student-applicants/"
   },
   {
     "provider": "National Corn Growers Association",
-    "ids": ["O797", "O798", "O1163", "O1800", "O1801", "O1802", "O1803"],
+    "ids": ["O797", "O798", "O1163", "O1800", "O1801", "O1802", "O1803", "S8419"],
     "mode": "shared",
     "step": "Choose the national and state awards you qualify for on NCGA’s consolidated form. Iowa closes January 29. The other listed awards close February 2. Check state membership, transcript and essay requirements before submitting.",
     "source": "https://ncga.formstack.com/forms/ncgascholarship2027"
@@ -82,6 +117,20 @@
     "mode": "shared",
     "step": "Submit the CFHC Universal Application and each matched award form by January 29 at 4 p.m. Request any required letters from nonfamily recommenders through the portal. Letters are due February 5 at 4 p.m.",
     "source": "https://celebratehancock.org/students/scholarships/"
+  },
+  {
+    "provider": "Ventura County Community Foundation — Auto-Match",
+    "ids": ["O5114", "O5115", "O5116", "O5117", "O5118", "O5119", "O5120", "O5121", "O5122", "O5123", "O5124", "O5125", "O5126", "O5127", "O5128", "O5129", "O5130", "O5131", "O5132", "O5133", "O5134", "O5135", "O5136", "O5137", "O5138", "O5139", "O5140", "O5141", "O5142", "O5143", "O5144", "O5145", "O5146", "O5147", "O5148", "O5149", "O5150", "O5151", "O5152", "O5153", "O5154", "O5155", "O5156", "O5157", "O5158", "O5159", "O5160", "O5161", "O5162", "O5163", "O5164", "O5165", "O5166", "O5167", "O5168", "O5169", "O5170", "O5171", "O5172", "O5173", "O5174", "O5175", "O5176", "O5177", "O5178", "O5179", "O5180", "O5181", "O5182", "O5183", "O5184", "O5185", "O5186", "O5187", "O5188", "O5189", "O5190", "O5191", "O5192"],
+    "mode": "single",
+    "step": "Submit the VCCF general form once with a PDF transcript showing unweighted GPA by January 29. Include any required video, ALS verification or enterprise details. Choose references for the award’s subject. Both questionnaires, one from a teacher or counselor, are due February 5.",
+    "source": "https://vccf.org/scholarships/students/student-applicants/"
+  },
+  {
+    "provider": "Johnson County Community Foundation",
+    "ids": ["O6100", "O6101", "O6102", "O6103", "O6104", "O6105", "O6106", "O6107", "O6108", "O6109", "O6110", "O6111", "O6112", "O6113", "O6114", "O6115", "O6116", "O6117", "O6118", "O6119", "O6120", "O6121", "O6122", "O6123", "O6124", "O6125", "O6126", "O6127", "O6128", "O6129", "O6130", "O6131", "O6132", "O6133", "O6134", "O6135", "O6136", "O6137", "O6138", "O6139", "O6140", "O6141", "O6142", "O6143", "O6144", "O6145", "O6146", "O6147", "O6148", "O6149", "O6150", "O6151", "O6152", "O6153", "O6154", "O6155", "O6156", "O6157", "O6158", "O6159", "O6160", "O6161", "O6162", "O6163", "O6164", "O6165", "O6166", "O6167", "O6168", "O6169", "O6170", "O6171", "O6172", "O6173", "O6174", "O6175", "O6176", "O6177"],
+    "mode": "shared",
+    "step": "Complete the JCCF matching quiz and common form, including your Student Aid Index from the Federal Student Aid Estimator. Request school records early. Submit all matched supplements by 4 p.m. on January 29, 2027.",
+    "source": "https://www.jccf.org/apply-for-a-scholarship"
   },
   {
     "provider": "Southeastern Oklahoma State University",
@@ -154,6 +203,34 @@
     "source": "https://www.berriencommunity.org/scholar"
   },
   {
+    "provider": "Community Foundation for the Fox Valley Region – Brillion High School",
+    "ids": ["O5918", "O5919", "O5920", "O5921", "O5922", "O5923"],
+    "mode": "shared",
+    "step": "Submit the Brillion High School Scholarship Application in the Fox Valley portal by February 1. Use a personal email, fill in the application ID and check for supplements. Have FAFSA results ready if a fund considers need.",
+    "source": "https://cffoxvalley.org/scholarships-start-here/"
+  },
+  {
+    "provider": "North Dakota State University",
+    "ids": ["C7300", "C7301", "C7302", "C7303", "C7304", "C7305", "C7306", "C7307", "C7308", "C7309", "C7310", "C7311", "C7312", "C7313", "C7314", "C7315", "C7316", "C7317", "C7318", "C7319", "C7320", "C7321"],
+    "mode": "shared",
+    "step": "Submit the NDSU General Scholarship Application by February 1. December applicants carry over. Check Recommended for the Meier class size and WORRW call sign questions. File the FAFSA by February 1 for need consideration.",
+    "source": "https://ndsu.academicworks.com/"
+  },
+  {
+    "provider": "Iowa 4-H Foundation",
+    "ids": ["S8616", "S8617", "S8618", "S8619", "S8620", "S8621", "S8622", "S8623", "S8624", "S8625", "S8626", "S8627", "S8628", "S8629", "S8630", "S8631", "S8632", "S8633", "S8634", "S8635", "S8636"],
+    "mode": "shared",
+    "step": "Use your own Iowa 4-H AwardSpring account. Submit the general form with essays, transcripts, résumé and financial details. Check each match for extra questions. Finish all responses and secure two online references by February 1 at 11:59 p.m. Seniors need an unrelated Extension staff member or 4-H volunteer.",
+    "source": "https://www.iowa4hfoundation.org/what-we-do/funding-for-4-h-ers/scholarships"
+  },
+  {
+    "provider": "North Carolina 4-H Development Fund",
+    "ids": ["S8917", "S8918", "S8919", "S8920", "S8921", "S8922", "S8923", "S8924", "S8925", "S8926", "S8927", "S8928", "S8929", "S8930", "S8931", "S8932", "S8933", "S8934"],
+    "mode": "shared",
+    "step": "Ask your county 4-H agent for the local deadline before February 1. Mark all desired scholarships on one form. Include an official transcript, a two-page résumé and two letters covering academics and 4-H achievement. The NC 4-H Horse Program Scholarship also requires an essay. Renewals use the form and current official college transcript. The agent must submit by February 1.",
+    "source": "https://nc4h.ces.ncsu.edu/youth/awards-incentives/scholarships/"
+  },
+  {
     "provider": "Greater Hartford Gives Foundation",
     "ids": ["O4350", "O4351", "O4352", "O4353", "O4355", "O4356", "O4357", "O4359", "O4363", "O4365", "O4366", "O4367", "O4369", "O4370", "O4371", "O4372", "O4373", "O4375", "O4376", "O4377", "O4378", "O4379", "O4380", "O4382", "O4384", "O4385", "O4388", "O4389", "O4390", "O4391", "O4394", "O4395", "O4396", "O4397", "O4398", "O4400", "O4402", "O4403", "O4404", "O4405", "O4407", "O4408", "O4409", "O4410", "O4411", "O4412", "O4413", "O4414", "O4415", "O4416", "O4417", "O4418", "O4419", "O4422", "O4423", "O4427", "O4429", "O4430", "O4431"],
     "mode": "shared",
@@ -175,11 +252,25 @@
     "source": "https://sdffafoundation.org/opportunities/foundation-scholarships/"
   },
   {
+    "provider": "California Teachers Association",
+    "ids": ["S8108", "S8109", "S8116"],
+    "mode": "shared",
+    "step": "Choose the appropriate CTA category by February 5, 2027 at 11:59 p.m. Pacific. Confirm both separate recommendations. Dependent and Aspiring Educators applicants must also send transcripts by February 5.",
+    "source": "https://www.cta.org/for-educators/scholarships-awards/cta-scholarships-application-form"
+  },
+  {
     "provider": "Gwinnett County Public Schools Foundation",
     "ids": ["O4089", "O4090", "O4091", "O4092", "O4093", "O4094", "O4095", "O4096", "O4097", "O4098", "O4099", "O4100", "O4101", "O4102", "O4103"],
     "mode": "shared",
     "step": "Create your AwardSpring profile with a personal email address. Complete each award’s prompts and uploads by February 7, 2027, including the extra arts email if applicable. The Watson Student of the Year nomination is due March 1, 2027.",
     "source": "https://gcps-foundation.org/wp-content/uploads/2026/11/2026-27-GCPSF-Scholarship-Catalog-113026.pdf"
+  },
+  {
+    "provider": "Eden Prairie High School",
+    "ids": ["O6041", "O6042", "O6043", "O6044", "O6045", "O6046", "O6047", "O6048", "O6049", "O6050", "O6051", "O6052", "O6053", "O6054", "O6055", "O6056", "O6057", "O6058", "O6059", "O6060", "O6061", "O6062", "O6063", "O6064", "O6065", "O6066", "O6067"],
+    "mode": "shared",
+    "step": "Submit the EPHS Multi-Scholarship form in Xello by February 7 at 11:59 p.m. Complete the essays and other requirements for your awards. Give teachers the recommendation dropbox link at least two weeks ahead when letters are required.",
+    "source": "https://resources.finalsite.net/images/v1797877325/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/edenprorg/lnazxkxo58q5xvyr2ra8/TuesdayDailyBulletin.pdf"
   },
   {
     "provider": "Arlington Community Foundation",
@@ -189,8 +280,15 @@
     "source": "https://www.arlcf.org/scholarships/"
   },
   {
+    "provider": "VSGA-VIP Scholarship Foundation",
+    "ids": ["S9110", "S9111", "S9112", "S9113", "S9114", "S9115", "S9116", "S9117"],
+    "mode": "single",
+    "step": "Submit one VSGA application before February 8 at 12:59 a.m. Eastern. Plan to finish on February 7. Include academics, activities, golf involvement and details relevant to each named fund. You cannot edit after submitting.",
+    "source": "https://apply.mykaleidoscope.com/program/VirginiaStateGolf2627"
+  },
+  {
     "provider": "Vermont Student Assistance Corporation",
-    "ids": ["O1706", "O1707", "O1708", "O1709", "O1710", "O1711", "O1712", "O1713", "O1714", "O2250", "O2251", "O2252", "O2253", "O2254", "O2255", "O2256", "O2257", "O2258", "O2259", "O2260", "O2261", "O2262", "O2263", "O2264", "O2265", "O2266", "O2267", "O2268", "O2269", "O2270", "O2271", "O2272", "O2273", "O2274", "O2275", "O2276", "O2277", "O2278", "O2279", "O2280", "O2281", "O2282", "O2283", "O2284", "O2285", "O2286", "O2287", "O2288", "O2289", "O2290", "O4433", "O4434", "O4435", "O4436", "O4437", "O4438", "O4439", "O4440", "O4441", "O4442", "O4443", "O4444", "O4445", "O4446", "O4447"],
+    "ids": ["O1706", "O1707", "O1708", "O1709", "O1710", "O1711", "O1712", "O1713", "O1714", "O2250", "O2251", "O2252", "O2253", "O2254", "O2255", "O2256", "O2257", "O2258", "O2259", "O2260", "O2261", "O2262", "O2263", "O2264", "O2265", "O2266", "O2267", "O2268", "O2269", "O2270", "O2271", "O2272", "O2273", "O2274", "O2275", "O2276", "O2277", "O2278", "O2279", "O2280", "O2281", "O2282", "O2283", "O2284", "O2285", "O2286", "O2287", "O2288", "O2289", "O2290", "O4433", "O4434", "O4435", "O4436", "O4437", "O4438", "O4439", "O4440", "O4441", "O4442", "O4443", "O4444", "O4445", "O4446", "O4447", "O6400", "O6401", "O6402", "O6403", "O6404", "O6405", "O6406", "O6407", "O6408", "O6409", "O6410", "O6411", "O6412", "O6413", "O6414", "O6415", "O6416", "O6417", "O6418", "O6419", "O6420", "O6421", "O6422", "O6423", "O6424", "O6425", "O6426", "O6427", "O6428", "O6429", "O6430", "O6431", "O6432", "O6433", "O6434", "O6435", "O6436", "O6437", "O6438", "O6439", "O6440", "O6441", "O6442", "O6443", "O6444", "O6445", "O6446", "O6447", "O6448", "O6449", "O6450", "O6451", "O6452", "O6453", "O6454", "O6455", "O6456", "O6457", "O6458", "O6459", "O6460", "O6461", "O6462", "O6463", "O6464", "O6465", "O6466", "O6467", "O6468", "O6469", "O6470", "O6471", "O6472", "O6473", "O6474", "O6475", "O6476", "O6477", "O6478", "O6479", "O6480"],
     "mode": "shared",
     "step": "Enter each fund’s code on the MyVSAC Unified Scholarship Application and write one general essay. Check for extra documents or essays. Submit online and upload or postmark all materials by February 10.",
     "source": "https://www.vsac.org/pay/student-aid-options/scholarships/vsac-assisted-scholarships"
@@ -224,6 +322,20 @@
     "source": "https://tdc.org/scholarship/application/"
   },
   {
+    "provider": "Weld Community Foundation",
+    "ids": ["O5343", "O5344", "O5345", "O5346", "O5347", "O5348", "O5349", "O5350", "O5351", "O5352", "O5353", "O5354", "O5355", "O5356", "O5357", "O5358", "O5359", "O5360", "O5361", "O5362", "O5363", "O5364", "O5365", "O5366", "O5367", "O5368", "O5369", "O5370", "O5371", "O5372", "O5373", "O5374", "O5375", "O5376", "O5377", "O5378", "O5379", "O5380", "O5381", "O5382", "O5383", "O5384", "O5385", "O5386", "O5387", "O5388", "O5389", "O5390", "O5391", "O5392", "O5393"],
+    "mode": "shared",
+    "step": "Submit Weld’s common form, essay, transcript or GED record and nonfamily adult reference before 4 p.m. MST on February 12, 2027. Provide optional FAFSA pages by then. Check for a military discharge record and Fort Lupton Meet the Scholars Night if your award calls for them.",
+    "source": "https://app.smarterselect.com/programs/112412-Weld-Community-Foundation"
+  },
+  {
+    "provider": "Communities Foundation of Texas",
+    "ids": ["O5601", "O5602", "O5603", "O5604", "O5605", "O5606", "O5607", "O5608", "O5609", "O5610", "O5611", "O5612", "O5613", "O5614", "O5615", "O5616", "O5617", "O5618", "O5619", "O5620", "O5621", "O5622", "O5623", "O5624", "O5625", "O5626", "O5627", "O5628", "O5629", "O5630", "O5631", "O5632", "O5633", "O5634", "O5635", "O5636", "O5637", "O5638", "O5639", "O5640", "O5641", "O5642", "O5643", "O5644", "O5645", "O5646", "O5647", "O5648"],
+    "mode": "shared",
+    "step": "Use the new CFT link emailed for January 15. Complete the universal form and each fund’s essays, references and financial documents through the portal. Deadlines vary by fund across February 13, March 1, April 1, April 15, May 1 and May 15.",
+    "source": "https://www.cftexas.org/scholarships/apply-for-scholarships/"
+  },
+  {
     "provider": "Salisbury University",
     "ids": ["C2118", "C2119", "C2120", "C2121", "C2122", "C2123", "C2124", "C2125", "C2126", "C2127", "C2128", "C2129", "C2130", "C2131", "C2132", "C2133", "C2134"],
     "mode": "shared",
@@ -238,6 +350,13 @@
     "source": "https://ppsfoundation.org/scholarships/applications/"
   },
   {
+    "provider": "Montana 4-H Foundation",
+    "ids": ["S8220", "S8221", "S8222", "S8223", "S8224", "S8225", "S8226", "S8227", "S8228", "S8229", "S8230", "S8231", "S8232", "S8233", "S8234", "S8235", "S8236"],
+    "mode": "shared",
+    "step": "Select the Montana 4-H awards you qualify for in one Kaleidoscope application by February 14, 2027. Add your project and service history, written responses, transcript, photo, any required photo release and contacts for an Extension agent and a 4-H leader or volunteer.",
+    "source": "https://apply.mykaleidoscope.com/program/Montana4HScholarship2027"
+  },
+  {
     "provider": "Valley City State University",
     "ids": ["C2055", "C2056", "C2057", "C2058", "C2059", "C2060", "C2061", "C2062", "C2063", "C2064", "C2065"],
     "mode": "single",
@@ -246,7 +365,7 @@
   },
   {
     "provider": "SUNY Brockport",
-    "ids": ["C2140", "C2141", "C2142", "C2143", "C2144", "C2145", "C2146", "C2147"],
+    "ids": ["C2140", "C2141", "C2142", "C2143", "C2144", "C2145", "C2146", "C2147", "C7417", "C7418", "C7419", "C7420", "C7421", "C7422", "C7423", "C7424", "C7425", "C7426", "C7427", "C7428", "C7429", "C7430", "C7431", "C7432", "C7433", "C7434", "C7435", "C7436", "C7437", "C7438", "C7439", "C7440", "C7441", "C7442", "C7443", "C7444", "C7445", "C7446", "C7447", "C7448", "C7449", "C7450", "C7451", "C7452", "C7453", "C7454", "C7455", "C7456", "C7457", "C7458", "C7459", "C7460", "C7461", "C7462", "C7463", "C7464", "C7465", "C7466", "C7467", "C7468", "C7469", "C7470", "C7471", "C7472", "C7473", "C7474", "C7475", "C7476", "C7477", "C7478", "C7479", "C7480", "C7481", "C7482", "C7483", "C7484", "C7485", "C7486", "C7487", "C7488", "C7489", "C7490", "C7491", "C7492", "C7493", "C7494", "C7495", "C7496", "C7497", "C7498", "C7499", "C7500", "C7501", "C7502", "C7503", "C7504", "C7505", "C7506", "C7507", "C7508", "C7509", "C7510", "C7511", "C7512", "C7513", "C7514", "C7515", "C7516", "C7517", "C7518", "C7519", "C7520", "C7521", "C7522", "C7523", "C7524", "C7525", "C7526", "C7527", "C7528", "C7529", "C7530", "C7531", "C7532", "C7533", "C7534", "C7535", "C7536", "C7537", "C7538", "C7539", "C7540", "C7541", "C7542", "C7543", "C7544", "C7545", "C7546", "C7547", "C7548", "C7549", "C7550", "C7551", "C7552", "C7553"],
     "mode": "shared",
     "step": "Submit the General Application with résumé details and four writing responses. Complete any required department forms, including nursing, education or business if prompted. Drafts left on February 15 do not qualify.",
     "source": "https://brockport.academicworks.com/"
@@ -280,6 +399,34 @@
     "source": "https://www.qccommunityfoundation.org/studentscholarshipfaqs"
   },
   {
+    "provider": "American Society of Mechanical Engineers (ASME)",
+    "ids": ["O7141", "O7143", "O7144", "O7145", "O7146", "O7147", "O7148", "O7149", "O7150", "O7151", "O7152", "O7153", "O7155", "O7156", "O7157", "O7159", "O7161", "O7166", "O7167", "O7168", "O7169", "O7170", "O7171", "O7172", "O7173", "O7174", "O7175", "O7176", "O7177", "O7178", "O7179", "O7180", "O7181", "O7182", "O7185", "O7183", "O7184", "O7186", "O7187", "O7188", "O7194", "O7195"],
+    "mode": "single",
+    "step": "Submit the ASME universal undergraduate application by February 15, 2027. Arrange recommendations by February 19, 2027. Check each fund’s rules for who can recommend you, any personal statement and required society memberships.",
+    "source": "https://www.asme.org/asme-programs/students-and-faculty/scholarships/4-year-baccalaureate-graduate-students"
+  },
+  {
+    "provider": "Wyoming State 4-H Foundation",
+    "ids": ["S8250", "S8251", "S8252"],
+    "mode": "shared",
+    "step": "Select the Wyoming 4-H awards on one form by February 15, 2027. Include your résumé, cover letter, transcript, test results, two recommendations, written responses, financial details and signatures. Buck Underwood also calls for a trade essay and references from a community member and an educator.",
+    "source": "https://www.wyoming4h.org/4hfoundation/scholarships/"
+  },
+  {
+    "provider": "IAA Foundation",
+    "ids": ["S8500", "S8501", "S8502", "S8503", "S8504", "S8505", "S8506", "S8507", "S8508", "S8509", "S8510", "S8511", "S8512", "S8513", "S8514", "S8515", "S8516", "S8517", "S8518", "S8519", "S8520", "S8521", "S8522", "S8523", "S8524"],
+    "mode": "single",
+    "step": "Submit the common online application from January 1 through February 15, 2027 at 11:59 p.m. Include the required transcripts, activities, education budget, essay, personal statements and signed release. Check for extra responses for the Legacy of Leadership and Keppy scholarships. Review all entries before finalizing because edits then close.",
+    "source": "https://www.iaafoundation.org/our-mission-at-work/student-scholarships/apply-for-college-scholarships/"
+  },
+  {
+    "provider": "The Education Foundation of Alachua County",
+    "ids": ["O6900", "O6901", "O6902", "O6903", "O6904", "O6905", "O6906", "O6907", "O6908", "O6909", "O6910", "O6911", "O6912", "O6913", "O6914", "O6915", "O6916", "O6917", "O6918", "O6919", "O6920", "O6921", "O6922", "O6923", "O6924", "O6925", "O6926", "O6927", "O6928", "O6929", "O6930", "O6931", "O6932", "O6933", "O6934"],
+    "mode": "shared",
+    "step": "Submit the common AwardSpring form by February 19 at 11:59 p.m. Include your full transcript, résumé, recommendation and two essays without generative AI. Finish dashboard tasks for each match, including any extra essays, letters or test scores.",
+    "source": "https://edfoundationac.org/senior-scholarships/"
+  },
+  {
     "provider": "University of Massachusetts Amherst",
     "ids": ["C2108", "C2109", "C2110", "C2111", "C2112", "C2113", "C2114", "C2115", "C2116", "C2117"],
     "mode": "shared",
@@ -292,6 +439,13 @@
     "mode": "shared",
     "step": "Start with Triangle’s eligibility quiz. Submit the universal form and each matched award’s individual questions by February 25. Check the county and school rules for each match.",
     "source": "https://trianglecf.org/apply/scholarships-for-students/"
+  },
+  {
+    "provider": "Kentucky Farm Bureau Education Foundation",
+    "ids": ["S8610", "S8611", "S8612", "S8613", "S8614", "S8615"],
+    "mode": "single",
+    "step": "Submit the common application, transcript, two recommendation requests, video and essays by February 28 at 11:59 p.m. EST. Confirm both letters arrive in time. Trade students have a different second prompt. Leadership in Agriculture also requires a farm narrative.",
+    "source": "https://my.reviewr.com/s2/site/kfb_scholarship"
   },
   {
     "provider": "Monroe County Community College",
@@ -371,6 +525,55 @@
     "source": "https://highlineschoolsfoundation.org/2027-scholarships-to-be-awarded/"
   },
   {
+    "provider": "Community Foundation for the Fox Valley Region",
+    "ids": ["O5924", "O5925", "O5926", "O5927", "O5933", "O5957", "O5958", "O5962", "O5963", "O5964", "O5965", "O5966", "O5967", "O5968", "O5969", "O5970", "O5971", "O5972", "O5973", "O5974", "O5975", "O5976", "O5977", "O5978", "O5979", "O5980", "O5981", "O5982", "O5983", "O5984", "O5985", "O5986", "O5987", "O5988", "O5989", "O5990", "O5991", "O5992", "O5993", "O5994", "O5995", "O5997", "O5998", "O5999", "O6000", "O6001", "O6002", "O6003", "O6004", "O6006", "O6007", "O6008", "O6009", "O6010", "O6011", "O6012", "O6013", "O6014", "O6015", "O6016", "O6033", "O6034", "O6035", "O6036", "O6037", "O6038", "O6039"],
+    "mode": "shared",
+    "step": "Submit the Community Foundation Universal Scholarship Application in the Fox Valley portal by March 1. Use a personal email, fill in the application ID and check for supplements. Have FAFSA results ready if a fund considers need.",
+    "source": "https://cffoxvalley.org/scholarships-start-here/"
+  },
+  {
+    "provider": "Community Foundation for the Fox Valley Region – Bonduel High School",
+    "ids": ["O5940", "O5941", "O5942", "O5943", "O5944", "O5945", "O5946", "O5947", "O5948", "O5949"],
+    "mode": "shared",
+    "step": "Submit the Bonduel High School Scholarship Application in the Fox Valley portal by March 1. Use a personal email, fill in the application ID and check for supplements. Have FAFSA results ready if a fund considers need.",
+    "source": "https://cffoxvalley.org/scholarships-start-here/"
+  },
+  {
+    "provider": "Community Foundation for the Fox Valley Region – Shawano Community High School",
+    "ids": ["O5950", "O5951", "O5952", "O5953", "O5954", "O5955"],
+    "mode": "shared",
+    "step": "Submit the Shawano Community High School Scholarship Application in the Fox Valley portal by March 1. Use a personal email, fill in the application ID and check for supplements. Have FAFSA results ready if a fund considers need.",
+    "source": "https://cffoxvalley.org/scholarships-start-here/"
+  },
+  {
+    "provider": "Your Community Foundation of North Central West Virginia",
+    "ids": ["O6585", "O6586", "O6587", "O6588", "O6590", "O6591", "O6592", "O6594", "O6595", "O6596", "O6597", "O6598", "O6600", "O6601", "O6602", "O6603", "O6604", "O6605", "O6609", "O6610", "O6611", "O6614", "O6615", "O6616", "O6617", "O6620", "O6622", "O6623", "O6624", "O6625", "O6627", "O6628", "O6629", "O6630", "O6631", "O6632", "O6634", "O6636", "O6639", "O6641"],
+    "mode": "shared",
+    "step": "Open the universal application on or after January 11, 2027. Choose your matches and submit each scholarship’s essay and any other supplements by March 1, 2027. New recipients should submit acceptance and acknowledgment forms by June 15.",
+    "source": "https://ycfwv.org/scholarships/"
+  },
+  {
+    "provider": "Shelton State Community College Foundation",
+    "ids": ["O6940", "O6941", "O6942", "O6943", "O6944", "O6945", "O6946", "O6947", "O6948", "O6949", "O6950", "O6951", "O6952", "O6953", "O6954", "O6955", "O6956", "O6957", "O6958", "O6959", "O6960", "O6961", "O6962", "O6963", "O6964", "O6965", "O6966", "O6967", "O6968", "O6969", "O6970", "O6971", "O6972", "O6973", "O6974", "O6975", "O6976", "O6977", "O6978", "O6979", "O6980", "O6981", "O6982", "O6983", "O6984", "O6985", "O6986", "O6987", "O6988", "O6989", "O6990", "O6991", "O6992"],
+    "mode": "shared",
+    "step": "Apply for admission before February 24 if possible. Activate your Alabama.edu email and use the Foundation form from January 21. Select eligible scholarships, address each essay requirement and upload all letters and other documents by March 1 at 11:59 p.m.",
+    "source": "https://www.sheltonstate.edu/about-us/advancement/shelton-state-community-college-foundation/sscc-foundation-scholarships/"
+  },
+  {
+    "provider": "Des Moines Area Community College Foundation",
+    "ids": ["C7322", "C7323", "C7324", "C7325", "C7326", "C7327", "C7328", "C7329", "C7330", "C7331", "C7332", "C7333", "C7334", "C7335", "C7336", "C7337", "C7338", "C7339", "C7340", "C7341", "C7342", "C7343", "C7344", "C7345", "C7346", "C7347", "C7348", "C7349", "C7350", "C7351", "C7352", "C7353", "C7354", "C7355", "C7356", "C7357", "C7358", "C7359", "C7360", "C7361", "C7362", "C7363", "C7364", "C7365", "C7366", "C7367", "C7368", "C7369", "C7370", "C7371", "C7372", "C7373", "C7374", "C7375", "C7376", "C7377", "C7378", "C7379", "C7380", "C7381", "C7382", "C7383", "C7384", "C7385", "C7386", "C7387", "C7388", "C7389", "C7390", "C7391", "C7392", "C7393", "C7394", "C7395", "C7396", "C7397", "C7398", "C7399", "C7400", "C7401", "C7402", "C7403", "C7404", "C7405", "C7406", "C7407", "C7408", "C7409", "C7410", "C7411", "C7412", "C7413", "C7414", "C7415", "C7416"],
+    "mode": "shared",
+    "step": "After DMACC admission, submit the Foundation General Scholarship Application with two original essays by March 1. AI writing tools are prohibited. Check portal notices for extra steps, including writing samples for Beaverdale and Borsellino, art uploads for Johnson and Blair and service responses for Rotary. Use the FAFSA to document need. The college pays only one Foundation award per term.",
+    "source": "https://dmacc.academicworks.com/"
+  },
+  {
+    "provider": "Arizona FFA Association",
+    "ids": ["S8321", "S8322", "S8323", "S8324", "S8325", "S8326", "S8327", "S8328", "S8329", "S8330"],
+    "mode": "shared",
+    "step": "Complete your Arizona FFA scholarship application in AET and arrange advisor submission by March 1. Check each fund’s school, major and GPA rules. The Tracy Johnson award also requires a verified fall class schedule.",
+    "source": "https://www.azffa.org/scholarships"
+  },
+  {
     "provider": "California State University, Sacramento",
     "ids": ["C2038", "C2039", "C2040", "C2041", "C2042", "C2043", "C2044"],
     "mode": "shared",
@@ -386,7 +589,7 @@
   },
   {
     "provider": "North Carolina Community Foundation",
-    "ids": ["O4800", "O4801", "O4802", "O4803", "O4804", "O4805", "O4806", "O4807", "O4808", "O4809", "O4810", "O4811", "O4812", "O4813", "O4814", "O4815", "O4816", "O4817", "O4818", "O4819", "O4820", "O4821", "O4822", "O4823", "O4824", "O4825", "O4826", "O4827", "O4828", "O4829", "O4830", "O4831", "O4832", "O4833", "O4834", "O4835", "O4836", "O4837", "O4838", "O4839", "O4840", "O4841", "O4842", "O4843", "O4844", "O4845", "O4846", "O4847", "O4848", "O4849", "O4850", "O4851", "O4852", "O4853", "O4854", "O4855", "O4856", "O4857", "O4858", "O4859", "O4860", "O4861", "O4862", "O4863", "O4864", "O4865", "O4866", "O4867", "O4868", "O4869", "O4870", "O4871", "O4872", "O4873", "O4874", "O4875", "O4876", "O4877", "O4878", "O4879", "O4880", "O4881", "O4882", "O4883"],
+    "ids": ["O4800", "O4801", "O4802", "O4803", "O4804", "O4805", "O4806", "O4807", "O4808", "O4809", "O4810", "O4811", "O4812", "O4813", "O4814", "O4815", "O4816", "O4817", "O4818", "O4819", "O4820", "O4821", "O4822", "O4823", "O4824", "O4825", "O4826", "O4827", "O4828", "O4829", "O4830", "O4831", "O4832", "O4833", "O4834", "O4835", "O4836", "O4837", "O4838", "O4839", "O4840", "O4841", "O4842", "O4843", "O4844", "O4845", "O4846", "O4847", "O4848", "O4849", "O4850", "O4851", "O4852", "O4853", "O4854", "O4855", "O4856", "O4857", "O4858", "O4859", "O4860", "O4861", "O4862", "O4863", "O4864", "O4865", "O4866", "O4867", "O4868", "O4869", "O4870", "O4871", "O4872", "O4873", "O4874", "O4875", "O4876", "O4877", "O4878", "O4879", "O4880", "O4881", "O4882", "O4883", "O6700", "O6701", "O6702", "O6703", "O6704", "O6705", "O6706", "O6707", "O6708", "O6709", "O6710", "O6711", "O6712", "O6713", "O6714", "O6715", "O6716", "O6717", "O6718", "O6719", "O6720", "O6721"],
     "mode": "shared",
     "step": "Submit the NCCF application and each match by March 2 at 5 p.m. Eastern. Only U.S. public and nonprofit institutions qualify. Seniors need an official transcript from a counselor. Prepare essays and two references, including a teacher. Check each fund for extra letters, financial forms and a parent signature if under 18.",
     "source": "https://www.nccommunityfoundation.org/scholarships/how-to-apply"
@@ -397,6 +600,13 @@
     "mode": "shared",
     "step": "Submit the 2027 Easy Apply form with your latest transcript. Use the confirmation page to find matches and finish each supplement by March 5. Check essay prompts before reusing your answers.",
     "source": "https://www.cfalleghenies.org/scholarships/"
+  },
+  {
+    "provider": "Kansas Grain & Feed Association",
+    "ids": ["S8414", "S8415"],
+    "mode": "single",
+    "step": "Submit the association’s online application by March 5 at 5 p.m. Include school records, two references and the requested letters and responses.",
+    "source": "https://www.ksgrainandfeed.org/scholarship-program/"
   },
   {
     "provider": "St. Vrain Education Foundation",
@@ -420,6 +630,13 @@
     "source": "https://commfoun.com/scholarships/"
   },
   {
+    "provider": "Community Foundation of the Ozarks",
+    "ids": ["O5700", "O5701", "O5702", "O5703", "O5704", "O5705", "O5706", "O5707", "O5708", "O5709", "O5710", "O5711", "O5712", "O5713", "O5714", "O5715", "O5716", "O5717", "O5718", "O5719", "O5720", "O5721", "O5722", "O5723", "O5724", "O5725", "O5726", "O5727", "O5728", "O5729", "O5730", "O5731", "O5732", "O5733", "O5734", "O5735", "O5736", "O5737", "O5738", "O5739", "O5740", "O5741", "O5742", "O5743", "O5744", "O5745", "O5746", "O5747", "O5748", "O5749", "O5750", "O5751", "O5752", "O5753", "O5754", "O5755", "O5756", "O5757", "O5758", "O5759", "O5760", "O5761", "O5762", "O5763", "O5764", "O5765", "O5766", "O5767", "O5768", "O5769", "O5770", "O5771", "O5772", "O5773", "O5774", "O5775", "O5776", "O5777", "O5778", "O5779", "O5780", "O5781", "O5782", "O5783", "O5784", "O5785", "O5786", "O5787", "O5788", "O5789", "O5790", "O5791", "O5792", "O5793", "O5794", "O5795", "O5796", "O5797", "O5798", "O5799", "O5800", "O5801", "O5802", "O5803", "O5804", "O5805", "O5806", "O5807", "O5808", "O5809", "O5810", "O5811", "O5812", "O5813", "O5814", "O5815", "O5816", "O5817", "O5818", "O5819", "O5820", "O5821", "O5822", "O5823", "O5824", "O5825", "O5826", "O5827", "O5828", "O5829", "O5830", "O5831", "O5832", "O5833", "O5834", "O5835", "O5836", "O5837", "O5838", "O5839", "O5840", "O5841", "O5842", "O5843", "O5844", "O5845", "O5846", "O5847", "O5848", "O5849", "O5850", "O5851", "O5852", "O5853", "O5854", "O5855", "O5856", "O5857", "O5858", "O5859", "O5860", "O5861", "O5862", "O5863", "O5864", "O5865", "O5866", "O5867", "O5868", "O5869", "O5870", "O5871", "O5872", "O5873", "O5874", "O5875", "O5876", "O5877", "O5878", "O5879", "O5880", "O5881", "O5882", "O5883", "O5884", "O5885", "O5886", "O5887", "O5888", "O5889", "O5890", "O5891", "O5892", "O5893", "O5894", "O5895", "O5896", "O5897", "O5898", "O5899", "O7600", "O7601", "O7602", "O7603", "O7604", "O7605", "O7606", "O7607", "O7608", "O7609", "O7610", "O7611", "O7612", "O7613", "O7614", "O7615", "O7616", "O7617", "O7618", "O7619", "O7620", "O7621", "O7622", "O7623", "O7624", "O7625", "O7626", "O7627", "O7628", "O7629", "O7630", "O7631", "O7632", "O7633", "O7634", "O7635", "O7636", "O7637", "O7638", "O7639", "O7640", "O7641", "O7642", "O7643", "O7644", "O7645", "O7646", "O7647", "O7648", "O7649", "O7650", "O7651", "O7652", "O7653", "O7654", "O7655", "O7656", "O7657", "O7658", "O7659", "O7660", "O7661", "O7662", "O7663", "O7664", "O7665", "O7666", "O7667", "O7668", "O7669", "O7670", "O7671", "O7672", "O7673", "O7674", "O7675", "O7676", "O7677", "O7678", "O7679", "O7680", "O7681", "O7682", "O7683", "O7684", "O7685", "O7686", "O7687", "O7688", "O7689", "O7690", "O7691", "O7692", "O7693", "O7694", "O7695", "O7696", "O7697", "O7698", "O7699", "O7700", "O7701", "O7702", "O7703", "O7704", "O7705", "O7706", "O7707", "O7708", "O7709", "O7710", "O7711", "O7712", "O7713", "O7714", "O7715", "O7716", "O7717", "O7718", "O7719", "O7720", "O7721", "O7722", "O7723", "O7724", "O7725", "O7726", "O7727", "O7728", "O7729", "O7730", "O7731", "O7732", "O7733", "O7734", "O7735", "O7736", "O7737", "O7738", "O7739", "O7740", "O7741", "O7742", "O7743", "O7744", "O7745", "O7746", "O7747", "O7748", "O7749", "O7750", "O7751", "O7752", "O7753", "O7754", "O7755", "O7756", "O7757", "O7758", "O7759", "O7760", "O7761", "O7762", "O7763", "O7764", "O7765", "O7766", "O7767", "O7768", "O7769", "O7770", "O7771", "O7772", "O7773", "O7774", "O7775", "O7776", "O7777", "O7778", "O7779", "O7780", "O7781", "O7782", "O7783", "O7784", "O7785"],
+    "mode": "shared",
+    "step": "Submit the CFO universal application by March 14. Save the confirmation page and submit each matched supplement separately. Check each award for transcript, FAFSA Student Aid Index, essay, recommendation and interview requirements.",
+    "source": "https://www.cfozarks.org/resources/scholarship-criteria"
+  },
+  {
     "provider": "Greater Northwest Kansas Community Foundation",
     "ids": ["O2403", "O2404", "O2405", "O2406", "O2407", "O2408", "O2409", "O2410"],
     "mode": "shared",
@@ -435,7 +652,7 @@
   },
   {
     "provider": "Community Foundations of the Hudson Valley",
-    "ids": ["O2803", "O2804", "O2805", "O2806", "O2807", "O2808", "O2809", "O2810", "O2811", "O2812", "O2813", "O2814", "O2815", "O2816", "O2817", "O2818", "O2819", "O2820", "O2821", "O2822", "O2823", "O2824", "O2825", "O2826", "O2827", "O2828", "O2829", "O2830", "O2831", "O2832", "O2833", "O2834", "O2835", "O2836", "O2837", "O2838", "O2839", "O2840", "O2841", "O2842", "O2843", "O2844"],
+    "ids": ["O2803", "O2804", "O2805", "O2806", "O2807", "O2808", "O2809", "O2810", "O2811", "O2812", "O2813", "O2814", "O2815", "O2816", "O2817", "O2818", "O2819", "O2820", "O2821", "O2822", "O2823", "O2824", "O2825", "O2826", "O2827", "O2828", "O2829", "O2830", "O2831", "O2832", "O2833", "O2834", "O2835", "O2836", "O2837", "O2838", "O2839", "O2840", "O2841", "O2842", "O2843", "O2844", "O6490", "O6492", "O6493", "O6494", "O6496", "O6498", "O6499"],
     "mode": "shared",
     "step": "Start the eligibility quiz on January 1. Prepare your transcript and references once, then check each match for its essay, résumé and financial aid documents before March 15.",
     "source": "https://communityfoundationshv.org/students/scholarships/"
@@ -455,6 +672,13 @@
     "source": "https://delcf.org/scholarships/find-apply/"
   },
   {
+    "provider": "American Society of Mechanical Engineers (ASME) — High school seniors",
+    "ids": ["O7190", "O7191", "O7192", "O7193"],
+    "mode": "shared",
+    "step": "Use ASME’s graduating senior application by March 15, 2027. Gather first-semester senior grades, activities, a STEM reference and family finances. STEM NOLA Fellows should identify themselves. Check Xometry’s separate membership and letter rules.",
+    "source": "https://www.asme.org/asme-programs/students-and-faculty/scholarships/available-high-school-scholarships"
+  },
+  {
     "provider": "Brainerd Public Schools Foundation",
     "ids": ["O2427", "O2428", "O2429", "O2430", "O2431", "O2432", "O2433", "O2434", "O2435", "O2436"],
     "mode": "single",
@@ -469,6 +693,20 @@
     "source": "https://pike-ef.org/scholarships/"
   },
   {
+    "provider": "Community Foundation for the Fox Valley Region – Kiel High School",
+    "ids": ["O5956", "O5959", "O5960", "O5961"],
+    "mode": "shared",
+    "step": "Submit the Kiel High School Scholarship Application in the Fox Valley portal by March 22. Use a personal email, fill in the application ID and check for supplements. Have FAFSA results ready if a fund considers need.",
+    "source": "https://cffoxvalley.org/scholarships-start-here/"
+  },
+  {
+    "provider": "West Georgia Technical College Foundation",
+    "ids": ["O7000", "O7001", "O7002", "O7003", "O7004"],
+    "mode": "shared",
+    "step": "Register for summer classes. Complete the WGTC AwardSpring application and each match’s requested uploads between March 1 and March 26. Check student email April 7 and upload your thank-you letter by April 16 or lose the award.",
+    "source": "https://www.westgatech.edu/discover-wgtc/foundation/foundation-scholarship/"
+  },
+  {
     "provider": "University of the Aftermarket Foundation",
     "ids": ["O911", "O1524", "O1525", "O1526", "O1527", "O1528", "O1529", "O1530", "O1531", "O1532", "O1533", "O1534"],
     "mode": "shared",
@@ -476,11 +714,32 @@
     "source": "https://automotivescholarships.com/apply-online"
   },
   {
+    "provider": "Associated General Contractors of South Dakota",
+    "ids": ["S8422", "S8423", "S8424", "S8425", "S8426", "S8427", "S8428", "S8429", "S8430", "S8431"],
+    "mode": "single",
+    "step": "Secure an AGC of South Dakota sponsor and file the committee form by March 31. Include your unofficial transcript, aid information and career goals. The Sioux Falls Contractors Association award requires a sponsor from that association too.",
+    "source": "https://form.jotform.com/263265554306155"
+  },
+  {
+    "provider": "Community Foundation for the Fox Valley Region – Chilton High School",
+    "ids": ["O5928", "O5929", "O5930", "O5931", "O5932", "O5934", "O5935", "O5936", "O5937", "O5938"],
+    "mode": "shared",
+    "step": "Submit the Chilton High School Scholarship Application in the Fox Valley portal by April 1. Use a personal email, fill in the application ID and check for supplements. Have FAFSA results ready if a fund considers need.",
+    "source": "https://cffoxvalley.org/scholarships-start-here/"
+  },
+  {
     "provider": "United States Geospatial Intelligence Foundation",
     "ids": ["O2909", "O2910", "O2911", "O2912", "O2914", "O2915", "O2916"],
     "mode": "shared",
     "step": "Select the USGIF college form for your level, opt in to eligible sponsors and check for extra prompts. Submit transcripts, recommendations, short responses and the essay by April 5.",
     "source": "https://usgif.org/education/usgif-scholarship-program"
+  },
+  {
+    "provider": "Albuquerque Community Foundation",
+    "ids": ["O5394", "O5395", "O5396", "O5397", "O5398", "O5399", "O5400", "O5401", "O5402", "O5403"],
+    "mode": "shared",
+    "step": "Complete the eligibility questionnaire starting January 4. Submit each matched application with its transcript, written responses and any required letters or supporting documents before 5 p.m. MST on April 8, 2027. Check the school selection process for Manuel Lujan.",
+    "source": "https://abqcf.org/deadlines/"
   },
   {
     "provider": "Keokuk Area Community Foundation",
@@ -495,6 +754,20 @@
     "mode": "shared",
     "step": "Submit one APCF form by April 19. On page 9, the nine banks and Scott & Christina Yang share two 500-word essays. Check other programs for their own prompts. Upload a transcript PDF and send the recommendation link early.",
     "source": "https://apcf2.tfaforms.net/5"
+  },
+  {
+    "provider": "Community Foundation for the Fox Valley Region – Wisconsin Bakers Foundation",
+    "ids": ["O6023", "O6024"],
+    "mode": "shared",
+    "step": "Use a personal email and submit the Wisconsin Bakers Foundation Scholarship Application by May 1. Include the application ID and complete any requested supplements.",
+    "source": "https://cffoxvalley.org/scholarships-start-here/"
+  },
+  {
+    "provider": "Texas Interscholastic League Foundation (TILF)",
+    "ids": ["O5500", "O5501", "O5502", "O5503", "O5504", "O5505", "O5506", "O5507", "O5508", "O5509", "O5510", "O5511", "O5512", "O5513", "O5514", "O5515", "O5516", "O5517", "O5518", "O5519", "O5520", "O5521", "O5522", "O5523", "O5524", "O5525", "O5526", "O5527", "O5528", "O5529", "O5530", "O5531", "O5532", "O5533", "O5534", "O5535", "O5536", "O5537", "O5538", "O5539", "O5540", "O5541", "O5542", "O5543", "O5544", "O5545", "O5546", "O5547", "O5548", "O5549", "O5550", "O5551", "O5552", "O5553", "O5554", "O5555", "O5556", "O5557", "O5558", "O5559", "O5560", "O5561", "O5562", "O5563", "O5564", "O5565", "O5566", "O5567", "O5568", "O5569", "O5570", "O5571", "O5572", "O5573", "O5574", "O5575", "O5576", "O5577", "O5578", "O5579", "O5580", "O5581", "O5582", "O5583", "O5584", "O5585", "O5586", "O5587", "O5588", "O5589", "O5590", "O5591", "O5592", "O5593", "O5594", "O5595", "O5596", "O5597", "O5598", "O5599", "O5600"],
+    "mode": "single",
+    "step": "Submit one TILF application between March 1 and May 21 with your transcript, test information, school recommendation, tax documentation and aid details. Include the 100-word Moorad response or the Red Oak teaching statement of up to 150 words if applicable.",
+    "source": "https://www.tilfoundation.org/scholarships/apply/"
   },
   {
     "provider": "Winthrop University",
@@ -516,5 +789,12 @@
     "mode": "single",
     "step": "Apply for transfer admission to UA Little Rock by August 2. Check which courses transfer, your GPA across all colleges and any residency rules. Academic All Star requires designation at an Arkansas two-year college.",
     "source": "https://ualr.edu/scholarships/transfer/"
+  },
+  {
+    "provider": "Community Foundation for the Fox Valley Region – Gardner Dam Camp Staff",
+    "ids": ["O6029", "O6030"],
+    "mode": "shared",
+    "step": "Use a personal email and submit the Gardner Dam Camp Staff Scholarship Application by September 13. Include the application ID and complete any requested supplements.",
+    "source": "https://cffoxvalley.org/scholarships-start-here/"
   }
 ]

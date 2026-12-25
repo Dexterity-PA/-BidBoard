@@ -1,4 +1,5 @@
 import type { MeritListing, MeritType } from "./listing";
+import { schoolUses, type SchoolUse } from "./college-use";
 import { STATES } from "./match";
 
 export const HOW_OPTIONS = [
@@ -42,6 +43,7 @@ export type TypeFilter = "all" | MeritType;
 export type Sort = "deadline" | "name";
 export const TYPE_ORDER: TypeFilter[] = ["all", "college-program", "scholarship", "competition"];
 export type BrowserInitial = {
+  use?: SchoolUse;
   renewable?: boolean; dated?: boolean; material?: string; days?: number; type?: TypeFilter; month?: string; match?: boolean; q?: string;
   size?: number; how?: string; elig?: string; state?: string; topic?: string;
   includeNeed?: boolean; hideClosed?: boolean; sort?: Sort;
@@ -52,10 +54,12 @@ export type TopicOption = { slug: string; title: string };
 
 export function parseSearch(params: Record<string, string | string[] | undefined>, topics: TopicOption[] = []): BrowserInitial {
   const one = (key: string) => typeof params[key] === "string" ? params[key] : "";
+  const use = schoolUses.find(key => key === one("use"));
   const type = TYPE_ORDER.find((t) => t === one("type"));
   const material = MATERIAL_OPTIONS.find(m => m.value === one("material"))?.value;
   const days = DEADLINE_WINDOWS.find(n => String(n) === one("days"));
   return {
+    ...(use ? { use } : {}),
     ...(days ? { days } : {}),
     ...(material ? { material } : {}),
     ...(one("renewable") === "1" ? { renewable:true } : {}),
@@ -78,6 +82,7 @@ export function searchPath(filters: BrowserInitial) {
   const { q, type, size, month, elig, how, state, topic, includeNeed, hideClosed, sort } = filters;
   if (q?.trim()) params.set("q", q.trim().slice(0, 100));
   if (type && type !== "all") params.set("type", type);
+  if (filters.use) params.set("use", filters.use);
   if (topic) params.set("topic", topic);
   if (filters.days) params.set("days", String(filters.days));
   else if (month) params.set("month", month);

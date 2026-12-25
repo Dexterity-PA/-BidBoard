@@ -8,6 +8,7 @@ import Tradeoffs from "@/components/merit/Tradeoffs";
 import { OUTCOME_KEY, OUTCOME_PATH, parseRecords, type RecordsById } from "@/lib/merit/outcomes";
 import { workloadHistory } from "@/lib/merit/priority-history";
 import PriorityPicker from "@/components/merit/PriorityPicker";
+import { SCHOOL_USE } from "@/lib/merit/college-use";
 import { DEFAULTS, GOALS, LANES, SCOPES, priorities, sessionPlan, type Preferences } from "@/lib/merit/priorities";
 import { cleanProfile, restorePlan, SESSION_KEY } from "@/lib/merit/priority-session";
 import { effortRange, formatMinutes, MAX_MINUTES, MIN_MINUTES, validMinutes } from "@/lib/merit/priority-path";
@@ -82,6 +83,7 @@ function Settings({p,update,rows,reset}:{p:Preferences;update:Change;rows:Browse
     <fieldset>
       <legend>Where to look</legend>
       <select aria-label="Awards to prioritize" value={p.scope} onChange={e=>update({scope:e.target.value as Preferences["scope"]})}>{options(SCOPES)}</select>
+      {(p.scope === "general" || p.scope === "specific" || p.scope === "limited") && <p>{SCHOOL_USE[p.scope].detail}</p>}
       <PriorityPicker rows={rows} ids={p.ids} onChange={ids=>update({ids,scope:"list"})}/>
       {p.ids.length>0 && p.scope!=="list"&&<button className={styles.text} onClick={()=>update({scope:"list"})}>Rank my {p.ids.length} selections →</button>}
     </fieldset>
